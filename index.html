@@ -349,6 +349,74 @@ input[type=text]:focus,input[type=number]:focus{background:var(--card);border-co
 #hudin .hs{order:2;flex:none}#hudin .hs:nth-of-type(2){grid-column:span 2}#hudin .hs:nth-of-type(3){grid-column:span 4}#hudin .hs:nth-of-type(4){grid-column:span 4}#hudin .hs:nth-of-type(5){grid-column:span 2}
 #hudin .hs b{overflow:hidden;text-overflow:ellipsis;display:block}}
 @media(max-width:600px){#hudin .hs:nth-of-type(3){grid-column:span 5}#hudin .hs:nth-of-type(4){grid-column:span 3}#hudin .hs b{font-size:13px}}
+/* motion, theatre, paper, badges */
+.hb.snd{width:42px;padding:0;display:grid;place-items:center}.hb.snd svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.noscroll{overflow:hidden}
+#theatre{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:#04141fcc;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transition:opacity .3s}
+#theatre.in{opacity:1}
+.th-card{width:min(760px,100%);background:#0a2233;border:1px solid #ffffff1f;border-radius:24px;overflow:hidden;box-shadow:0 40px 80px -30px #000;color:#fff}
+.th-art{position:relative;aspect-ratio:5/2;line-height:0}
+.th-l{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}.th-l.on{opacity:1}.th-l svg{width:100%;height:100%;display:block}
+.th-top{position:absolute;inset:12px 14px auto 14px;display:flex;justify-content:space-between;align-items:flex-start;line-height:1.2}
+.th-mo{font-family:var(--disp);font-weight:800;font-size:clamp(22px,4vw,34px);background:#04141f99;border-radius:14px;padding:6px 14px}
+.th-cash{background:#04141f99;border-radius:14px;padding:6px 14px;text-align:right}.th-cash small{display:block;font-size:12px;color:#cfe3ec}.th-cash b{font-family:var(--disp);font-size:clamp(18px,3vw,26px)}.th-cash b.neg{color:#ffb0a8}
+.th-ch{display:block;width:100%;height:110px;background:linear-gradient(180deg,#0a2233,#071a27)}
+.th-ev{min-height:128px;padding:10px 14px;display:flex;flex-direction:column;gap:6px}
+.th-e{background:#ffffff12;border:1px solid #ffffff22;border-left:4px solid #7fe3ff;border-radius:12px;padding:8px 12px;animation:pop .35s ease-out}
+.th-e.bad{border-left-color:#ff7a70}.th-e.good{border-left-color:#5fe0a0}.th-e.warn{border-left-color:#ffc857}
+.th-e b{display:block;font-size:15px}.th-e span{font-size:13px;color:#cfe3ec}
+@keyframes pop{from{opacity:0;transform:translateY(-8px)}}
+.th-ft{display:flex;justify-content:space-between;align-items:center;padding:10px 14px 14px;color:#cfe3ec;font-size:14px}
+.th-ft .btn.ghost{color:#fff;border-color:#ffffff44;background:#ffffff10;min-height:40px;padding:8px 16px}
+/* low cash */
+body.lowcash::after,body.broke::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:4;background:radial-gradient(120% 90% at 50% 10%,transparent 45%,#3c1f5a26);transition:opacity .6s}
+body.broke::after{background:radial-gradient(120% 90% at 50% 10%,transparent 35%,#6a1b2a33)}
+body.lowcash .hs.cashp,body.broke .hs.cashp{border-color:var(--a);animation:warnp 2.2s ease-in-out infinite}
+body.broke .hs.cashp{border-color:var(--r)}
+@keyframes warnp{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--a) 30%,transparent)}}
+/* newspaper */
+.paper{margin:18px 0;background:#f6f1e4;color:#1c1a17;color-scheme:light;border-radius:6px;padding:18px 20px 20px;box-shadow:0 1px 0 #fff inset,0 18px 36px -22px #3b2a1a80;font-family:Georgia,'Times New Roman',serif;transform:rotate(-.4deg)}
+.mast{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:3px double #1c1a17;padding-bottom:6px;margin-bottom:12px;font-size:12px;flex-wrap:wrap}
+.mast b{font-family:Georgia,serif;font-size:clamp(22px,4.5vw,34px);font-weight:700;letter-spacing:-.01em;flex:1 1 100%;text-align:center;order:-1}
+.paper .pgrid{display:grid;grid-template-columns:1.6fr 1fr;gap:18px}
+.paper h3{font-family:Georgia,serif;font-size:clamp(24px,4vw,34px);line-height:1.08;margin:0 0 6px;letter-spacing:-.01em;font-weight:700}
+.paper .deck{font-style:italic;margin:0 0 10px;color:#3d3a34}
+.paper figure{margin:0;line-height:0}.paper figure svg{width:100%;height:auto;display:block;aspect-ratio:5/2;filter:grayscale(1) contrast(1.08) sepia(.15)}
+.paper figcaption{line-height:1.3;font-size:12px;color:#5a554c;margin-top:5px}
+.paper .side{border-left:1px solid #cfc6b2;padding-left:16px;font-size:14px}
+.paper .side section{border-bottom:1px solid #cfc6b2;padding-bottom:8px;margin-bottom:10px}
+.paper h4{font-family:Georgia,serif;font-size:17px;margin:0 0 4px;line-height:1.2}
+.paper .side p{margin:0;line-height:1.45}
+.nums{display:grid;gap:3px;background:#ebe3cf;border-radius:4px;padding:8px 10px;font-size:13px}.nums span{display:flex;justify-content:space-between}.nums i{font-style:normal;font-weight:700}.nums .neg{color:#a32d23}.nums .pos{color:#1d6b3f}
+.paper .ed{font-size:13px;margin-top:10px}
+@media(max-width:600px){.paper .pgrid{grid-template-columns:1fr}.paper .side{border-left:0;padding-left:0;border-top:1px solid #cfc6b2;padding-top:10px}.paper{transform:none;padding:14px}}
+/* badges */
+.medal{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--soft);border:2px solid var(--line)}
+.medal svg{width:22px;height:22px;fill:none;stroke:var(--mut);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.medal.on{background:radial-gradient(circle at 35% 30%,#ffe9a8,#f2b134 60%,#c8861a);border-color:#fff6d6;box-shadow:0 6px 14px -6px #c8861a}
+.medal.on svg{stroke:#5a3a06}
+.bstrip{display:grid;gap:8px;margin:12px 0}
+.bdge{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,color-mix(in srgb,var(--sun) 22%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--sun) 50%,var(--line));border-radius:16px;padding:10px 14px}
+.bdge b{display:block}.bdge span{font-size:13px;color:var(--mut)}
+.cab{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.cb{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 10px;box-shadow:var(--sh)}
+.cb:not(.on){opacity:.6}.cb b{font-size:14px;line-height:1.2}.cb small{font-size:12px;color:var(--mut);line-height:1.3}
+.cnum2{font-size:14px;color:var(--mut);font-family:Inter,sans-serif;font-weight:600}
+#toasts{position:fixed;right:16px;top:calc(var(--hudh,64px) + 12px);z-index:120;display:grid;gap:8px;width:min(340px,calc(100vw - 32px));pointer-events:none}
+.toast{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid color-mix(in srgb,var(--sun) 55%,var(--line));border-radius:16px;padding:10px 14px;box-shadow:0 20px 40px -20px #0b1d2a90;transform:translateX(30px);opacity:0;transition:transform .35s,opacity .35s}
+.toast.in{transform:none;opacity:1}.toast b{display:block}.toast span{font-size:13px;color:var(--mut)}
+/* replay */
+.replay{position:relative;border-radius:22px;overflow:hidden;background:#0a2233;color:#fff;box-shadow:var(--sh)}
+.rp-art{line-height:0;aspect-ratio:5/2}.rp-art svg{width:100%;height:100%;display:block}
+.rp-ov{position:absolute;left:0;right:0;top:0;padding:14px 18px 40px;background:linear-gradient(180deg,#04192acc,#0000)}
+.rp-ov h4{font-family:var(--disp);font-size:clamp(18px,3vw,26px);margin:6px 0 0;line-height:1.15}
+.rp-st{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#ffffff1a}
+.rp-st div{background:#0a2233;padding:10px 12px}.rp-st span{display:block;font-size:12px;color:#cfe3ec}.rp-st b{font-family:var(--disp);font-size:16px}.rp-st .neg{color:#ffb0a8}.rp-st .pos{color:#7dffb3}
+.rp-bar{display:flex;gap:12px;align-items:center;padding:12px 16px 6px}.rp-bar input{flex:1;margin:0;max-width:none}.rp-bar span{font-size:13px;color:#cfe3ec;white-space:nowrap}.rp-bar .btn{min-height:44px;padding:10px 20px}
+.rp-ticks{display:flex;gap:4px;padding:0 16px 14px}.rp-ticks i{flex:1;height:5px;border-radius:5px}.rp-ticks i.p{background:#5fe0a0}.rp-ticks i.n{background:#ff7a70}
+@media(max-width:600px){.rp-st{grid-template-columns:repeat(2,1fr)}#hudin .hn{grid-column:span 4!important}#hudin .hb.snd{grid-column:span 2!important;width:auto}}
+@media (prefers-reduced-motion:reduce){.paper{transform:none}}
+@media(max-width:600px){.rp-ov{position:static;background:#0a2233;padding:12px 16px 4px}.th-top{position:static;padding:10px 14px;background:#0a2233}.th-mo,.th-cash{background:transparent;padding:0}.th-ev{min-height:150px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -374,6 +442,127 @@ const pc=(x,d=1)=>(x*100).toFixed(d)+'%';
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const L6='ABCDEF';
 let G=null;
+/* ===== Founder's Gauntlet: motion, sound, badges, newspaper, replay ===== */
+const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- sound and vibration ---------- */
+const SFX={ac:null,on:(()=>{try{return localStorage.getItem('cv-sound')!=='0'}catch(e){return true}})(),
+ ctx(){if(!this.on)return null;try{this.ac=this.ac||new (window.AudioContext||window.webkitAudioContext)();if(this.ac.state==='suspended')this.ac.resume();return this.ac}catch(e){return null}},
+ tone(f,d,type='sine',v=.06,at=0,to){const a=this.ctx();if(!a)return;const t=a.currentTime+at,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)},
+ noise(d,freq,v=.2,at=0){const a=this.ctx();if(!a)return;const t=a.currentTime+at,n=Math.floor(a.sampleRate*d),bf=a.createBuffer(1,n,a.sampleRate),c=bf.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.2);const s=a.createBufferSource();s.buffer=bf;const fl=a.createBiquadFilter();fl.type='lowpass';fl.frequency.value=freq;const g=a.createGain();g.gain.value=v;s.connect(fl).connect(g).connect(a.destination);s.start(t)},
+ click(){this.tone(720,.05,'triangle',.035)},tick(){this.tone(1500,.025,'sine',.012)},
+ good(){this.tone(880,.14,'sine',.05);this.tone(1318,.22,'sine',.045,.07)},
+ bad(){this.tone(300,.3,'triangle',.07,0,150)},
+ storm(){this.noise(1.6,380,.5);this.noise(.5,900,.12,.05)},
+ cash(){this.noise(.06,4000,.15);this.tone(1568,.5,'sine',.05,.05);this.tone(2093,.7,'sine',.045,.11)},
+ loss(){[392,330,262].forEach((f,i)=>this.tone(f,.32,'triangle',.06,i*.16))},
+ badge(){[523,659,784,1047].forEach((f,i)=>this.tone(f,.28,'sine',.05,i*.08))}};
+const vib=p=>{try{if(SFX.on&&navigator.vibrate)navigator.vibrate(p)}catch(e){}};
+const sndIcon=()=>SFX.on?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+function sndBtn(){return `<button class="hb snd" id="snd" type="button" aria-pressed="${SFX.on}" aria-label="Sound and vibration ${SFX.on?'on':'off'}" title="Sound and vibration">${sndIcon()}</button>`}
+document.addEventListener('click',e=>{
+ const s=e.target.closest('#snd');if(s){SFX.on=!SFX.on;try{localStorage.setItem('cv-sound',SFX.on?'1':'0')}catch(x){}document.querySelectorAll('#snd').forEach(b=>b.outerHTML=sndBtn());if(SFX.on){SFX.click();vib(10)}return}
+ if(e.target.closest('.opt,.chip,.skill,.bz,.df,.btn,.hb')){SFX.click();vib(8)}
+},true);
+/* ---------- low cash lighting ---------- */
+function reserveNow(){try{return nice((fixedTotal()+staffCost(G.mk.staff,1))/12*1.5)}catch(e){return 0}}
+function cashLight(){const b=document.body;if(!G||G.phase!=='decide'){b.classList.remove('lowcash','broke');return}const c=G.fin.cash,r=reserveNow();b.classList.toggle('broke',c<0);b.classList.toggle('lowcash',c>=0&&c<r);
+ const pill=document.querySelector('#hudin .hs:nth-of-type(3)');if(pill){pill.classList.add('cashp');pill.title=c<r?`Below the suggested reserve of ${xcd(r)}`:'Cash on hand'}}
+/* ---------- newspaper ---------- */
+function paperHead(R){const N=G.cfg.name,prev=G.hist.find(x=>x.y===R.year-1),st=R.ev.find(e=>e.ic==='storm'&&e.k==='bad');
+ const g=prev&&prev.rev>0?(R.rev-prev.rev)/prev.rev:0,first=R.net>0&&!G.hist.some(x=>x.y<R.year&&x.net>0);
+ if(R.insolvent>=0)return [`${N} collapses into receivership`,'Suppliers stopped deliveries, staff went unpaid and the bank called in its loans.'];
+ if(st)return [`Storm season batters ${N}`,st.d];
+ if(first&&R.year>1)return [`${N} in the black at last`,`After ${R.year-1} hard year${R.year>2?'s':''}, the company made ${xcd(R.net)} on ${xcd(R.rev)} of sales.`];
+ if(first)return [`${N} turns a profit in its first year`,`A rare start: ${xcd(R.net)} of profit on ${xcd(R.rev)} of sales.`];
+ if(R.net>0&&g>=.3)return [`Sales jump ${Math.round(g*100)}% at ${N}`,`Revenue reached ${xcd(R.rev)} and the company kept ${xcd(R.net)} as profit.`];
+ if(R.net>0)return [`${N} books ${xcd(R.net)} profit`,`Revenue of ${xcd(R.rev)}${prev?` (${g>=0?'up':'down'} ${Math.abs(Math.round(g*100))}% on last year)`:''}.`];
+ if(R.net<-R.rev*.3)return [`Losses deepen at ${N}`,`The company lost ${xcd(-R.net)} as costs outran ${xcd(R.rev)} of sales.`];
+ return [`${N} ends the year in the red`,`A loss of ${xcd(-R.net)} on ${xcd(R.rev)} of revenue.`]}
+function paperHTML(R){const B=biz(),yr=G.start+R.year-1,[hd,dk]=paperHead(R),N=G.cfg.name;
+ const evs=[...R.ev.filter(e=>e.k==='bad'),...R.ev.filter(e=>e.k==='good'),...R.ev.filter(e=>e.k!=='bad'&&e.k!=='good')].filter(e=>e.d&&!(e.ic==='storm'&&hd.startsWith('Storm'))).slice(0,2);
+ const les=R.ev.find(e=>e.les),prD=Math.round(R.pr.to-R.pr.from);
+ return `<article class="paper" aria-label="Newspaper front page"><header class="mast"><span>No. ${R.year}</span><b>The Gauntlet Gazette</b><span>${esc(B.place)} · 31 Dec ${yr}</span></header>
+ <div class="pgrid"><div class="lead"><h3>${esc(hd)}</h3><p class="deck">${esc(dk)}</p><figure>${scene(B.id,N,resultMood(R),growthLvl(G.hist.find(x=>x.y===R.year)))}<figcaption>${esc(N)}, ${esc(B.place)}. Photo: Gazette staff</figcaption></figure></div>
+ <div class="side">${evs.map(e=>`<section><h4>${esc(e.n)}</h4><p>${esc(e.d)}</p></section>`).join('')||`<section><h4>A quiet year</h4><p>No major incidents were reported at ${esc(N)} this year.</p></section>`}
+ <div class="nums"><b>By the numbers</b><span>Revenue <i>${xcd(R.rev)}</i></span><span>Net <i class="${R.net<0?'neg':'pos'}">${sgn(R.net)}</i></span><span>Reputation <i>${prD>=0?'+':''}${prD} PR</i></span></div>
+ ${les?`<p class="ed"><b>Editorial:</b> ${esc(les.les)}</p>`:''}</div></div></article>`}
+/* ---------- badges ---------- */
+const BI={star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',storm:'<path d="M7 15a4 4 0 1 1 .8-7.9A5.5 5.5 0 0 1 18.5 8 3.5 3.5 0 0 1 18 15"/><path d="M12 11l-2 4h4l-2 4"/>',back:'<path d="M4 12a8 8 0 1 0 2.3-5.7"/><path d="M4 4v4h4"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',gem:'<path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9 4l3 16 3-16"/>',coins:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',umb:'<path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v6a2 2 0 0 0 4 0"/>',spark:'<path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M6 18l3-3M15 9l3-3"/>',flag:'<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>',chain:'<path d="M9 7H7a5 5 0 0 0 0 10h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8"/>'};
+const BADGES=[
+ ['first','In the black','Make your first profitable year','star'],
+ ['hat','Hat-trick','Three profitable years in a row','chain'],
+ ['steady','Steady hands','Five profitable years in a row','trend'],
+ ['back','Comeback','Return to profit right after a loss','back'],
+ ['storm','Weathered the storm','Stay solvent through a damaging storm','storm'],
+ ['nodebt','Owe nobody','Finish five years in a row with no debt','shield'],
+ ['legend','Local legend','Reach a PR score of 80','heart'],
+ ['gold','Gold standard','Reach quality of 85','gem'],
+ ['seven','Seven figures','Earn XCD 1,000,000 of revenue in a year','coins'],
+ ['rainy','Rainy-day fund','End a year with three times the cash reserve','umb'],
+ ['clean','Clean slate','End a year after Year 2 with no open problems','spark'],
+ ['ten','Gauntlet runner','Survive all ten years','flag']];
+const badgeSVG=(ic,on)=>`<span class="medal ${on?'on':''}" aria-hidden="true"><svg viewBox="0 0 24 24">${BI[ic]}</svg></span>`;
+function checkBadges(R){G.badges=G.badges||{};const H=G.hist,got=[],has_=id=>G.badges[id],give=id=>{if(!has_(id)){G.badges[id]=R.year;got.push(id)}};
+ const ok=R.insolvent<0,runP=n=>H.length>=n&&H.slice(-n).every(x=>x.net>0);
+ if(ok&&R.net>0)give('first');if(ok&&runP(3))give('hat');if(ok&&runP(5))give('steady');
+ if(ok&&R.net>0&&H.length>1&&H[H.length-2].net<0)give('back');
+ if(ok&&R.ev.some(e=>e.ic==='storm'&&e.k==='bad'))give('storm');
+ if(ok&&H.length>=5&&H.slice(-5).every(x=>(x.debt||0)<1))give('nodebt');
+ if(G.mk.pr>=80)give('legend');if(G.mk.q>=85)give('gold');if(R.rev>=1e6)give('seven');
+ if(ok&&R.year>=3&&G.fin.cash>=3*reserveNow()&&reserveNow()>0)give('rainy');
+ if(ok&&R.year>2&&!G.issues.length)give('clean');if(ok&&R.year>=10)give('ten');
+ return got}
+function badgeStrip(ids){if(!ids||!ids.length)return '';return `<div class="bstrip">${ids.map(id=>{const b=BADGES.find(x=>x[0]===id);return b?`<div class="bdge">${badgeSVG(b[3],1)}<div><b>Badge earned: ${esc(b[1])}</b><span>${esc(b[2])}</span></div></div>`:''}).join('')}</div>`}
+function cabinetHTML(){const g=G.badges||{},n=Object.keys(g).length;return `<h3>Badges <span class="cnum2">${n} of ${BADGES.length}</span></h3><div class="cab">${BADGES.map(([id,nm,ds,ic])=>`<div class="cb ${g[id]?'on':''}">${badgeSVG(ic,g[id])}<b>${esc(nm)}</b><small>${g[id]?'Year '+g[id]:esc(ds)}</small></div>`).join('')}</div>`}
+function toast(html,ms=4200){let w=document.getElementById('toasts');if(!w){w=document.createElement('div');w.id='toasts';w.setAttribute('aria-live','polite');document.body.appendChild(w)}const t=document.createElement('div');t.className='toast';t.innerHTML=html;w.appendChild(t);requestAnimationFrame(()=>t.classList.add('in'));setTimeout(()=>{t.classList.remove('in');setTimeout(()=>t.remove(),400)},ms)}
+function badgeToasts(ids){(ids||[]).forEach((id,i)=>{const b=BADGES.find(x=>x[0]===id);if(!b)return;setTimeout(()=>{toast(`${badgeSVG(b[3],1)}<div><b>${esc(b[1])}</b><span>${esc(b[2])}</span></div>`);SFX.badge();vib([20,40,20])},400+i*900)})}
+/* ---------- animated year ---------- */
+function playYear(R,done){
+ const B=biz(),N=G.cfg.name,h=G.hist.find(x=>x.y===R.year),lv=growthLvl(h),pts=[R.mcash0,...(R.mcash||[])];
+ if(!R.mcash||RM()){done();return}
+ pts[pts.length-1]=R.close??pts[pts.length-1];
+ const res=reserveNow(),moods=['day','dusk','storm'];
+ const ov=document.createElement('div');ov.id='theatre';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Simulating Year '+R.year);
+ ov.innerHTML=`<div class="th-card"><div class="th-art">${moods.map(m=>`<div class="th-l" data-m="${m}">${scene(B.id,N,m,lv)}</div>`).join('')}<div class="th-top"><span class="th-mo" id="thmo">Jan</span><span class="th-cash"><small>Cash</small><b id="thc">${xcd(pts[0])}</b></span></div></div>
+ <svg class="th-ch" viewBox="0 0 600 130" preserveAspectRatio="none" aria-hidden="true"><line id="thz" x1="0" x2="600" stroke="#ffffff55" stroke-dasharray="4 5"/><line id="thr" x1="0" x2="600" stroke="#ffc85788" stroke-dasharray="2 6"/><path id="thf" fill="url(#thg)" opacity=".5"/><path id="thp" fill="none" stroke="#7fe3ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle id="thd" r="5" fill="#fff"/><defs><linearGradient id="thg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7fe3ff" stop-opacity=".6"/><stop offset="1" stop-color="#7fe3ff" stop-opacity="0"/></linearGradient></defs></svg>
+ <div class="th-ev" id="thev"></div><div class="th-ft"><span>Year ${R.year} · ${esc(N)}</span><button class="btn ghost" id="thskip" type="button">Skip</button></div></div>`;
+ document.body.appendChild(ov);document.body.classList.add('noscroll');
+ const lo=Math.min(0,...pts,res),hi=Math.max(...pts,res,1),Y=v=>120-(v-lo)/(hi-lo)*110,X=i=>i/12*600;
+ ov.querySelector('#thz').setAttribute('y1',Y(0));ov.querySelector('#thz').setAttribute('y2',Y(0));ov.querySelector('#thr').setAttribute('y1',Y(res));ov.querySelector('#thr').setAttribute('y2',Y(res));
+ const evs=R.ev.map((e,i)=>({...e,mm:e.m!=null?e.m:Math.floor(hsh(i+R.year*7)*12)}));
+ let storm=-9,i=0,fin=false;const setMood=m=>ov.querySelectorAll('.th-l').forEach(l=>l.classList.toggle('on',l.dataset.m===m));setMood(pts[0]<0?'storm':pts[0]<res?'dusk':'day');requestAnimationFrame(()=>ov.classList.add('in'));
+ const finish=()=>{if(fin)return;fin=true;clearInterval(tm);setMood(resultMood(R));ov.querySelector('#thmo').textContent='Year end';ov.querySelector('#thc').textContent=xcd(pts[12]);
+  if(R.insolvent>=0||R.net<0)SFX.loss();else SFX.cash();vib(R.net<0?[60,40,60]:30);
+  setTimeout(()=>{ov.classList.remove('in');setTimeout(()=>{ov.remove();document.body.classList.remove('noscroll');done()},300)},900)};
+ const step=()=>{i++;if(i>12){finish();return}const m=i-1,v=pts[i];
+  const path=pts.slice(0,i+1).map((p,k)=>(k?'L':'M')+X(k).toFixed(1)+' '+Y(p).toFixed(1)).join('');ov.querySelector('#thp').setAttribute('d',path);ov.querySelector('#thf').setAttribute('d',path+`L${X(i)} 130L0 130Z`);
+  const d=ov.querySelector('#thd');d.setAttribute('cx',X(i));d.setAttribute('cy',Y(v));
+  ov.querySelector('#thmo').textContent=MON[m]+' '+(G.start+R.year-1);ov.querySelector('#thc').textContent=xcd(v);ov.querySelector('#thc').className=v<0?'neg':'';SFX.tick();
+  evs.filter(e=>e.mm===m).forEach(e=>{const box=ov.querySelector('#thev'),c=document.createElement('div');c.className='th-e '+(e.k||'');c.innerHTML=`<b>${esc(e.n)}</b>${e.c?`<span>${esc(e.c)}</span>`:''}`;box.prepend(c);while(box.children.length>3)box.lastChild.remove();
+   if(e.ic==='storm'&&e.k==='bad'){storm=m;SFX.storm();vib([80,60,120])}else if(e.k==='bad'){SFX.bad();vib(40)}else if(e.k==='good')SFX.good()});
+  setMood(m-storm<=1?'storm':v<0?'storm':v<res?'dusk':'day')};
+ const tm=setInterval(step,560);ov.querySelector('#thskip').onclick=finish;
+}
+/* ---------- parallax title ---------- */
+let pxT={x:0,y:0,s:0},pxRaf=0;
+function pxApply(){pxRaf=0;const gs=document.querySelectorAll('.title-band svg g[data-px]');gs.forEach(g=>{const k=[0,.25,.6,1][+g.dataset.px]||0;const dx=pxT.x*k*18,dy=pxT.y*k*8-pxT.s*k*.18;g.setAttribute('transform',`translate(${dx.toFixed(1)} ${dy.toFixed(1)}) translate(400 160) scale(1.06) translate(-400 -160)`)})}
+const pxQ=()=>{if(!pxRaf&&!RM())pxRaf=requestAnimationFrame(pxApply)};
+addEventListener('pointermove',e=>{if(!document.querySelector('.title-band'))return;pxT.x=(e.clientX/innerWidth-.5)*-2;pxT.y=(e.clientY/innerHeight-.5)*-2;pxQ()},{passive:true});
+addEventListener('scroll',()=>{if(!document.querySelector('.title-band'))return;pxT.s=scrollY;pxQ()},{passive:true});
+addEventListener('deviceorientation',e=>{if(!document.querySelector('.title-band')||e.gamma==null)return;pxT.x=Math.max(-1,Math.min(1,e.gamma/25))*-1;pxT.y=Math.max(-1,Math.min(1,((e.beta||45)-45)/25))*-1;pxQ()},{passive:true});
+/* ---------- replay ---------- */
+function replayHTML(){const H=G.hist;if(H.length<2)return '';return `<h3>Replay your decade</h3><div class="replay" id="replay"><div class="rp-art" id="rpart"></div><div class="rp-ov"><span class="kick" id="rpk"></span><h4 id="rph"></h4></div>
+ <div class="rp-st" id="rpst"></div><div class="rp-bar"><button class="btn" id="rpplay" type="button" aria-label="Play replay">Play</button><input type="range" id="rpy" min="1" max="${H.length}" value="1" aria-label="Year to show"><span id="rplab"></span></div>
+ <div class="rp-ticks">${H.map(x=>`<i class="${x.net>=0?'p':'n'}" title="Year ${x.y}"></i>`).join('')}</div></div>`}
+let rpTimer=0;
+function rpShow(y){const H=G.hist,h=H[y-1];if(!h)return;const B=biz();$('#rpart').innerHTML=scene(B.id,G.cfg.name,h.mood||(h.net>0?'day':'dusk'),growthLvl(h));
+ $('#rpk').textContent=`Year ${h.y} · ${G.start+h.y-1}`;$('#rph').textContent=h.head||(h.net>=0?'A profitable year':'A loss-making year');$('#rplab').textContent=`Year ${h.y} of ${H.length}`;$('#rpy').value=y;
+ $('#rpst').innerHTML=[['Revenue',xcd(h.rev)],['Net profit',sgn(h.net),h.net<0?'neg':'pos'],['Cash',xcd(h.cash),h.cash<0?'neg':''],['PR',Math.round(h.pr)]].map(([l,v,c])=>`<div><span>${l}</span><b class="${c||''}">${v}</b></div>`).join('')}
+function rpStop(){clearInterval(rpTimer);rpTimer=0;const b=$('#rpplay');if(b){b.textContent='Play';b.setAttribute('aria-label','Play replay')}}
+document.addEventListener('input',e=>{if(e.target.id==='rpy'){rpStop();rpShow(+e.target.value);SFX.tick()}});
+document.addEventListener('click',e=>{const b=e.target.closest('#rpplay');if(!b)return;if(rpTimer){rpStop();return}let y=+$('#rpy').value;if(y>=G.hist.length)y=0;b.textContent='Pause';b.setAttribute('aria-label','Pause replay');const adv=()=>{y++;if(y>G.hist.length){rpStop();return}rpShow(y);SFX.tick()};adv();rpTimer=setInterval(adv,1700)});
+function initReplay(){if($('#replay'))rpShow(+($('#rpy').value)||1)}
+
 function rng(){G.rs=(G.rs+0x6D2B79F5)|0;let t=G.rs;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}
 const rnd=(a,b)=>a+(b-a)*rng();
 const chance=p=>rng()<p;
@@ -1858,9 +2047,10 @@ function simulate(){
  const spoil=B.waste*Math.pow((100-M.q)/100,1.2)*(Leff>=2?.8:1.1)*(techB?.8:1)*(L>=4?.7:1);
  const loanPay=()=>{let i=0;F.loans.forEach(l=>{if(l.bal<=0)return;const int=l.bal*l.rate/12;let pr=Math.min(l.bal,Math.max(0,l.pay-int));if(l.shark)pr=Math.min(l.bal,l.pay-int);i+=int;l.bal-=pr;F.cash-=int+pr;cf.repay+=pr});i+=F.credit.bal*F.credit.rate/12+F.od*.22/12;F.cash-=F.credit.bal*F.credit.rate/12+F.od*.22/12;add('interest',i)};
  let insolvent=-1,emergencyUsed=0,creditUsed=0,liquidated=0;
+ R.mcash=[];R.mcash0=open.cash;
  for(let m=0;m<12;m++){
   if(staged&&m===6)capAdd(stagedRest);
-  evs.filter(e=>e.m===m).forEach(e=>{const r=e.e.run(C,m);if(r)R.ev.push(r)});
+  evs.filter(e=>e.m===m).forEach(e=>{const r=e.e.run(C,m);if(r){r.m=m;R.ev.push(r)}});
   const capM=assetCapBase()<laborCap?assetCapBase():laborCap;
   let demand=0;const dk={};
   for(const k in chP){const x=chP[k],c=x.c,s0=M.ch[k].s;
@@ -1893,6 +2083,7 @@ function simulate(){
    if(need>0){F.hold.sort((a,b)=>(INV[a.k]?.sell??.3)-(INV[b.k]?.sell??.3));for(const h of F.hold){if(need<=0)break;const fee=(INV[h.k]?.sell??.3);const take=Math.min(h.v,need/(1-fee));const pr=take*(1-fee);h.v-=take;F.cash+=pr;cf.sell+=pr;invG-=take-pr;need-=pr;liquidated+=pr}F.hold=F.hold.filter(h=>h.v>1)}
    if(need>0){const lim=.4*(F.ar+F.inv)+.25*F.fixed+5000;const av=Math.max(0,lim-F.od);const u=Math.min(need,av);F.od+=u;F.cash+=u;need-=u;emergencyUsed+=u;cf.borrow+=u}
    if(need>0&&insolvent<0)insolvent=m}
+  R.mcash.push(Math.round(F.cash));
  }
  cf.borrow+=creditUsed;
  add('cogs',cogs);add('var',varT);
@@ -2094,7 +2285,7 @@ const MOODS={
 };
 let sceneN=0;
 const hsh=i=>{let x=Math.sin(i*127.1+11.7)*43758.5;return x-Math.floor(x)};
-function paintScene(B,fg,mood){
+function paintScene(B,fg,mood,lvl){
  const M=MOODS[mood]||MOODS.day,u='s'+(++sceneN),city=!!B.abroad,boat=B.art==='boat';
  const g=(id,a,b,x2=0,y2=1)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
  const cloud=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" opacity="${M.clo}"><ellipse cx="0" cy="10" rx="70" ry="18" fill="${M.cl}"/><circle cx="-26" cy="2" r="22" fill="${M.cl}"/><circle cx="6" cy="-6" r="28" fill="${M.cl}"/><circle cx="36" cy="4" r="18" fill="${M.cl}"/><ellipse cx="0" cy="22" rx="66" ry="8" fill="#000" opacity=".07"/></g>`;
@@ -2114,17 +2305,18 @@ function paintScene(B,fg,mood){
  <radialGradient id="warm" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb24a" stop-opacity="0"/></radialGradient>
  <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d969e"/><stop offset="1" stop-color="#5b646c"/></linearGradient>
  </defs>`;
- let b=`<rect width="800" height="320" fill="url(#sky)"/>`;
+ let b=`<g data-px="1"><rect x="-40" y="-20" width="880" height="360" fill="url(#sky)"/>`;
  if(M.stars)b+=Array.from({length:46},(_,i)=>`<circle cx="${(hsh(i)*800).toFixed(0)}" cy="${(hsh(i+99)*170).toFixed(0)}" r="${(.6+hsh(i+7)*1.3).toFixed(1)}" fill="#fff" opacity="${(.35+hsh(i+3)*.6).toFixed(2)}"/>`).join('');
  if(M.sun){b+=`<circle cx="${M.sx}" cy="${M.sy}" r="${M.moon?90:150}" fill="url(#glow)"/>`;
   b+=M.moon?`<circle cx="${M.sx}" cy="${M.sy}" r="26" fill="${M.sun}"/><circle cx="${M.sx-8}" cy="${M.sy-6}" r="5" fill="#d9d4bd"/><circle cx="${M.sx+9}" cy="${M.sy+7}" r="3.5" fill="#d9d4bd"/>`:`<circle cx="${M.sx}" cy="${M.sy}" r="32" fill="${M.sun}"/><circle cx="${M.sx-9}" cy="${M.sy-9}" r="20" fill="#fff" opacity=".45"/>`}
  b+=M.big?cloud(170,60,1.6)+cloud(470,40,1.9)+cloud(720,80,1.5)+cloud(330,95,1.3):cloud(190,58,.8)+cloud(430,92,.6)+cloud(735,130,.55);
+ b+='</g><g data-px="2">';
  if(!city){
   b+=`<path d="M0 182C90 150 170 136 260 150S420 126 520 140 690 150 800 168V240H0z" fill="url(#h1)"/>
   <path d="M0 200c80-40 160-60 260-40s160-10 240-30 200 10 300 40v70H0z" fill="url(#h2)"/><path d="M0 200c80-40 160-60 260-40s160-10 240-30 200 10 300 40" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2"/>
   <path d="M0 215c120-30 200-20 300-5s220-25 500 0v30H0z" fill="url(#h3)"/>
   <rect y="150" width="800" height="80" fill="url(#haze)"/>
-  <rect y="228" width="800" height="92" fill="url(#sea)"/>
+  </g><g data-px="3"><rect x="-40" y="228" width="880" height="112" fill="url(#sea)"/>
   <rect y="228" width="800" height="3" fill="#fff" opacity=".35"/>
   ${M.sun?Array.from({length:7},(_,i)=>`<rect x="${M.sx-60+i*3+hsh(i)*30}" y="${236+i*11}" width="${50-i*4+hsh(i+5)*30}" height="2.5" rx="1.25" fill="${M.glow||'#fff'}" opacity="${(.7-i*.07).toFixed(2)}"/>`).join(''):''}
   <path d="M0 252h800M0 276h800M0 300h800" stroke="#fff" stroke-opacity=".16" stroke-width="2" stroke-dasharray="36 28"/>
@@ -2137,20 +2329,38 @@ function paintScene(B,fg,mood){
    if(lit)for(let r=0;r<Math.floor(bh/18)-1;r++)for(let k=0;k<Math.floor(bw/14);k++){const on=hsh(seed+i*17+r*5+k)<(M.win?M.win*.7:.18);w+=`<rect x="${(x+6+k*14).toFixed(0)}" y="${(240-bh+10+r*18).toFixed(0)}" width="6" height="8" fill="${on&&M.win?'#ffd98a':'#fff'}" opacity="${on?(M.win?.9:.35):.12}"/>`}
    x+=bw;i++}return o+w};
   b+=sky(70,'c1',0,3,0)+`<rect y="120" width="800" height="120" fill="url(#haze)" opacity=".8"/>`+sky(40,'c2',0,21,1)+`<rect y="170" width="800" height="70" fill="url(#haze)" opacity=".45"/>`;
-  b+=`<rect y="236" width="800" height="84" fill="url(#road)"/><rect y="230" width="800" height="12" fill="#d5dbe0"/><rect y="230" width="800" height="2" fill="#fff" opacity=".7"/><rect y="242" width="800" height="4" fill="#000" opacity=".12"/><path d="M0 290h800" stroke="#f4f1e6" stroke-width="4" stroke-dasharray="40 30" opacity=".75"/>`;
+  b+='</g><g data-px="3">';b+=`<rect x="-40" y="236" width="880" height="104" fill="url(#road)"/><rect y="230" width="800" height="12" fill="#d5dbe0"/><rect y="230" width="800" height="2" fill="#fff" opacity=".7"/><rect y="242" width="800" height="4" fill="#000" opacity=".12"/><path d="M0 290h800" stroke="#f4f1e6" stroke-width="4" stroke-dasharray="40 30" opacity=".75"/>`;
   b+=[60,740].map(x=>`<g transform="translate(${x} 150)"><rect x="-2" y="0" width="4" height="84" fill="#3b4450"/><path d="M0 0h16" stroke="#3b4450" stroke-width="4"/><rect x="12" y="2" width="10" height="5" rx="2" fill="${M.win>.5?'#ffe3a1':'#dfe6ea'}"/>${M.win>.5?`<circle cx="17" cy="5" r="22" fill="url(#lamp)"/><ellipse cx="17" cy="84" rx="34" ry="7" fill="#ffe3a1" opacity=".22"/>`:''}</g>`).join('');
   b+=`<g transform="translate(92 140)"><ellipse cx="12" cy="100" rx="40" ry="6" fill="#000" opacity=".18"/><path d="M10 100V20" stroke="url(#trunk)" stroke-width="10" stroke-linecap="round"/><circle cx="10" cy="10" r="34" fill="#3d8a52"/><circle cx="-12" cy="28" r="22" fill="#2f7a46"/><circle cx="32" cy="28" r="22" fill="#2f7a46"/><circle cx="0" cy="0" r="16" fill="#5cae6c"/><circle cx="-16" cy="22" r="9" fill="#4d9e60"/></g>`;
  }
+ b+='</g>';const GR=growthArt(lvl||0,city,boat,M);
  let over=`<rect width="800" height="320" fill="url(#lt)" style="mix-blend-mode:soft-light"/>`;
  if(M.tint)over+=`<rect width="800" height="320" fill="${M.tint[0]}" opacity="${M.tint[1]}" style="mix-blend-mode:multiply"/>`;
  if(M.win>.5)over+=`<ellipse cx="400" cy="210" rx="190" ry="90" fill="url(#warm)" style="mix-blend-mode:screen"/>`;
  if(M.rain)over+=`<g stroke="#dfe8ee" stroke-opacity=".35" stroke-width="1.5">${Array.from({length:70},(_,i)=>{const x=hsh(i)*820,y=hsh(i+40)*300;return `<path d="M${x.toFixed(0)} ${y.toFixed(0)}l-8 22"/>`}).join('')}</g>`;
  over+=`<rect width="800" height="320" fill="url(#vig)"/>`;
- const svg=`<svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(B.industry)} illustration">${d}${b}${fg}${over}</svg>`;
+ const svg=`<svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(B.industry)} illustration">${d}${b}${GR[0]}${fg}${GR[1]}${over}</svg>`;
  return svg.replace(/id="([a-z0-9]+)"/gi,'id="$1'+u+'"').replace(/url\(#([a-z0-9]+)\)/gi,'url(#$1'+u+')');
 }
+
+function person(x,gy,i,sc=1){const sk=['#8d5a3b','#c58c5c','#5e3b27','#e0b48a','#a86b44'][i%5],sh=['#e8624f','#2f80c4','#f2b134','#3aa265','#7a5cc4','#e85d9a'][i%6],tr=['#2b3440','#3b4f6b','#5a4632'][i%3];
+ return `<g transform="translate(${x} ${gy}) scale(${sc})"><ellipse cx="0" cy="0" rx="9" ry="2.5" fill="#000" opacity=".18"/><path d="M-3.5 -1v-11M3.5 -1v-11" stroke="${tr}" stroke-width="4" stroke-linecap="round"/><rect x="-6.5" y="-25" width="13" height="15" rx="5" fill="${sh}"/><circle cx="0" cy="-30.5" r="5.2" fill="${sk}"/><path d="M-5.2 -32a5.2 5.2 0 0 1 10.4 0" fill="#2a1d14" opacity="${i%3?1:.0}"/></g>`}
+function growthArt(lvl,city,boat,M){
+ if(!lvl)return ['',''];const gy=city?240:boat?300:298,night=M.win>.5;let back='',front='';
+ if(boat)back+=`<rect x="560" y="296" width="260" height="10" fill="#8a6440"/><rect x="560" y="296" width="260" height="2" fill="#b58c5e"/>${[580,640,700,760].map(x=>`<rect x="${x}" y="304" width="5" height="20" fill="#6b4a2c"/>`).join('')}`;
+ if(lvl>=2){const pts=[];for(let i=0;i<=14;i++){const x=120+i*47,y=150+Math.sin(i/14*Math.PI)*24;pts.push([x,y])}
+  back+=`<path d="M${pts.map(p=>p.join(' ')).join('L')}" fill="none" stroke="#2b2f33" stroke-opacity=".55" stroke-width="1.2"/>`+pts.slice(1,-1).map((p,i)=>night?`<circle cx="${p[0]}" cy="${p[1]+3}" r="3.2" fill="#ffe3a1"/><circle cx="${p[0]}" cy="${p[1]+3}" r="9" fill="#ffe3a1" opacity=".22"/>`:`<path d="M${p[0]-6} ${p[1]}l6 11 6-11z" fill="${['#e8624f','#f2b134','#2f80c4','#3aa265'][i%4]}"/>`).join('')}
+ if(lvl>=3){const ax=678,top=gy-86;back+=`<g><ellipse cx="${ax+54}" cy="${gy}" rx="70" ry="6" fill="#000" opacity=".16"/><rect x="${ax}" y="${top+16}" width="108" height="70" fill="${city?'#e9e2d6':'#f3e7cf'}"/><rect x="${ax}" y="${top+16}" width="108" height="70" fill="url(#wall)"/><path d="M${ax-8} ${top+18}L${ax+54} ${top-6}L${ax+116} ${top+18}z" fill="${city?'#3b4f6b':'#c2553f'}"/><rect x="${ax+12}" y="${top+30}" width="84" height="14" rx="3" fill="#2b2f33"/><text x="${ax+54}" y="${top+40.5}" text-anchor="middle" font-size="9" font-family="Inter,sans-serif" font-weight="700" fill="#fff">BRANCH 2</text><rect x="${ax+12}" y="${top+52}" width="40" height="26" fill="${night?'#ffd98a':'#8fc6e6'}"/><rect x="${ax+12}" y="${top+52}" width="40" height="26" fill="url(#glass)"/><rect x="${ax+66}" y="${top+52}" width="28" height="34" fill="#6b4a2f"/></g>`;
+  if(lvl>=4)back+=`<g transform="translate(${ax+54} ${top-6})"><path d="M0 0v-30" stroke="#3b4450" stroke-width="2"/><path d="M0 -30h22l-5 6 5 6H0z" fill="#f2b134"/><path d="M8 -24l1.6 3.2 3.4.5-2.5 2.4.6 3.4-3.1-1.6-3.1 1.6.6-3.4-2.5-2.4 3.4-.5z" fill="#fff" transform="translate(2 1) scale(.6)"/></g>`}
+ const spots=boat?[[600,0],[628,1],[656,2],[690,3],[740,4],[770,5],[714,6]]:[[620,0],[166,1],[646,2],[194,3],[606,4],[218,5],[668,6]];
+ const n=[0,2,4,5,7][Math.min(lvl,4)];front+=spots.slice(0,n).map(([x,i])=>person(x,boat?296:gy+(i%2?2:0),i,city?.85:.95)).join('');
+ if(lvl>=3&&!boat)front+=`<g transform="translate(${city?560:574} ${gy})"><ellipse cx="14" cy="0" rx="22" ry="3" fill="#000" opacity=".18"/><circle cx="0" cy="-7" r="7" fill="#222"/><circle cx="30" cy="-7" r="7" fill="#222"/><path d="M0 -8h26l4-16h-8" stroke="#e8624f" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="2" y="-26" width="16" height="13" rx="2" fill="#f2b134"/></g>`;
+ return [back,front];
+}
+function growthLvl(h){if(!h)return 0;if(h.lvl!=null)return h.lvl;const B=biz(),tot=Object.values(B.chans).reduce((s,c)=>s+c.a,0)||1,r=h.rev/tot;let l=r<GT[0]?0:r<GT[1]?1:r<GT[2]?2:r<GT[3]?3:4;if(h.net<0&&l>0&&G.fin.cash<0)l--;return l}
+const GT=[.02,.05,.1,.18];
 function moodOf(h,ev){if(!h)return 'golden';if(ev&&ev.some(e=>e.ic==='storm'&&e.k==='bad'))return 'storm';if(h.net>0&&G.fin.cash>0)return 'day';if(G.fin.cash<=0||h.net<-h.rev*.25)return 'storm';return 'dusk'}
-function scene(id,name,mood){
+function scene(id,name,mood,lvl){
  const B=BIZ.find(b=>b.id===id),nm=String(name||''),t=esc(nm.length<=24?nm:(nm.slice(0,25).replace(/\s+\S*$/,'')||nm.slice(0,24)));
  const fg={
   laptop:`<g transform="translate(230 70)"><ellipse cx="170" cy="222" rx="210" ry="12" fill="#000" opacity=".18"/><rect x="40" y="0" width="260" height="170" rx="12" fill="#2b2f33"/><rect x="52" y="12" width="236" height="146" rx="4" fill="#fff"/><rect x="52" y="12" width="236" height="24" fill="${(B.tint||[])[0]||'#3b5bdb'}"/><text x="170" y="29" text-anchor="middle" font-size="12" font-family="Inter,sans-serif" font-weight="700" fill="#fff">${t}</text><rect x="66" y="48" width="62" height="50" rx="4" fill="#eef2f5"/><rect x="140" y="48" width="62" height="50" rx="4" fill="#eef2f5"/><rect x="214" y="48" width="62" height="50" rx="4" fill="#eef2f5"/><rect x="66" y="104" width="50" height="8" rx="3" fill="#cfd6dc"/><rect x="140" y="104" width="50" height="8" rx="3" fill="#cfd6dc"/><rect x="214" y="104" width="50" height="8" rx="3" fill="#cfd6dc"/><rect x="66" y="124" width="210" height="22" rx="11" fill="${(B.tint||[])[1]||'#1f2f7a'}"/><text x="171" y="139" text-anchor="middle" font-size="11" font-family="Inter,sans-serif" fill="#fff">Add to cart</text><path d="M0 170h340l-24 34H24z" fill="#c8d0d6"/><rect x="140" y="176" width="60" height="6" rx="3" fill="#9aa4ad"/><g transform="translate(330 30)"><rect width="84" height="58" rx="10" fill="#fff" stroke="#d9d9e3"/><text x="42" y="24" text-anchor="middle" font-size="11" font-family="Inter,sans-serif" fill="#555">New order</text><text x="42" y="44" text-anchor="middle" font-size="15" font-family="Inter,sans-serif" font-weight="700" fill="#2f8a4b">+1</text></g></g>`,
@@ -2174,14 +2384,14 @@ function scene(id,name,mood){
   foodtruck:`<g transform="translate(236 112)"><ellipse cx="176" cy="168" rx="200" ry="12" fill="#000" opacity=".18"/><rect x="0" y="16" width="270" height="134" rx="12" fill="#f2a03d"/><rect x="270" y="58" width="78" height="92" rx="10" fill="#e8862f"/><path d="M284 66h44l14 32h-58z" fill="#8fc6e6"/><rect x="28" y="50" width="160" height="56" fill="#3b2a1c"/><path d="M18 50h180l-14-26H32z" fill="#e8624f"/><path d="M40 24v26M70 24v26M100 24v26M130 24v26M160 24v26" stroke="#fff" stroke-width="7" opacity=".7"/><rect x="28" y="104" width="160" height="8" fill="#9c6b3f"/><text x="135" y="136" text-anchor="middle" font-size="15" font-family="Inter,sans-serif" font-weight="700" fill="#fff">${t}</text><circle cx="64" cy="152" r="18" fill="#222"/><circle cx="64" cy="152" r="7" fill="#999"/><circle cx="296" cy="152" r="18" fill="#222"/><circle cx="296" cy="152" r="7" fill="#999"/></g>`,
   house:`<g transform="translate(250 86)"><rect x="20" y="74" width="260" height="120" fill="#fdf1d8"/><path d="M0 80L150 2l150 78z" fill="#2f8a4b"/><text x="150" y="68" text-anchor="middle" font-size="14" font-family="Inter,sans-serif" font-weight="700" fill="#fff">${t}</text><rect x="44" y="98" width="56" height="46" fill="#8fc6e6"/><rect x="200" y="98" width="56" height="46" fill="#8fc6e6"/><path d="M72 98v46M44 121h56M228 98v46M200 121h56" stroke="#fff" stroke-width="3"/><rect x="126" y="114" width="48" height="80" fill="#8a5a2b"/><path d="M174 194h86l-86-18z" fill="#c8d0d6"/><path d="M174 176h86" stroke="#8a8f94" stroke-width="3"/>${[30,50,250,270].map((x,i)=>`<circle cx="${x}" cy="190" r="8" fill="${['#e8624f','#f2a03d','#f2d35b','#e8624f'][i]}"/>`).join('')}</g>`
  }[B.art];
- return paintScene(B,fg,mood);
+ return paintScene(B,fg,mood,lvl||0);
 }
 
 function hud(){
  if(!G||G.phase==='title'){$('#hud').hidden=true;return}
  const F=G.fin,M=G.mk;$('#hud').hidden=false;
  $('#hudin').innerHTML=`<span class="hn"><span class="logo" aria-hidden="true"></span>${esc(G.cfg.name)}</span>
- <span class="hs"><i>Year</i><b>${Math.min(G.year,10)}<small>/10</small></b></span><span class="hs ${F.cash<0?'bad':''}"><i>Cash</i><b class="${F.cash<0?'neg':''}">${xcd(F.cash)}</b></span><span class="hs"><i>Debt</i><b>${xcd(debt())}</b></span><span class="hs"><i>PR</i><b class="${M.pr>=60?'pos':M.pr<40?'neg':''}">${Math.round(M.pr)}</b><span class="prm8"><s style="width:${Math.round(M.pr)}%"></s></span></span><button class="hb" id="savef" type="button" title="Download your game to a file">Save file</button><button class="hb" id="restart" type="button">New game</button>`;
+ <span class="hs"><i>Year</i><b>${Math.min(G.year,10)}<small>/10</small></b></span><span class="hs ${F.cash<0?'bad':''}"><i>Cash</i><b class="${F.cash<0?'neg':''}">${xcd(F.cash)}</b></span><span class="hs"><i>Debt</i><b>${xcd(debt())}</b></span><span class="hs"><i>PR</i><b class="${M.pr>=60?'pos':M.pr<40?'neg':''}">${Math.round(M.pr)}</b><span class="prm8"><s style="width:${Math.round(M.pr)}%"></s></span></span>${sndBtn()}<button class="hb" id="savef" type="button" title="Download your game to a file">Save file</button><button class="hb" id="restart" type="button">New game</button>`;
 }
 
 function setHudH(){const h=$('#hud');if(h&&!h.hidden)document.documentElement.style.setProperty('--hudh',h.offsetHeight+'px')}
@@ -2192,7 +2402,7 @@ function renderAll(){
  hud();
  G.log.forEach((e,i)=>{const last=i===G.log.length-1;if(e.t==='brief')feed.insertAdjacentHTML('beforeend',briefHTML());if(e.t==='you')feed.insertAdjacentHTML('beforeend',you(e.text)+`<div class="worked">Simulated twelve months ›</div>`);if(e.t==='report'){const stale=G.log.slice(i+1).some(z=>z.t==='report');feed.insertAdjacentHTML('beforeend',stale?`<details class="old"><summary>${esc(G.cfg.name)} — Year ${e.r.year} results · revenue ${xcd(e.r.rev)} · net ${sgn(e.r.net)}</summary>${reportHTML(e.r)}</details>`:sim(reportHTML(e.r)))}if(e.t==='final')feed.insertAdjacentHTML('beforeend',sim(finalHTML(e.over)))});
  if(G.phase==='decide'){feed.insertAdjacentHTML('beforeend',sim(sheetHTML()));planBar()}else $('#plan').hidden=true;
- drawCharts();setHudH();
+ drawCharts();setHudH();cashLight();initReplay();
 }
 const pick2=a=>a[Math.floor(Math.random()*a.length)];
 function renderTitle(){
@@ -2268,7 +2478,7 @@ function yearOpener(y,h,econ){
  const goal=y===1?'Survive the launch with cash to spare.':y<5?'Turn the business consistently profitable without exhausting cash.':y<9?'Grow while keeping quality, PR and cash under control.':'Finish strong: your valuation depends on profit, reputation, cash and debt.';
  const delta=(a,b)=>{if(b==null||!isFinite(b)||b===0)return '';const d=(a-b)/Math.abs(b);return `<span class="dl ${d>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${Math.abs(Math.round(d*100))}%</span>`};
  const ek=econ[2]==='good'?'stable':econ[2]==='bad'?'storm':'cloud';
- let o=`<section class="opener m-${mood}"><div class="oa">${scene(biz().id,G.cfg.name,mood)}</div><div class="oo"><span class="kick">${y===1?'Pre-launch':'Chapter '+y+' of 10'} · January to December ${yr}</span><h2>${y===1?'Opening day':'Year '+y}</h2><p>${esc(goal)}</p><div class="tl" aria-label="Year ${y} of 10">${Array.from({length:10},(_,i)=>`<i class="${i+1<y?'past':i+1===y?'now':''}"></i>`).join('')}</div></div></section>`;
+ let o=`<section class="opener m-${mood}"><div class="oa">${scene(biz().id,G.cfg.name,mood,y===1?0:growthLvl(h))}</div><div class="oo"><span class="kick">${y===1?'Pre-launch':'Chapter '+y+' of 10'} · January to December ${yr}</span><h2>${y===1?'Opening day':'Year '+y}</h2><p>${esc(goal)}</p><div class="tl" aria-label="Year ${y} of 10">${Array.from({length:10},(_,i)=>`<i class="${i+1<y?'past':i+1===y?'now':''}"></i>`).join('')}</div></div></section>`;
  if(y>1){o+=`<div class="kpis"><div class="kpi hero2"><span class="l">Opening cash</span><span class="v ${F.cash<0?'neg':''}">${xcd(F.cash)}</span><div class="gauge"><s style="width:${Math.max(2,Math.min(100,cov*50))}%" class="${cov<1?'lo':cov<2?'mid':'hi'}"></s><b style="left:50%"></b></div><span class="small">${cov<1?'Below':'Above'} the suggested reserve of ${xcd(res)} (six weeks of costs)</span></div>
  <div class="kpi"><span class="l">Revenue last year</span><span class="v">${xcd(h.rev)}</span>${delta(h.rev,prev&&prev.rev)}</div>
  <div class="kpi"><span class="l">Net profit last year</span><span class="v ${h.net<0?'neg':'pos'}">${sgn(h.net)}</span></div>
@@ -2316,7 +2526,7 @@ function planBar(){
 function reportHTML(R){
  const B=biz(),N=G.cfg.name;
  const prD=R.pr.to-R.pr.from;
- let h=`<div class="banner res m-${resultMood(R)}"><div class="ba">${scene(B.id,N,resultMood(R))}</div><div class="bo"><span class="kick">Year ${R.year} results · ${esc(R.period)}</span><h2>${R.net>=0?'Profit':'Loss'} <span class="${R.net>=0?'pg':'ng'}">${sgn(R.net)}</span></h2><p>on ${xcd(R.rev)} of revenue</p></div></div><div class="tags">${R.tags.map(t=>tag(t[0],t[1])).join('')}</div>${R.intro.map(p=>`<p>${esc(p)}</p>`).join('')}`;
+ let h=`<div class="banner res m-${resultMood(R)}"><div class="ba">${scene(B.id,N,resultMood(R),growthLvl(G.hist.find(x=>x.y===R.year)))}</div><div class="bo"><span class="kick">Year ${R.year} results · ${esc(R.period)}</span><h2>${R.net>=0?'Profit':'Loss'} <span class="${R.net>=0?'pg':'ng'}">${sgn(R.net)}</span></h2><p>on ${xcd(R.rev)} of revenue</p></div></div><div class="tags">${R.tags.map(t=>tag(t[0],t[1])).join('')}</div>${badgeStrip(R.badges)}${R.mcash?paperHTML(R):''}${R.intro.map(p=>`<p>${esc(p)}</p>`).join('')}`;
  h+=`<h3>1. Strategic execution</h3><div class="card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(R.stLabel)}</b><span class="eyebrow" style="color:var(--${R.as[0][2]==='good'?'g':R.as[0][2]==='info'?'b':R.as[0][2]==='warn'?'a':'r'})">${esc(R.as[0][1])}</span></div><ul>${R.launched.length?`<li>Launched: ${esc(R.launched.join(', '))}.</li>`:''}<li>Team: ${esc(R.staffLine)}</li>${R.roles.length?`<li>Contracted skills you lack: ${esc(R.roles.map(r=>r[0]+' ('+xcd(r[1])+')').join(', '))}.</li>`:''}${R.finNote?`<li>${esc(R.finNote)}</li>`:''}<li>Economy: ${esc(ECON[R.econ][0])} (forecast was ${esc(ECON[R.fc][0].toLowerCase())}).</li><li>Founder workload: ${Math.round(R.bw*100)}% of capacity.</li></ul></div>`;
  if(R.startup){h+=`<div class="card"><b>Startup execution</b><div class="big pos">${xcd(G.cfg.capital)}</div>${tbl([...R.startup.mand.filter(x=>x[1]).map(x=>[x[0],x[1]]),[B.asset.charAt(0).toUpperCase()+B.asset.slice(1),R.startup.equip],['Uncommitted capital (working capital)',Math.max(0,G.cfg.capital-R.startup.total-Math.max(0,R.startup.mand.reduce((a,x)=>a+x[1],0)-R.startup.total))],['Total',G.cfg.capital,1]])}<p class="small">Licensing, branding and legal costs are expensed as pre-opening costs; deposits are held as assets.</p></div>`}
  h+=`<h3>2. Operating performance</h3><div class="card"><b>Monthly revenue</b><div class="small">${esc(N)} Year ${R.year}, XCD.${R.lost>1000?' Hatched: orders turned away for lack of capacity.':''}</div><svg class="chart" data-chart="m" data-v="${R.monthly.map(Math.round).join(',')}" aria-label="Monthly revenue chart"></svg></div>
@@ -2345,8 +2555,9 @@ function finalHTML(over){
  const mlt=wealth/cap;
  const grade=over?'F':mlt>=6?'S':mlt>=3?'A':mlt>=1.5?'B':mlt>=.8?'C':'D';
  const tot=H.reduce((a,x)=>a+x.rev,0),totN=H.reduce((a,x)=>a+x.net,0);
- return `<div class="banner res m-${over?'storm':'night'}"><div class="ba">${scene(biz().id,G.cfg.name,over?'storm':'night')}</div><div class="bo"><span class="kick">${over?'The end of the road':'Ten years complete'}</span><h2>${over?'Insolvency':'Final assessment'}</h2><p>Grade ${esc(grade)}</p></div></div><h2 class="rh" hidden>${esc(G.cfg.name)}</h2><div class="tags">${over?tag('Business failed in Year '+l.y,'bad'):tag('Simulation completed','good')}${tag('Grade '+grade,grade<'C'||grade==='S'?'good':'bad')}</div>
+ return `<div class="banner res m-${over?'storm':'night'}"><div class="ba">${scene(biz().id,G.cfg.name,over?'storm':'night',growthLvl(l))}</div><div class="bo"><span class="kick">${over?'The end of the road':'Ten years complete'}</span><h2>${over?'Insolvency':'Final assessment'}</h2><p>Grade ${esc(grade)}</p></div></div><h2 class="rh" hidden>${esc(G.cfg.name)}</h2><div class="tags">${over?tag('Business failed in Year '+l.y,'bad'):tag('Simulation completed','good')}${tag('Grade '+grade,grade<'C'||grade==='S'?'good':'bad')}</div>
  ${over?`<p>${esc(G.cfg.name)} ran out of cash and could no longer borrow. Suppliers stopped deliveries, staff went unpaid and the bank called in its facilities. The business is placed into receivership.</p>`:''}
+ ${replayHTML()}${cabinetHTML()}
  <h3>The complete journey</h3><div class="card"><b>Revenue and net profit by year</b><svg class="chart" data-chart="y" data-v="${H.map(x=>Math.round(x.rev)).join(',')}" data-n="${H.map(x=>Math.round(x.net)).join(',')}" aria-label="Revenue by year chart"></svg></div>
  <div class="scroll"><table class="stack"><thead><tr><th>Year</th><th class="n">Revenue</th><th class="n">Net profit</th><th class="n">Cash</th><th class="n">PR</th></tr></thead><tbody>${H.map(x=>`<tr><td>${x.y}</td><td class="n">${acc(x.rev)}</td><td class="n ${x.net<0?'neg':''}">${acc(x.net)}</td><td class="n">${acc(x.cash)}</td><td class="n">${Math.round(x.pr)}</td></tr>`).join('')}<tr class="tot"><td>Total</td><td class="n">${acc(tot)}</td><td class="n">${acc(totN)}</td><td></td><td></td></tr></tbody></table></div>
  <h3>Final business position</h3><div class="card"><div class="grid2"><div class="kpi"><div class="l">Annual revenue</div><div class="v">${xcd(l.rev)}</div></div><div class="kpi"><div class="l">Annual net profit</div><div class="v ${l.net<0?'neg':'pos'}">${xcd(l.net)}</div></div><div class="kpi"><div class="l">Closing cash</div><div class="v">${xcd(F.cash)}</div></div><div class="kpi"><div class="l">Debt</div><div class="v">${xcd(debt())}</div></div><div class="kpi"><div class="l">PR score</div><div class="v">${Math.round(G.mk.pr)}/100</div></div><div class="kpi"><div class="l">Customers · followers</div><div class="v">${l.cust.toLocaleString()} · ${G.mk.fol.toLocaleString()}</div></div></div></div>
@@ -2379,6 +2590,8 @@ function submitYear(){
  if(invs.length)lines.push('Investments: '+invs.join('; '));
  G.log.push({t:'you',text:`${G.cfg.name} Year ${G.year} decisions:\n`+lines.join('\n')});
  const R=simulate();
+ R.close=Math.round(G.fin.cash);const hh=lastH();if(hh&&hh.y===R.year){hh.mood=resultMood(R);hh.lvl=growthLvl(hh);hh.head=paperHead(R)[0]}
+ R.badges=checkBadges(R);
  G.log.push({t:'report',r:R});
  const over=R.insolvent>=0;
  if(over){G.phase='over';G.log.push({t:'final',over:1})}
@@ -2423,7 +2636,7 @@ document.addEventListener('click',e=>{
  if(t.dataset.iv){const k=t.dataset.iv;G.draft.inv[k]=t.dataset.buy!=null?{buy:+t.dataset.buy}:{sell:+t.dataset.sell};refreshDec('inv');return}
  if(t.dataset.deal!=null){G.draft.deal=t.dataset.deal==='1';refreshDec('inv');return}
  if(t.id==='pltog'){const el=$('#plan');el.dataset.open=el.dataset.open==='1'?'0':'1';planBar();return}
- if(t.id==='submit'){if(!allDone())return;t.disabled=true;t.textContent='Simulating twelve months…';t.classList.add('pulse');setTimeout(()=>{submitYear();renderAll();const reps=feed.querySelectorAll('.msg.you');const lastYou=reps[reps.length-1];if(lastYou)lastYou.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},matchMedia('(prefers-reduced-motion: reduce)').matches?50:900);return}
+ if(t.id==='submit'){if(!allDone())return;t.disabled=true;t.textContent='Simulating twelve months…';t.classList.add('pulse');setTimeout(()=>{submitYear();const R=G.log.filter(z=>z.t==='report').at(-1).r;playYear(R,()=>{renderAll();const reps=feed.querySelectorAll('.msg.you');const lastYou=reps[reps.length-1];if(lastYou)lastYou.scrollIntoView({behavior:RM()?'auto':'smooth'});badgeToasts(R.badges)})},RM()?50:300);return}
  if(t.id==='restart'){$('#dlgin').innerHTML=`<h3 style="margin-top:0">Start a new game?</h3><p>Your current simulation (${esc(G.cfg.name)}, Year ${Math.min(G.year,10)}) will be discarded.</p><div style="display:flex;gap:10px"><button class="btn" id="yes" type="button">Start over</button><button class="btn ghost" id="no" type="button">Keep playing</button></div>`;$('#dlg').showModal();return}
  if(t.id==='no'){$('#dlg').close();return}
  if(t.id==='yes'||t.id==='again'){$('#dlg').open&&$('#dlg').close();try{localStorage.removeItem(SAVE)}catch(e){}G=null;setup={capital:30000,skills:{},other:'',biz:'random',diff:'Hard',name:''};renderSetup();return}
