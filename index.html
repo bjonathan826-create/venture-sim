@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Founder’s Gauntlet</title>
-<meta name="claude:search" content="Founder’s Gauntlet: a ten-year small-business simulation game set in the Caribbean and around the world, played in Eastern Caribbean dollars. You set your starting capital and qualifications, receive a business, then make twelve-plus clickable management decisions with execution parameters each year and read a full annual report with profit and loss, balance sheet, emergencies, PR score and management assessment. Fifty businesses in the Eastern Caribbean and cities worldwide, four animated coaches who review every year, a year-end newspaper, badges and a decade replay. Similar to a business tycoon or management sim, styled like a clean chat transcript.">
+<meta name="claude:search" content="Founder’s Gauntlet: a ten-year small-business simulation game set in the Caribbean and around the world, played in Eastern Caribbean dollars. You set your starting capital and qualifications, receive a business, then make twelve-plus clickable management decisions with execution parameters each year and read a full annual report with profit and loss, balance sheet, emergencies, PR score and management assessment. Fifty hand-made businesses plus a mix-and-match builder (any industry, 69 cities, six business models and optional twists), four animated coaches who review every year, a year-end newspaper, badges and a decade replay. Similar to a business tycoon or management sim, styled like a clean chat transcript.">
 <meta name="theme-color" content="#0f2f4d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Founder’s Gauntlet">
@@ -435,6 +435,15 @@ body.broke .hs.cashp{border-color:var(--r)}
 @keyframes talk{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
 .coach.talk .say::after{content:"▍";animation:cur .7s steps(1) infinite;margin-left:1px;color:var(--mut)}@keyframes cur{50%{opacity:0}}
 @media(max-width:600px){.cav{width:62px;height:62px}}
+.bz.mix .th{background:linear-gradient(135deg,#3b5bdb,#7a5cc4)}
+.mixer{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--sh)}
+.mixer[hidden]{display:none}
+.mx-prev{border-radius:16px;overflow:hidden;background:var(--soft);display:flex;flex-direction:column;align-self:start}.mx-prev .th{display:block;aspect-ratio:2/1;overflow:hidden}.mx-prev .th svg{width:100%;height:100%;display:block}
+.mx-pt{padding:12px 14px;display:flex;flex-direction:column;gap:3px}.mx-pt .kick{align-self:flex-start}.mx-pt b{font-family:var(--disp);font-size:20px}.mx-pt small{color:var(--mut)}.mx-pt .bdg{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.mx-ctl{display:flex;flex-direction:column;gap:4px;min-width:0}.mx-ctl select{width:100%;font:inherit;font-size:15px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:6px}
+.mx-q{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.mx-q .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.mx-q .chip:disabled{opacity:.35}
+.mx-act{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+@media(max-width:700px){.mixer{grid-template-columns:1fr}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1554,7 +1563,7 @@ for(const [id,o] of Object.entries(MOVE)){const B=BIZ.find(b=>b.id===id);if(!B)c
 
 /* ===== 10 new hand-made businesses (money in Caribbean-baseline XCD; kf scales the international ones) ===== */
 BIZ.push(
-{id:'brewery',art:'bar',tint:['#c98a1b','#3b2a12'],kf:1.8,place:'Prague',region:'Czechia',island2:'Brno',tax:.21,
+{id:'brewery',industry:'Craft brewery and taproom',art:'bar',tint:['#c98a1b','#3b2a12'],kf:1.8,place:'Prague',region:'Czechia',island2:'Brno',tax:.21,
  names:['Vinohrady Brewing','Žižkov Taproom','Vltava Craft Ales','Letná Pivovar'],
  model:'Brew craft beer in small batches; pour it in your own taproom, sell kegs to pubs and restaurants, bottle for shops and run brewery tours.',diff:'Hard',
  chal:['Czechs drink the world’s cheapest lager','Big breweries tie pubs into exclusive contracts','Excise duty is paid before you sell','Hops and malt prices swing','Stag parties can damage your reputation','Tanks and kegs cost a fortune','Tourists will pay for something special'],
@@ -1573,7 +1582,7 @@ BIZ.push(
  side:['open a beer garden by the river',35000],isl:70000,islFix:24000,
  sp:{n:'Prague beer festival',a:'medium',fit:1.4,c:.012,d:'A branded bar and live tapping at the city beer festival.'},
  inc:'A batch of beer was infected and customers got sick.',ev:['badbatch','pubtie']},
-{id:'bubbletea',mk:0.8,art:'cafe',tint:['#e88aa8','#5a2a3a'],kf:1.8,place:'Taipei',region:'Taiwan',island2:'Taichung',tax:.20,hurr:.03,stormN:'Typhoon',
+{id:'bubbletea',industry:'Bubble-tea shop',mk:0.8,art:'cafe',tint:['#e88aa8','#5a2a3a'],kf:1.8,place:'Taipei',region:'Taiwan',island2:'Taichung',tax:.20,hurr:.03,stormN:'Typhoon',
  names:['Ximen Pearl House','Da’an Boba Lab','Shilin Tea Garden','Zhongshan Milk Tea'],
  model:'Brew fresh tea and cook tapioca pearls every few hours; sell bubble tea over the counter, through delivery apps and from a night-market stall; supply offices.',diff:'Hard',
  chal:['A bubble tea shop on every corner','Pearls go hard after four hours','Delivery apps take 30% commission','Tea leaf and sugar prices','Typhoon season shuts the city','Copycat flavours within a week','Taiwanese drink tea every day'],
@@ -1592,7 +1601,7 @@ BIZ.push(
  side:['open a dessert café',30000],isl:55000,islFix:20000,
  sp:{n:'Lantern festival tea stand',a:'medium',fit:1.4,c:.012,d:'Free tea tastings at the city lantern festival.'},
  inc:'A customer found a foreign object in a drink and posted it online.',ev:['pearlcost','viralflavour']},
-{id:'retreat',art:'villa',kf:.6,coast:1,place:'Canggu, Bali',region:'Indonesia',island2:'Ubud',tax:.22,
+{id:'retreat',industry:'Surf and yoga retreat',art:'villa',kf:.6,coast:1,place:'Canggu, Bali',region:'Indonesia',island2:'Ubud',tax:.22,
  names:['Batu Bolong Retreat','Echo Beach Surf & Yoga','Canggu Rice Field Retreat','Pererenan Wellness House'],
  model:'Run surf-and-yoga retreats in a villa near the beach: week-long packages for overseas guests, drop-in classes, surf lessons and corporate wellness trips.',diff:'Hard',
  chal:['Hundreds of retreats compete on Instagram','Foreign-ownership rules mean a local partner','Visa rules for teachers keep changing','Rainy season empties the island','Booking platforms take big commissions','Bad reviews spread fast','Remote workers want community'],
@@ -1611,7 +1620,7 @@ BIZ.push(
  side:['open a healthy café',30000],isl:60000,islFix:22000,
  sp:{n:'Bali spirit festival',a:'medium',fit:1.4,c:.012,d:'Host free sunrise yoga sessions at the festival.'},
  inc:'A guest was badly hurt in a surf lesson and is posting about it.',ev:['visarule','surfinjury']},
-{id:'flowers',mk:1.5,art:'farm',tint:['#e8624f','#2f6b3a'],kf:.4,coast:1,place:'Naivasha',region:'Kenya',island2:'Nakuru',tax:.30,
+{id:'flowers',industry:'Cut-flower farm and exporter',mk:1.5,art:'farm',tint:['#e8624f','#2f6b3a'],kf:.4,coast:1,place:'Naivasha',region:'Kenya',island2:'Nakuru',tax:.30,
  names:['Lake Naivasha Blooms','Rift Valley Roses','Hell’s Gate Flowers','Crescent Island Stems'],
  model:'Grow roses and summer flowers in greenhouses by Lake Naivasha; ship them by air to the Amsterdam auction, supermarkets in Europe and florists in Nairobi.',diff:'Very hard',
  chal:['Air-freight costs decide your margin','The Dutch auction price changes daily','Valentine’s Day is half your year','Water from the lake is under pressure','Pests and fungus in greenhouses','The shilling and euro move against you','Europe buys millions of Kenyan roses'],
@@ -1630,7 +1639,7 @@ BIZ.push(
  side:['grow vegetables for Nairobi supermarkets',30000],isl:60000,islFix:18000,
  sp:{n:'Naivasha schools sports day',a:'small',fit:1.2,c:.008,d:'Kits and prizes for the local schools sports day.'},
  inc:'Workers protested over pay and the story reached European newspapers.',ev:['freightspike','botrytis']},
-{id:'escape',mk:0.7,art:'house',tint:['#5b3fa0','#1a1030'],kf:1.5,place:'Budapest',region:'Hungary',island2:'Vienna',tax:.09,
+{id:'escape',industry:'Escape-room venue',mk:0.7,art:'house',tint:['#5b3fa0','#1a1030'],kf:1.5,place:'Budapest',region:'Hungary',island2:'Vienna',tax:.09,
  names:['Ruin Bar Riddles','Danube Lock Rooms','Pest Puzzle House','Castle Hill Escapes'],
  model:'Build themed escape rooms in old apartment buildings; sell bookings to friends, tourists and stag parties, run team-building for companies and sell game kits online.',diff:'Medium',
  chal:['Budapest has over 100 escape rooms','A room gets stale after a year','Building rooms is expensive','Fire-safety inspections','Bad reviews kill bookings','Players break props','Tourists love Budapest’s escape rooms'],
@@ -1649,7 +1658,7 @@ BIZ.push(
  side:['open a board-game café',25000],isl:50000,islFix:18000,
  sp:{n:'Sziget festival pop-up room',a:'medium',fit:1.3,c:.012,d:'A free mini escape room at the island music festival.'},
  inc:'A player was trapped when a lock jammed and called the police.',ev:['stale','propsmash']},
-{id:'barber',mk:0.7,art:'shop',tint:['#b71c1c','#16324a'],kf:3.6,place:'Atlanta, Georgia',region:'United States',island2:'Savannah',tax:.26,
+{id:'barber',industry:'Barbershop and grooming',mk:0.7,art:'shop',tint:['#b71c1c','#16324a'],kf:3.6,place:'Atlanta, Georgia',region:'United States',island2:'Savannah',tax:.26,
  names:['Peachtree Fade Co.','Old Fourth Ward Cuts','Little Five Barbers','West End Grooming'],
  model:'Run a barbershop and grooming lounge: walk-in cuts, booked appointments, a members club, men’s grooming products and on-set grooming for film crews.',diff:'Medium',
  chal:['Star barbers rent their own chairs and leave','A barbershop on every block','Licensing for every barber','Customers follow barbers, not shops','No-shows on booked slots','Rent in popular neighbourhoods','Atlanta’s film industry needs groomers'],
@@ -1668,7 +1677,7 @@ BIZ.push(
  side:['open a sneaker and streetwear corner',25000],isl:45000,islFix:15000,
  sp:{n:'Neighbourhood back-to-school day',a:'small',fit:1.3,c:.008,d:'Free haircuts and school supplies at the community centre.'},
  inc:'A customer got a bad skin infection and blamed your clippers.',ev:['chairrent','noshows']},
-{id:'games',art:'laptop',tint:['#7a5cc4','#1f2f7a'],kf:3.6,online:1,place:'Helsinki',region:'Finland',island2:'Tampere',tax:.20,lowOwn:1,
+{id:'games',industry:'Mobile game studio',art:'laptop',tint:['#7a5cc4','#1f2f7a'],kf:3.6,online:1,place:'Helsinki',region:'Finland',island2:'Tampere',tax:.20,lowOwn:1,
  names:['Kallio Pixel Works','Northern Lights Games','Suomenlinna Studio','Huvila Play'],
  model:'Make mobile puzzle games; earn from in-game purchases and ads, publishing deals, work-for-hire for bigger studios and licensing your characters.',diff:'Very hard',
  chal:['Thousands of new games launch every day','Most games never earn back their cost','App stores take 15–30%','Paid user acquisition is expensive','Good developers get offers from big studios','A hit is unpredictable','Players spend billions on mobile games'],
@@ -1687,7 +1696,7 @@ BIZ.push(
  side:['make a board game of your hit',25000],isl:50000,islFix:15000,
  sp:{n:'Helsinki game jam',a:'small',fit:1.3,c:.008,d:'Food, prizes and mentors for a 48-hour game jam.'},
  inc:'Players found a bug that let them get paid items for free.',ev:['featured','storeban']},
-{id:'mascamp',mk:1.4,art:'tent',tint:['#e8624f','#7a1a10'],place:'Grenada',island2:'Carriacou',tax:.28,hurr:.1,
+{id:'mascamp',industry:'Carnival mas camp and costume maker',mk:1.4,art:'tent',tint:['#e8624f','#7a1a10'],place:'Grenada',island2:'Carriacou',tax:.28,hurr:.1,
  names:['Spice Isle Mas Camp','Jab Jab Collective','St George’s Carnival Co.','Grand Anse Mas'],
  model:'Design and sew carnival costumes; sell band memberships for Spicemas, rent costumes, make costumes for other bands and sell feathered pieces to the diaspora abroad.',diff:'Hard',
  chal:['Half your year’s sales happen in August','Feathers, beads and fabric are imported','Masqueraders pay late, then all at once','Sewing teams work through the night','Rival bands poach designers','Rain on the road','The diaspora flies home for carnival'],
@@ -1706,7 +1715,7 @@ BIZ.push(
  side:['make Jab Jab merchandise',20000],isl:40000,islFix:15000,
  sp:{n:'Children’s carnival parade',a:'medium',fit:1.4,c:.012,d:'Free costumes for a school band in the kiddies’ parade.'},
  inc:'A costume collapsed on stage at the national show.',ev:['feathers','roadrain']},
-{id:'watertaxi',mk:1.4,art:'boat',place:'St Vincent and the Grenadines',island2:'Bequia',tax:.30,hurr:.12,
+{id:'watertaxi',industry:'Water taxi and boat shuttle',mk:1.4,art:'boat',place:'St Vincent and the Grenadines',island2:'Bequia',tax:.30,hurr:.12,
  names:['Grenadines Water Taxi','Bequia Express Boats','Tobago Cays Shuttle','Kingstown Harbour Taxis'],
  model:'Run fast water taxis between Kingstown, Bequia and the Grenadines; carry tourists, locals and cargo; charter boats to yachts and hotels.',diff:'Very hard',
  chal:['Fuel is your biggest cost','The government ferry is cheaper','Rough seas cancel trips','Boat captains need licences','Engine breakdowns strand passengers','Safety inspections','Yachts and hotels need reliable boats'],
@@ -1725,7 +1734,7 @@ BIZ.push(
  side:['open a dockside snack bar',25000],isl:60000,islFix:20000,
  sp:{n:'Bequia Easter regatta',a:'medium',fit:1.4,c:.012,d:'Official spectator boats for the regatta.'},
  inc:'A boat lost power at sea with passengers on board.',ev:['fuelspike','ferrycut']},
-{id:'provision',mk:1.2,art:'truck',place:'Antigua and Barbuda',island2:'Barbuda',tax:.25,hurr:.1,
+{id:'provision',industry:'Yacht and villa provisioning',mk:1.2,art:'truck',place:'Antigua and Barbuda',island2:'Barbuda',tax:.25,hurr:.1,
  names:['English Harbour Provisions','Falmouth Yacht Supply','Nelson’s Galley Co.','Jolly Harbour Chandlery'],
  model:'Supply yachts and superyachts with food, wine, parts and laundry; run a chandlery shop and deliver to villas and charter fleets.',diff:'Hard',
  chal:['Superyacht chefs want impossible ingredients by tomorrow','Imported food spoils in the heat','Yachts pay on departure, or not at all','Customs paperwork for duty-free supplies','The winter season is short','Big competitors in St Martin','Sailing week brings thousands of sailors'],
@@ -1794,7 +1803,7 @@ const MSTRAT=[
 const MGMT=[['Informal, owner-managed',0,0],['Weekly financial and operational reviews',300,0],['Monthly management accounts and KPI tracking',1200,0],['Inventory, sales and financial controls',4500,3000],['Integrated system with forecasting, targets and quality controls',9000,12000]];
 
 /* ================= helpers ================= */
-const biz=()=>BIZ.find(b=>b.id===G.cfg.biz);
+const biz=()=>BIZ.find(b=>b.id===G.cfg.biz)||(G.cfg.mix?mixAdd(G.cfg.mix):undefined);
 const sk=k=>(G.cfg.skills[k]||0);
 const best=ks=>Math.max(0,...ks.map(sk));
 const diy=ks=>[.35,.65,.85,1][best(ks)];
@@ -1805,7 +1814,7 @@ const loanBal=()=>G.fin.loans.reduce((s,l)=>s+l.bal,0);
 const debt=()=>loanBal()+G.fin.credit.bal+G.fin.od;
 const lastH=()=>G.hist[G.hist.length-1];
 const has=id=>G.issues.find(i=>i.id===id);
-const chDef=k=>{const B=biz();if(k==='side')return{l:'Side venture: '+B.side[0],a:260000,gm:.33,sm:.3,b2b:0,se:'tourism',el:1.2,t:60,cx:0};const base=B.chans[k.replace('@','')];if(k.endsWith('@'))return{...base,l:base.l+' — '+B.island2,a:base.a*.6*MKT*dfA(),gm:base.gm+GMB+dfG()+(GMX[B.id]||0)};return{...base,a:base.a*MKT*dfA()*(B.mk||1),gm:base.gm+GMB+dfG()+(GMX[B.id]||0)}};const dfA=()=>({Normal:1.15,Hard:1,Brutal:.9}[G.cfg&&G.cfg.diff]||1),dfG=()=>({Normal:.03,Hard:0,Brutal:-.02}[G.cfg&&G.cfg.diff]||0);const GMX={flowers:.12,watertaxi:.09,mascamp:.06,provision:.06,escape:-.22,barber:-.09,bubbletea:-.12,roastery:.1,kente:.04,agency:.08,tours:.06,garage:.04,sauce:.06,solar:.09,construction:.14,pharmacy:.05,eldercare:0,fishing:.05,tutoring:.03,courier:.03,farm:.04};const MKT=1.7,GMB=.06;
+const chDef=k=>{const B=biz();if(k==='side')return{l:'Side venture: '+B.side[0],a:260000,gm:.33,sm:.3,b2b:0,se:'tourism',el:1.2,t:60,cx:0};const base=B.chans[k.replace('@','')];if(k.endsWith('@'))return{...base,l:base.l+' — '+B.island2,a:base.a*.6*MKT*dfA(),gm:base.gm+GMB+dfG()+(GMX[B.base||B.id]||0)};return{...base,a:base.a*MKT*dfA()*(B.mk||1),gm:base.gm+GMB+dfG()+(GMX[B.base||B.id]||0)}};const dfA=()=>({Normal:1.15,Hard:1,Brutal:.9}[G.cfg&&G.cfg.diff]||1),dfG=()=>({Normal:.03,Hard:0,Brutal:-.02}[G.cfg&&G.cfg.diff]||0);const GMX={flowers:.12,watertaxi:.09,mascamp:.06,provision:.06,escape:-.22,barber:-.09,bubbletea:-.12,roastery:.1,kente:.04,agency:.08,tours:.06,garage:.04,sauce:.06,solar:.09,construction:.14,pharmacy:.05,eldercare:0,fishing:.05,tutoring:.03,courier:.03,farm:.04};const MKT=1.7,GMB=.06;
 const activeCh=()=>Object.keys(G.mk.ch).filter(k=>G.mk.ch[k].on);
 function refRev(){const B=biz();const tot=Object.values(B.chans).reduce((s,c)=>s+c.a,0);const h=lastH();return h?Math.max(h.rev,40000):Math.min(Math.max(G.cfg.capital*3,60000),tot*.15)}
 function rolesCost(rev){const B=biz();return B.roles.filter(r=>best(r.sk)===0).map(r=>[r.n,Math.round(r.c*wage()*clamp(.6+rev/1e6,.6,1.3))])}
@@ -2005,7 +2014,7 @@ const EVENTS={
  rent:{p:()=>.12,m:[0,6],run(c,m){const r=rnd(.15,.25);G.mk.rentM=(G.mk.rentM||1)*(1+r);c.rentUp(m,r);return{ic:'up',k:'bad',n:'Landlord raises the rent',c:'+'+pc(r,0)+' premises costs',d:'Your landlord increased rent at renewal. The increase is permanent.'}}},
  quit:{p:c=>c.heads>0?(.08+(c.pay===0?.15:0)+(c.train===0?.07:0)+(has('turnover')?.15:0)):0,m:[2,4,6,9],run(c,m){const l=nice(2000+biz().sal[0]*.1);c.cost(m,l,'people');c.capHit(m,.9,2);if(chance(.4)&&!has('turnover'))c.issue('turnover');return{ic:'people',k:'bad',n:'Key employee resigns',c:xcd(l)+' to replace',d:'Your most capable employee left for a better offer. Output fell while you recruited.'}}},
  burnout:{p:c=>.03+c.over*.4+(G.mk.lowPay>=2?.08:0)+(has('burnout')?.2:0),m:[3,5,7,9],run(c,m){c.cost(m,3000,'people');c.dem(m,.85,2);if(!has('burnout'))c.issue('burnout');return{ic:'alert',k:'bad',n:'Founder burnout',c:'XCD $3,000 temporary cover',d:'Months of overwork caught up with you. You were ill for weeks and decisions slipped.'}}},
- cyber:{p:c=>.04+(biz().id==='agency'||c.L>=4?.04:0)-(sk('it')?.03:0),m:[1,4,7,10],run(c,m){const l=nice(rnd(2500,10000));c.cost(m,l,'emerg');return{ic:'lock',k:'bad',n:'Cyber attack',c:xcd(l),d:'Ransomware locked your computers. Recovery took a week.'}}},
+ cyber:{p:c=>.04+((biz().base||biz().id)==='agency'||c.L>=4?.04:0)-(sk('it')?.03:0),m:[1,4,7,10],run(c,m){const l=nice(rnd(2500,10000));c.cost(m,l,'emerg');return{ic:'lock',k:'bad',n:'Cyber attack',c:xcd(l),d:'Ransomware locked your computers. Recovery took a week.'}}},
  viral:{p:c=>c.digital?.12:.03,m:[2,4,6,8,10],run(c,m){if(c.q>=65){c.pr+=6;c.fol+=2000;c.dem(m,1.06,12-m);return{ic:'star',k:'good',n:'A post about you goes viral',c:'+6 PR',d:'A customer’s glowing video was shared thousands of times across the region.'}}c.pr-=7;c.dem(m,.95,3);return{ic:'down',k:'bad',n:'A complaint goes viral',c:'−7 PR',d:'A customer’s angry video about your service was shared thousands of times.'}}},
  contract:{p:c=>G.mk.pr>=65?.15:.03,m:[3,6,9],run(c,m){const v=nice(c.ref*rnd(.04,.08));c.windfall(m,v);return{ic:'up',k:'good',n:'Large one-off contract won',c:'+'+xcd(v)+' sales',d:'Your reputation won you a large one-off order from a public body.'}}},
  fire:{p:c=>.015*(c.bcp===0?1.3:1),m:[0,2,4,6,8,10],run(c,m){const fx=G.fin.fixed*rnd(.5,.9),iv=G.fin.inv*rnd(.6,1);c.writeDown(fx);c.loseInv(iv);c.revHit(m,c.bcp===2?.5:.2,2,.6);const rec=c.claim(fx+iv,'prop')+c.bi(c.estMonthGP*2.5);c.cashIn(m,rec,'Insurance recoveries');return{ic:'fire',k:'bad',n:'Fire',c:xcd(fx+iv)+' destroyed'+(rec?' · '+xcd(rec)+' recovered':' · uninsured'),d:'An electrical fire destroyed equipment and stock. Operations were disrupted for months.'}}},
@@ -2060,6 +2069,179 @@ Object.assign(EVENTS,{
  laundryquota:evB('laundry',.2,[1,7],capE({cap:.85,capN:3,ic:'people',n:'Foreign-worker quota cut',c:'Fewer staff for three months',d:'New quota rules meant two machine operators could not renew their work permits.'}))
 });
 delete EVENTS.ash;BIZ.find(b=>b.id==='eldercare').ev=['nurseleaves','heatcare'];BIZ.find(b=>b.id==='laundry').ev=['washer','laundryquota'];
+/* ===== mix & match: industry × city × model × twists ===== */
+const HB=()=>BIZ.filter(b=>!b.gen);
+const BKF={ecom:3.5,saas:3.5,creator:3.6,etsy:1.8,vintage:3,lingo:.9,roastery:3.4,bikeshop:3.4,ramen:2.8,phonefix:.4,kente:.4,cleaning:3.5,pawpals:3.6,cloudkitchen:2.5};
+/* flags: c Caribbean · k beach scene · p sea and port · t tourist city · m dense metro (no farms) · s southern seasons · n carnival culture · w snow */
+const LOCS=[
+ ['grd','Grenada','',.95,.30,'ckptn','Carriacou','Grand Anse|St George’s|Morne Rouge|Grenville',.1],
+ ['lca','St Lucia','',1,.30,'ckptn','Martinique','Rodney Bay|Soufrière|Gros Islet|Castries',.1],
+ ['svg','St Vincent and the Grenadines','',.85,.30,'ckptn','Bequia','Kingstown|Villa|Bequia|Arnos Vale',.12],
+ ['dma','Dominica','',.8,.25,'ckptn','Guadeloupe','Roseau|Portsmouth|Scotts Head|Calibishie',.11],
+ ['atg','Antigua and Barbuda','',1.15,.25,'ckptn','Barbuda','English Harbour|Jolly Harbour|St John’s|Dickenson Bay',.1],
+ ['kna','St Kitts and Nevis','',1.1,.33,'ckptn','Nevis','Basseterre|Frigate Bay|Charlestown|Cayon',.1],
+ ['aia','Anguilla','',1.4,0,'ckptn','St Martin','Sandy Ground|Shoal Bay|The Valley|Meads Bay',.13],
+ ['msr','Montserrat','',.9,.30,'ckpn','Antigua','Brades|Little Bay|Salem|Olveston',.1],
+ ['bvi','British Virgin Islands','',1.5,0,'ckptn','Virgin Gorda','Road Town|Cane Garden Bay|Spanish Town|Trellis Bay',.12],
+ ['brb','Barbados','',1.3,.09,'ckptn','St Lucia','Holetown|Oistins|Bridgetown|Speightstown',.07],
+ ['tto','Trinidad and Tobago','',1,.30,'ckptn','Tobago','Port of Spain|San Fernando|Chaguaramas|Scarborough',.03],
+ ['nyc','New York','United States',4.2,.27,'pmtn','New Jersey','Brooklyn|Harlem|Astoria|SoHo'],
+ ['mia','Miami','United States',3.8,.26,'kptn','Fort Lauderdale','Wynwood|Little Havana|Coconut Grove|South Beach',.08],
+ ['atl','Atlanta','United States',3.6,.26,'','Savannah','Little Five Points|West End|Midtown|Decatur'],
+ ['aus','Austin','United States',3.6,.21,'','San Antonio','East Austin|South Congress|Hyde Park|Mueller'],
+ ['den','Denver','United States',3.6,.25,'w','Boulder','RiNo|LoDo|Highlands|Baker'],
+ ['hnl','Honolulu','United States',4,.26,'kpt','Maui','Waikīkī|Kaimukī|Kakaʻako|Mānoa',.04],
+ ['tor','Toronto','Canada',3.4,.13,'nw','Montréal','Kensington|Leslieville|Little Italy|Scarborough'],
+ ['van','Vancouver','Canada',3.5,.11,'p','Victoria','Gastown|Kitsilano|Mount Pleasant|Commercial Drive'],
+ ['cun','Cancún','Mexico',1.2,.30,'kpt','Playa del Carmen','Hotel Zone|Puerto Juárez|Isla Mujeres|Tulum',.07],
+ ['mex','Mexico City','Mexico',1.1,.30,'mt','Puebla','Roma Norte|Coyoacán|Condesa|Juárez'],
+ ['mty','Monterrey','Mexico',1.2,.30,'','Saltillo','Barrio Antiguo|San Pedro|Obispado|Cumbres'],
+ ['med','Medellín','Colombia',.9,.35,'t','Bogotá','El Poblado|Laureles|Envigado|Belén'],
+ ['lim','Lima','Peru',.8,.295,'p','Cusco','Miraflores|Barranco|San Isidro|Surco'],
+ ['rio','Rio de Janeiro','Brazil',1.1,.34,'kptsn','São Paulo','Copacabana|Santa Teresa|Lapa|Botafogo'],
+ ['sao','São Paulo','Brazil',1.2,.34,'ms','Rio de Janeiro','Vila Madalena|Pinheiros|Liberdade|Moema'],
+ ['bue','Buenos Aires','Argentina',.9,.35,'pts','Córdoba','Palermo|San Telmo|Recoleta|La Boca'],
+ ['scl','Santiago','Chile',1.3,.27,'s','Valparaíso','Providencia|Bellavista|Ñuñoa|Lastarria'],
+ ['lon','London','United Kingdom',3.6,.25,'mtn','Manchester','Hackney|Brixton|Camden|Peckham'],
+ ['dub','Dublin','Ireland',3.5,.125,'p','Cork','Temple Bar|Rathmines|Smithfield|Ringsend'],
+ ['par','Paris','France',3.3,.25,'mt','Lyon','Montmartre|Le Marais|Belleville|Bastille'],
+ ['lyo','Lyon','France',3,.25,'','Paris','Croix-Rousse|Presqu’île|Vieux Lyon|Confluence'],
+ ['ber','Berlin','Germany',3,.30,'','Hamburg','Kreuzberg|Neukölln|Mitte|Prenzlauer Berg'],
+ ['ams','Amsterdam','Netherlands',3.4,.25,'pt','Utrecht','Jordaan|De Pijp|Oost|Noord'],
+ ['lis','Lisbon','Portugal',1.8,.21,'pt','Porto','Alfama|Bairro Alto|Belém|Graça'],
+ ['bcn','Barcelona','Spain',2.3,.25,'pt','Girona','Gràcia|El Born|Poblenou|Barceloneta'],
+ ['rom','Rome','Italy',2.6,.24,'t','Milan','Trastevere|Monti|Testaccio|Prati'],
+ ['pra','Prague','Czechia',1.8,.21,'t','Brno','Žižkov|Vinohrady|Karlín|Malá Strana'],
+ ['bud','Budapest','Hungary',1.5,.09,'t','Vienna','Erzsébetváros|Buda|Újlipótváros|Óbuda'],
+ ['sto','Stockholm','Sweden',3.5,.206,'pw','Gothenburg','Södermalm|Vasastan|Kungsholmen|Gamla Stan'],
+ ['hel','Helsinki','Finland',3.6,.20,'pw','Tampere','Kallio|Punavuori|Kamppi|Töölö'],
+ ['rey','Reykjavík','Iceland',4,.20,'ptw','Akureyri','Laugavegur|Vesturbær|Grandi|Hlíðar'],
+ ['ist','Istanbul','Türkiye',.9,.25,'pt','Ankara','Kadıköy|Beyoğlu|Beşiktaş|Karaköy'],
+ ['los','Lagos','Nigeria',.45,.30,'pm','Abuja','Yaba|Lekki|Ikeja|Surulere'],
+ ['acc','Accra','Ghana',.5,.25,'p','Kumasi','Osu|Labone|Jamestown|East Legon'],
+ ['nbo','Nairobi','Kenya',.5,.30,'','Mombasa','Westlands|Kilimani|Karen|Kileleshwa'],
+ ['nai','Naivasha','Kenya',.4,.30,'k','Nakuru','Lakeside|Kongoni|Kasarani|Hell’s Gate'],
+ ['znz','Zanzibar','Tanzania',.4,.30,'kpt','Dar es Salaam','Stone Town|Paje|Nungwi|Kendwa'],
+ ['cpt','Cape Town','South Africa',1.1,.27,'kpts','Stellenbosch','Woodstock|Bo-Kaap|Sea Point|Observatory'],
+ ['jnb','Johannesburg','South Africa',1.2,.27,'s','Pretoria','Maboneng|Braamfontein|Melville|Soweto'],
+ ['cai','Cairo','Egypt',.4,.225,'mt','Alexandria','Zamalek|Maadi|Downtown|Heliopolis'],
+ ['rak','Marrakesh','Morocco',.6,.20,'t','Casablanca','Medina|Gueliz|Hivernage|Mellah'],
+ ['dxb','Dubai','United Arab Emirates',2.5,.09,'kpmt','Abu Dhabi','Al Quoz|Jumeirah|Deira|Karama'],
+ ['bom','Mumbai','India',.75,.25,'pm','Pune','Bandra|Colaba|Andheri|Lower Parel',.02,'Cyclone'],
+ ['blr','Bengaluru','India',.7,.25,'','Pune','Indiranagar|Koramangala|Jayanagar|Whitefield'],
+ ['bkk','Bangkok','Thailand',.9,.20,'mt','Chiang Mai','Sukhumvit|Ari|Thonglor|Silom'],
+ ['hkt','Phuket','Thailand',.8,.20,'kpt','Krabi','Patong|Kata|Rawai|Old Town'],
+ ['sgn','Ho Chi Minh City','Vietnam',.6,.20,'m','Hanoi','District 1|Thảo Điền|District 3|Phú Nhuận',.02,'Typhoon'],
+ ['mnl','Manila','Philippines',.6,.25,'pm','Cebu','Makati|Poblacion|Quezon City|BGC',.06,'Typhoon'],
+ ['dps','Canggu, Bali','Indonesia',.6,.22,'kpt','Ubud','Canggu|Seminyak|Uluwatu|Ubud'],
+ ['kul','Kuala Lumpur','Malaysia',1,.24,'','Penang','Bangsar|Bukit Bintang|Mont Kiara|Chow Kit'],
+ ['sin','Singapore','Singapore',2.6,.17,'pmt','Johor Bahru','Tiong Bahru|Katong|Tanjong Pagar|Jurong'],
+ ['hkg','Hong Kong','China',3,.165,'pmt','Shenzhen','Sheung Wan|Mong Kok|Sai Kung|Wan Chai',.04,'Typhoon'],
+ ['tpe','Taipei','Taiwan',1.8,.20,'','Taichung','Da’an|Ximending|Zhongshan|Shilin',.03,'Typhoon'],
+ ['sel','Seoul','South Korea',2.2,.24,'m','Busan','Hongdae|Seongsu|Itaewon|Gangnam'],
+ ['tyo','Tokyo','Japan',2.8,.30,'pmt','Osaka','Shimokitazawa|Koenji|Nakameguro|Asakusa',.02,'Typhoon'],
+ ['syd','Sydney','Australia',3.6,.25,'kpts','Newcastle','Bondi|Newtown|Surry Hills|Manly'],
+ ['mel','Melbourne','Australia',3.4,.25,'s','Geelong','Fitzroy|Brunswick|Collingwood|St Kilda'],
+ ['akl','Auckland','New Zealand',3.4,.28,'ps','Hamilton','Ponsonby|Kingsland|Mount Eden|Grey Lynn']
+].map(([id,place,region,kf,tax,f,sec,nb,hurr,storm])=>({id,place,region,kf,tax,sec,nb:nb.split('|'),hurr:hurr||0,storm:storm||(f.includes('c')?'':''),c:f.includes('c'),k:f.includes('k'),p:f.includes('p'),t:f.includes('t'),m:f.includes('m'),s:f.includes('s'),n:f.includes('n'),w:f.includes('w')}));
+const MODELS=[
+ {id:'std',l:'Standard',d:'Run the way this industry usually runs.',dd:0,f(){}},
+ {id:'prem',l:'Premium',d:'Higher prices and margins, fewer customers and a costlier brand.',dd:.2,f(B){mxCh(B,c=>{c.gm+=.045;c.a*=.72});B.start.brand=mxR(B.start.brand*2,100)}},
+ {id:'budget',l:'Budget',d:'Low prices for a bigger market. Thin margins leave little room for mistakes.',dd:.45,f(B){mxCh(B,c=>{c.gm-=.05;c.a*=1.3})}},
+ {id:'fran',l:'Franchise',d:'A known brand brings customers, but you pay a joining fee and a royalty on every sale.',dd:0,f(B,q){B.start.licence+=mxR(8000*q,500);mxCh(B,c=>{c.gm-=.02;c.a*=1.25})}},
+ {id:'lean',l:'Lean start-up',d:'Start small and cheap: lower set-up and running costs, but less capacity at first.',dd:-.1,f(B){for(const x in B.start)B.start[x]=mxR(B.start[x]*.6,100);B.fixed=B.fixed.map(([n,v])=>[n,mxR(v*.75,100)]);B.baseCap=mxR(B.baseCap*.75,1000)}},
+ {id:'family',l:'Family business',d:'Relatives work for less and help with the paperwork, but they expect a say.',dd:0,f(B){B.sal=B.sal.map(v=>mxR(v*.9,500));B.start.legal=mxR(B.start.legal*.5,100)}}
+];
+const QUIRKS=[
+ {id:'rival',l:'A rival next door',d:'A well-funded competitor opened on the same street.',dd:.3,f(B){mxCh(B,c=>c.a*=.85)}},
+ {id:'rent',l:'Family-owned premises',d:'A relative owns the building, so the rent is low.',dd:-.2,f(B){B.fixed[0]=[B.fixed[0][0]+' (family rate)',mxR(B.fixed[0][1]*.4,100)]}},
+ {id:'supplier',l:'One dominant supplier',d:'A single supplier controls your key inputs and sets the price.',dd:.2,f(B){mxCh(B,c=>c.gm-=.03)}},
+ {id:'loyal',l:'Loyal neighbourhood',d:'Locals support local businesses and talk about them.',dd:-.2,f(B){mxCh(B,c=>c.a*=1.08);B.pr0=(B.pr0||0)+5}},
+ {id:'reg',l:'Strict regulator',d:'Licences cost double and inspectors visit often.',dd:.2,f(B,q){B.start.licence=mxR(B.start.licence*2,100);B.fixed.push(['Compliance and inspections',mxR(1500*q,100)])}},
+ {id:'skills',l:'Skills shortage',d:'Trained staff are scarce, so wages are 15% higher.',dd:.2,f(B){B.sal=B.sal.map(v=>mxR(v*1.15,500));B.roles.forEach(o=>o.c=mxR(o.c*1.15,100))}},
+ {id:'hot',l:'Tourist hotspot',d:'Visitors pour in during the high season.',dd:-.1,ok:(b,L)=>L.t,f(B){mxCh(B,c=>{if(c.se!=='flat')c.a*=1.2})}},
+ {id:'oldkit',l:'Second-hand equipment',d:'Cheaper to set up, but old kit breaks down.',dd:.1,f(B,q){for(const x in B.start)B.start[x]=mxR(B.start[x]*.8,100);B.fixed.push(['Repairs to old equipment',mxR(1800*q,100)])}},
+ {id:'late',l:'Slow-paying customers',d:'Business customers here pay weeks late as a matter of habit.',dd:.2,ok:b=>Object.values(b.chans).some(c=>c.b2b),f(B){mxCh(B,c=>{if(c.b2b)c.late=(c.late||0)+15})}},
+ {id:'follow',l:'Founder with a following',d:'You already have a loyal social-media audience.',dd:-.2,f(B){B.pr0=(B.pr0||0)+8;mxCh(B,c=>c.a*=1.05)}},
+ {id:'storm',l:'Storm-exposed site',d:'Your premises sit right on the storm track.',dd:.3,ok:(b,L)=>L.hurr>0,f(B){B.hurr=+(B.hurr+.04).toFixed(2)}}
+];
+const NOUN={seafood:['Catch','Fish Market','Seafood Co.'],bakery:['Bakery','Bread Co.','Oven'],garage:['Auto Works','Motors','Garage'],agency:['Digital','Tech Studio','IT Partners'],sauce:['Pepper Sauce Co.','Hot Sauce','Spice Works'],tours:['Boat Tours','Sea Adventures','Cruises'],tutoring:['Learning Centre','Tutors','Academy'],guesthouse:['Guesthouse','Inn','Lodge'],solar:['Solar','Sun Power','Energy'],rumbar:['Rum Bar','Tavern','Bar & Grill'],farm:['Farms','Growers','Harvest Co.'],courier:['Couriers','Express','Logistics'],gym:['Fitness','Gym','Strength Club'],pharmacy:['Pharmacy','Chemist','Health'],carrental:['Car Hire','Rentals','Wheels'],construction:['Builders','Construction','Homes'],laundry:['Laundry','Wash House','Cleaners'],events:['Events','Celebrations','Event Co.'],cosmetics:['Naturals','Skin Co.','Botanicals'],water:['Water Co.','Ice & Water','Springs'],accounting:['Accounting','Tax & Books','Advisory'],foodtruck:['Street Kitchen','Food Truck','Eats'],fishing:['Sport Fishing','Charters','Anglers'],eldercare:['Care Home','Senior Living','Care'],printing:['Print Shop','Printworks','Press'],chocolate:['Chocolate','Cacao Co.','Chocolatier'],ecom:['Goods','Supply Co.','Store'],saas:['Software','Labs','Cloud'],creator:['Media','Studios','Channel'],etsy:['Makers','Handmade','Studio'],vintage:['Vintage','Thrift','Archive'],lingo:['Languages','Lingo','Language School'],roastery:['Coffee Roasters','Roastery','Coffee Co.'],bikeshop:['Bikes','Cycle Works','Bike Shop'],ramen:['Ramen','Noodle Bar','Ramen House'],phonefix:['Phone Repair','Mobile Fix','Gadget Clinic'],kente:['Textiles','Kente House','Fashion House'],cleaning:['Cleaning','Cleaners','Shine'],pawpals:['Pet Care','Paws','Dog Club'],cloudkitchen:['Kitchen','Kitchens','Eats'],brewery:['Brewing','Brewery','Taproom'],bubbletea:['Bubble Tea','Tea House','Boba'],retreat:['Surf & Yoga','Retreat','Surf Camp'],flowers:['Flower Farm','Blooms','Roses'],escape:['Escape Rooms','Puzzle House','Escape'],barber:['Barbers','Barbershop','Cuts'],games:['Games','Game Studio','Interactive'],mascamp:['Mas Band','Carnival Camp','Mas'],watertaxi:['Water Taxi','Boat Shuttle','Ferries'],provision:['Provisioning','Yacht Supply','Provisions']};
+const mxR=(v,s)=>Math.max(0,Math.round(v/s)*s),mxCh=(B,f)=>Object.values(B.chans).forEach(f);
+const mxRng=s=>()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const mxSea=b=>b.art==='boat'||['seafood','provision','watertaxi','fishing','tours'].includes(b.id);
+const mxTour=b=>{let t=0,a=0;for(const c of Object.values(b.chans)){a+=c.a;if(c.se==='tourism'||c.se==='cruise')t+=c.a}return t/a>.45||['guesthouse','retreat','fishing','tours','provision','watertaxi'].includes(b.id)};
+/* realistic pairing: returns '' if fine, or the reason it is not */
+function mxWhy(b,L){
+ if(b.id==='retreat'&&!L.k)return 'needs a surf beach';
+ if(mxSea(b)&&!L.p)return 'needs sea access';
+ if(Object.values(b.chans).some(c=>c.se==='cruise')&&!L.p)return 'needs a cruise port';
+ if(mxTour(b)&&!L.t)return 'needs a tourist market';
+ if((b.art==='farm'||b.id==='flowers')&&L.m)return 'no farmland in a dense city';
+ if(b.id==='mascamp'&&!L.n)return 'needs a carnival culture';
+ return ''}
+const mxQOK=(q,b,L)=>!q.ok||q.ok(b,L);
+function mxScale(B,k,km){const q=Math.sqrt(k);
+ B.fte=mxR(B.fte*km,1000);B.sal=B.sal.map(v=>mxR(v*k,500));B.baseCap=mxR(B.baseCap*km,1000);
+ B.roles.forEach(o=>o.c=mxR(o.c*k,100));B.fixed=B.fixed.map(([n,v])=>[n,mxR(v*q,100)]);for(const x in B.start)B.start[x]=mxR(B.start[x]*q,100);
+ mxCh(B,c=>{c.a=mxR(c.a*km,1000);c.t=Math.max(1,Math.round(c.t*k));c.cx=mxR(c.cx*q,100)});
+ B.isl=mxR(B.isl*q,1000);B.islFix=mxR(B.islFix*q,1000);B.side=[B.side[0],mxR(B.side[1]*q,1000)];if(B.live)B.live=mxR(B.live*k,1000)}
+function mxSe(se,baseC,L){
+ if(L.c)return se==='summer'&&!baseC?'tourism':se;
+ if(L.s)return se==='summer'||se==='cruise'?'tourism':se;
+ if(se==='tourism'||se==='cruise')return 'summer';
+ if(se==='dry')return 'summer';
+ return se}
+function mxTx(B,s){if(typeof s!=='string'||!B.txr)return s;for(const [a,b] of B.txr)s=s.split(a).join(b);
+ if(B.txi===1)s=s.replace(/\bthe island\b/g,'the city').replace(/\bThe island\b/g,'The city').replace(/\bisland-wide\b/g,'city-wide').replace(/\bislanders\b/g,'locals').replace(/\bislands\b/g,'region').replace(/\bisland\b/g,'city');
+ if(B.txi===2)s=s.replace(/\bthe city\b/g,'the island').replace(/\bcity-wide\b/g,'island-wide');
+ return s}
+function mxTxEv(B,r){if(B&&B.gen&&r){r.n=mxTx(B,r.n);r.c=mxTx(B,r.c);r.d=mxTx(B,r.d)}return r}
+function mxName(b,L,rnd){const nb=L.nb[Math.floor(rnd()*L.nb.length)],n=NOUN[b.id]||['Co.'],nn=n[Math.floor(rnd()*n.length)],city=(L.place.split(',')[0]);
+ const P=[`${nb} ${nn}`,`The ${nb} ${nn}`,`${city} ${nn}`,`${nb} & Co. ${nn}`];return P[Math.floor(rnd()*P.length)]}
+function mxResolve(m){const rnd=mxRng(m.s||1);const H=HB();
+ let b=m.b!=='any'&&H.find(x=>x.id===m.b);let L=m.l!=='any'&&LOCS.find(x=>x.id===m.l);
+ if(!b){const pool=L?H.filter(x=>!mxWhy(x,L)):H;b=pool[Math.floor(rnd()*pool.length)]}else rnd();
+ if(!L||mxWhy(b,L)){const pool=LOCS.filter(x=>!mxWhy(b,x));L=pool[Math.floor(rnd()*pool.length)]}else rnd();
+ const mo=m.m!=='any'&&MODELS.find(x=>x.id===m.m)||MODELS[Math.floor(rnd()*MODELS.length)];
+ let q;if(m.q==='any'){const ok=QUIRKS.filter(x=>mxQOK(x,b,L)),n=Math.floor(rnd()*3);q=[];while(q.length<n){const x=ok[Math.floor(rnd()*ok.length)];if(!q.includes(x.id))q.push(x.id)}}
+ else{rnd();q=(m.q||[]).filter(id=>{const x=QUIRKS.find(z=>z.id===id);return x&&mxQOK(x,b,L)}).slice(0,2)}
+ return{b:b.id,l:L.id,m:mo.id,q,s:m.s||1}}
+const mxId=rc=>'mx-'+rc.b+'-'+rc.l+'-'+rc.m+'-'+(rc.q.join('.')||'0')+'-'+rc.s;
+function mixAdd(rc){const id=mxId(rc);let B=BIZ.find(x=>x.id===id);if(B)return B;B=mixBuild(rc);BIZ.push(B);return B}
+function mixBuild(rc){
+ const base=HB().find(x=>x.id===rc.b),L=LOCS.find(x=>x.id===rc.l),Mo=MODELS.find(x=>x.id===rc.m)||MODELS[0];
+ const B=JSON.parse(JSON.stringify(base)),baseC=!base.abroad,bk=base.kf||BKF[base.id]||1,k=L.kf/bk;
+ Object.assign(B,{id:mxId(rc),base:base.id,gen:1,rc,_sc:1,kf:L.kf});
+ if(Math.abs(k-1)>.02)mxScale(B,k,base.online?Math.pow(k,.85):k);
+ B.txr=[[base.place,L.place],[base.region||'',L.region],[base.island2,L.sec]].filter(([a,b])=>a&&a!==b&&!/market|audiences|courses/.test(a)).sort((x,y)=>y[0].length-x[0].length);
+ B.txi=baseC&&!L.c?1:!baseC&&L.c?2:0;
+ B.place=L.place;B.region=L.region;B.island2=base.online&&/market|audiences|courses/.test(base.island2)?base.island2:L.sec;B.tax=L.tax;B.hurr=L.hurr;B.abroad=L.c?0:1;B.coast=L.k||base.art==='boat'?1:0;B.snow=L.w?1:0;
+ if(L.storm)B.stormN=L.storm;else delete B.stormN;
+ mxCh(B,c=>{c.se=mxSe(c.se,baseC,L);c.l=mxTx(B,c.l)});
+ B.model=mxTx(B,B.model);B.chal=B.chal.map(s=>mxTx(B,s));B.y1=B.y1.map(([l,ch])=>[mxTx(B,l),ch]);B.csr=B.csr.map(s=>mxTx(B,s));B.side=[mxTx(B,B.side[0]),B.side[1]];
+ if(B.sp)for(const x of ['n','d','fit'])if(typeof B.sp[x]==='string')B.sp[x]=mxTx(B,B.sp[x]);if(B.inc)B.inc=mxTx(B,B.inc);if(B.sup)B.sup=mxTx(B,B.sup);
+ const q=Math.sqrt(L.kf);Mo.f(B,q);const Q=rc.q.map(id=>QUIRKS.find(x=>x.id===id)).filter(Boolean);Q.forEach(x=>x.f(B,q));
+ if(Mo.id!=='std')B.model=Mo.l+' model. '+Mo.d+' '+B.model;
+ B.chal=[...Q.map(x=>x.l+': '+lc1(x.d)),...B.chal];
+ const sc=({Medium:1,Hard:2,'Very hard':3}[base.diff]||2)+Mo.dd+Q.reduce((a,x)=>a+x.dd,0)+(L.hurr>.08?.2:0);
+ B.diff=sc<1.5?'Medium':sc<2.5?'Hard':'Very hard';
+ const rnd=mxRng(rc.s*7919+3);B.names=[0,1,2,3].map(()=>mxName(base,L,rnd));
+ B.mixTag=[Mo.l,...Q.map(x=>x.l)];return B}
+function mxCount(){let n=0;const H=HB();for(const b of H)for(const L of LOCS){if(mxWhy(b,L))continue;const k=QUIRKS.filter(x=>mxQOK(x,b,L)).length;n+=MODELS.length*(1+k+k*(k-1)/2)}return n}
+let MXN=0;
+function mixerHTML(){const m=setup.mix,rc=mxResolve(m),B=mixAdd(rc),H=[...HB()].sort((a,b)=>a.industry.localeCompare(b.industry)),bx=m.b!=='any'&&H.find(x=>x.id===m.b);
+ const lopt=L=>{const w=bx?mxWhy(bx,L):'';return `<option value="${L.id}"${m.l===L.id?' selected':''}${w?' disabled':''}>${esc(L.place)}${L.region?', '+esc(L.region):''}${w?' ('+w+')':''}</option>`};
+ const lx=m.l!=='any'&&LOCS.find(x=>x.id===m.l);
+ MXN=MXN||mxCount();
+ return `<div class="mx-prev"><span class="th">${scene(B.id,B.names[0],'golden')}</span><div class="mx-pt"><span class="kick">Your mix</span><b>${esc(B.names[0])}</b><small>${esc(B.industry)} · ${esc(B.place)}${B.region?', '+esc(B.region):''}</small><span class="bdg"><em class="d${BZD[B.diff]||2}">${esc(B.diff)}</em>${B.mixTag.map(t=>`<em>${esc(t)}</em>`).join('')}</span></div></div>
+ <div class="mx-ctl"><label class="lab" for="mx-b">Industry</label><select id="mx-b"><option value="any">Any industry (random)</option>${H.map(b=>{const w=lx?mxWhy(b,lx):'';return `<option value="${b.id}"${m.b===b.id?' selected':''}${w?' disabled':''}>${esc(b.industry)}${w?' ('+w+')':''}</option>`}).join('')}</select>
+ <label class="lab" for="mx-l">City</label><select id="mx-l"><option value="any">Anywhere (random)</option><optgroup label="International">${LOCS.filter(L=>!L.c).sort((a,b)=>a.place.localeCompare(b.place)).map(lopt).join('')}</optgroup><optgroup label="Eastern Caribbean">${LOCS.filter(L=>L.c).map(lopt).join('')}</optgroup></select>
+ <label class="lab" for="mx-m">Business model</label><select id="mx-m"><option value="any">Any model (random)</option>${MODELS.map(x=>`<option value="${x.id}"${m.m===x.id?' selected':''}>${esc(x.l)}: ${esc(x.d)}</option>`).join('')}</select>
+ <span class="lab">Twists (up to two)</span><div class="mx-q"><button type="button" class="chip" data-mq="any" aria-pressed="${m.q==='any'}">Random</button><button type="button" class="chip" data-mq="none" aria-pressed="${Array.isArray(m.q)&&!m.q.length}">None</button>${QUIRKS.map(x=>{const dis=bx&&lx&&!mxQOK(x,bx,lx);return `<button type="button" class="chip" data-mq="${x.id}" title="${esc(x.d)}" aria-pressed="${Array.isArray(m.q)&&m.q.includes(x.id)}"${dis?' disabled':''}>${esc(x.l)}</button>`}).join('')}</div>
+ <div class="mx-act"><button type="button" class="btn" id="mx-shuf">Shuffle</button><span class="small">${Math.round(MXN/1000).toLocaleString('en')},000+ possible businesses, each with its own name</span></div></div>`}
+function mixerShow(){const el=$('#mixer');if(!el)return;if(setup.biz!=='mix'){el.hidden=true;el.innerHTML='';return}el.hidden=false;el.innerHTML=mixerHTML()}
+
+function mxNew(){return{b:'any',l:'any',m:'any',q:'any',s:1+Math.floor(Math.random()*1e9)}}
 Object.assign(EVENTS,{
  results:evB('tutoring',c=>c.q>=68||c.q<55?1.3:0,[7],(c,m)=>{if(c.q>=68){c.dem(m,1.18,5);c.pr+=4;return{ic:'star',k:'good',n:'Strong exam results',c:'Enrolment up · +4 PR',d:'Your students beat the national average in the exams. Parents are recommending you.'}}c.dem(m,.82,5);c.pr-=5;return{ic:'down',k:'bad',n:'Disappointing exam results',c:'Enrolment down · −5 PR',d:'Several students you prepared failed their exams. Parents are talking.'}}),
  tutorquit:evB('tutoring',c=>c.heads>0?.18*(c.pay===2?.5:1):0,[5,8],(c,m)=>EVENTS.quit.run(c,m)),
@@ -2162,7 +2344,7 @@ const SIT=[
  {id:'s15',cat:'cust',n:'Six changes, two days before the event',d:'A client changed their order for the sixth time, 48 hours before the big day.',les:'Set change deadlines and charge for late changes.',w:c=>TG('custom')?1:0,run(c,m){const v=AMT(c,1500);if(c.L>=2){c.income(m,nice(v*.6),'Change fees');return{ic:'money',k:'good',c:'+'+xcd(nice(v*.6))+' change fees',d:'A client changed their order six times. Your contract charged a fee for late changes, and they paid it.'}}return{ic:'people',k:'bad',c:LOSS(c,m,v,'oneoff')+' in wasted materials and overtime'}}},
  {id:'s16',cat:'cust',n:'A big order, no deposit, no customer',d:'Someone ordered a large batch, never paid a deposit, and vanished.',les:'No deposit, no production.',w:c=>TG('custom')||TG('product')?1:.2,run(c,m){const v=AMT(c,2500);if(c.L>=3)return{ic:'shield',k:'good',c:'No cost',d:'A large order came in without a deposit. Your system refused to schedule it, and the buyer vanished.'};return{ic:'money',k:'bad',c:LOSS(c,m,v,'oneoff')+' of unsold work'}}},
  {id:'s17',cat:'cust',n:'An “influencer” threatens you',d:'Someone with 800 followers demands free products or a bad review.',les:'Decline calmly and keep the messages.',w:()=>.9,run(c,m){if(chance(.5))return{ic:'people',k:'good',c:'No cost',d:'A self-styled influencer demanded freebies. You declined politely; they posted nothing.'};return{ic:'down',k:'warn',c:'−2 PR',pr:-2,d:'A self-styled influencer demanded freebies, then posted a nasty review. Most followers saw through it.'}}},
- {id:'s18',cat:'cust',n:'The regular who moved in',d:'One customer buys a single drink and works at your best table all day, taking loud calls.',les:'Set kind but clear boundaries.',w:c=>['bakery','rumbar','roastery','ramen','foodtruck','chocolate'].includes(biz().id)?1:0,run(c,m){c.dem(m,.97,3);return{ic:'people',k:'warn',c:'Slightly fewer seats for paying customers'}}},
+ {id:'s18',cat:'cust',n:'The regular who moved in',d:'One customer buys a single drink and works at your best table all day, taking loud calls.',les:'Set kind but clear boundaries.',w:c=>['bakery','rumbar','roastery','ramen','foodtruck','chocolate'].includes((biz().base||biz().id))?1:0,run(c,m){c.dem(m,.97,3);return{ic:'people',k:'warn',c:'Slightly fewer seats for paying customers'}}},
  {id:'s19',cat:'cust',n:'A rumour says you are closing',d:'A customer spread a story that you are shutting down. Suppliers started calling for payment.',les:'Get ahead of the story with facts.',w:()=>.6,run(c,m){if(c.digital||c.L>=2){c.pr+=1;return{ic:'people',k:'good',c:'+1 PR',d:'A closing-down rumour spread. You posted a cheerful update the same day and it fizzled.'}}c.dem(m,.92,2);if(!has('supplierDispute'))c.issue('supplierDispute');return{ic:'down',k:'bad',c:'Lost sales · suppliers want cash upfront'}}},
  {id:'s20',cat:'cust',n:'Five stars: “terrible, never again”',d:'Someone left a perfect rating with a scathing comment.',les:'Laugh, then follow up. Every review is feedback.',w:()=>.6,run(c,m){return{ic:'star',k:'good',c:'+1 PR',pr:1,d:'A five-star review said “terrible, never again”. You followed up kindly; it turned out they meant the parking. People loved the exchange.'}}},
  // ---------- staff ----------
@@ -2216,9 +2398,9 @@ const SIT=[
  {id:'s63',cat:'odd',n:'A goat eats your display',d:'A goat wandered in, ate the window display and became a local celebrity.',les:'Sell the goat shirt.',w:c=>TG('walkin')?.5:0,run(c,m){if(c.digital){c.dem(m,1.05,3);c.fol+=500;return{ic:'star',k:'good',c:'+3 PR · goat merchandise',pr:3}}const v=nice(rnd(200,600));return{ic:'star',k:'warn',c:LOSS(c,m,v,'repairs')+' display · +1 PR',pr:1}}},
  {id:'s64',cat:'odd',n:'A screaming breakup in your shop',d:'A couple broke up loudly in front of customers and both asked staff to take sides.',les:'Train staff to de-escalate.',w:c=>TG('walkin')?.5:0,run(c,m){return{ic:'people',k:'warn',c:'An awkward afternoon'}}},
  {id:'s65',cat:'odd',n:'An urn is left on the counter',d:'Someone left an urn of ashes on your counter. Nobody called for three days.',les:'Have a lost-property process.',w:c=>TG('walkin')?.3:0,run(c,m){return{ic:'alert',k:'warn',c:'No cost · +1 PR when the family found it',pr:1}}},
- {id:'s66',cat:'odd',n:'Double-booked: a children’s party and a divorce party',d:'Two very different celebrations were booked into the same room.',les:'Use one booking calendar.',w:c=>['events','rumbar','guesthouse','bakery','tutoring'].includes(biz().id)?.8:0,run(c,m){const v=AMT(c,800);return{ic:'people',k:'warn',c:LOSS(c,m,v,'oneoff')+' in refunds'}}},
+ {id:'s66',cat:'odd',n:'Double-booked: a children’s party and a divorce party',d:'Two very different celebrations were booked into the same room.',les:'Use one booking calendar.',w:c=>['events','rumbar','guesthouse','bakery','tutoring'].includes((biz().base||biz().id))?.8:0,run(c,m){const v=AMT(c,800);return{ic:'people',k:'warn',c:LOSS(c,m,v,'oneoff')+' in refunds'}}},
  {id:'s67',cat:'odd',n:'A thief critiques your security',d:'A burglar broke in, stole nothing, and left a note listing your weak spots.',les:'They have a point. Fix it.',w:c=>TG('walkin')||TG('product')?.4:0,run(c,m){const v=nice(rnd(500,1500));return{ic:'lock',k:'warn',c:LOSS(c,m,v,'repairs')+' on locks and cameras'}}},
- {id:'s68',cat:'odd',n:'The proposal goes wrong',d:'A man proposed in your shop, she said no, and he asked for a refund.',les:'Policy meets compassion.',w:c=>['bakery','rumbar','chocolate','events','guesthouse','kente','etsy','ramen'].includes(biz().id)?.6:0,run(c,m){return{ic:'people',k:'good',c:'+1 PR for handling it kindly',pr:1}}},
+ {id:'s68',cat:'odd',n:'The proposal goes wrong',d:'A man proposed in your shop, she said no, and he asked for a refund.',les:'Policy meets compassion.',w:c=>['bakery','rumbar','chocolate','events','guesthouse','kente','etsy','ramen'].includes((biz().base||biz().id))?.6:0,run(c,m){return{ic:'people',k:'good',c:'+1 PR for handling it kindly',pr:1}}},
  {id:'s69',cat:'odd',n:'Your mascot fights another mascot',d:'At a community event, your mascot got into a scuffle with a rival mascot, on camera.',les:'Respond with humour.',w:()=>.3,run(c,m){if(c.digital){c.fol+=800;return{ic:'star',k:'good',c:'+2 PR · followers up',pr:2}}return{ic:'down',k:'warn',c:'−1 PR',pr:-1}}},
  {id:'s70',cat:'odd',n:'“Free children with every purchase”',d:'A typo in your ad went viral.',les:'Proofread, then lean in.',w:c=>c.digital?.6:.3,run(c,m){c.fol+=1200;c.dem(m,1.04,2);return{ic:'star',k:'good',c:'+2 PR · a bump in sales',pr:2}}},
  {id:'s71',cat:'odd',n:'A secret business in your stockroom',d:'An employee has run their own business from your stockroom for a year. It is doing well.',les:'Audit your space, and maybe talk partnership.',w:c=>c.heads>=2?.3:0,run(c,m){const v=AMT(c,1200);c.cost(m,v,'shrink');if(c.L>=2){c.income(m,nice(v*1.5),'New product line from staff venture');return{ic:'people',k:'good',c:'Turned into a new product line',d:'You discovered an employee’s side business in your stockroom. Instead of firing them, you brought the product in-house.'}}return{ic:'people',k:'warn',c:xcd(v)+' of your supplies used'}}},
@@ -2439,7 +2621,7 @@ function simulate(){
  F.hold=F.hold.filter(h=>h.v>1);
  // ---------- operating parameters ----------
  const roles=rolesCost(ref);const roleC=roles.reduce((a,x)=>a+x[1],0);
- const ownerOps=(so.ops===0&&!so.out?.8:.35)*B.fte*(best(B.core)>0?1:(B.lowOwn||['agency','tours','garage'].includes(B.id)?.3:.8))*(1-.5*over);
+ const ownerOps=(so.ops===0&&!so.out?.8:.35)*B.fte*(best(B.core)>0?1:(B.lowOwn||['agency','tours','garage'].includes(B.base||B.id)?.3:.8))*(1-.5*over);
  const coreHired=B.coreCap&&best(B.core)===0&&B.roles.some(r=>r.sk.some(k=>B.core.includes(k)))?.6*B.fte:0;
  const laborCap=(so.ops*B.fte*prod+ownerOps+coreHired)*(so.mgr?1.05:1);
  const condF=has('equipment')?.85:1;
@@ -2488,7 +2670,7 @@ function simulate(){
   windfall:(m,v)=>{C.wf[m]=(C.wf[m]||0)+v},wf:{},
   issue:newIssue};
  // pick events
- const pool=Object.entries(EVENTS).filter(([id,e])=>!e.b||e.b===B.id);
+ const pool=Object.entries(EVENTS).filter(([id,e])=>!e.b||e.b===B.id||e.b===B.base);
  const evs=[];
  shuffle(pool).forEach(([id,e])=>{const p=clamp(e.p(C)*diffM*.75,0,.9);if(evs.length<({Normal:2,Hard:3,Brutal:4}[G.cfg.diff]||3)&&chance(p))evs.push({id,e,m:pick(e.m)})});
  pickSituations(C,G.cfg.diff).forEach(({s,m})=>evs.push({id:s.id,m,e:{run:(c,mm)=>{const r=s.run(c,mm);if(!r)return null;if(r.pr)c.pr+=r.pr;return{ic:r.ic,k:r.k,n:s.n,c:r.c,d:r.d||s.d,les:s.les,cat:SITCAT[s.cat]}}}}));
@@ -2505,7 +2687,7 @@ function simulate(){
  R.mcash=[];R.mcash0=open.cash;
  for(let m=0;m<12;m++){
   if(staged&&m===6)capAdd(stagedRest);
-  evs.filter(e=>e.m===m).forEach(e=>{const r=e.e.run(C,m);if(r){r.m=m;R.ev.push(r)}});
+  evs.filter(e=>e.m===m).forEach(e=>{const r=e.e.run(C,m);if(r){r.m=m;mxTxEv(B,r);R.ev.push(r)}});
   const capM=assetCapBase()<laborCap?assetCapBase():laborCap;
   let demand=0;const dk={};
   for(const k in chP){const x=chP[k],c=x.c,s0=M.ch[k].s;
@@ -2706,14 +2888,14 @@ const SAVE='cv-save-v1';
 async function exportSave(){if(!G)return;const json=JSON.stringify({app:'cv',v:1,saved:new Date().toISOString(),game:G}),fn=(G.cfg.name||'game').replace(/[^a-z0-9]+/gi,'-')+'-year-'+Math.min(G.year,10)+'.json';
  if(window.top!==window.self&&window.claude&&window.claude.use){try{const dl=await window.claude.use('downloads');if(dl){await dl.save({filename:fn,data:json});return}}catch(e){if(e&&e.code==='declined')return;if(e&&e.code==='host_unavailable'){alert('This app cannot save files here. Open the game in a browser or on a computer to save it.');return}}}
  const blob=new Blob([json],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
-function importSave(file){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result),g=d&&d.game?d.game:d;if(!g||!g.cfg||!g.fin||!g.log)throw 0;G=g;save();renderAll();const sh=$('#sheet');if(sh)sh.scrollIntoView()}catch(e){alert('That file is not a saved game from this app.')}};r.readAsText(file)}
+function importSave(file){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result),g=d&&d.game?d.game:d;if(!g||!g.cfg||!g.fin||!g.log)throw 0;if(g.cfg.mix)mixAdd(g.cfg.mix);G=g;save();renderAll();const sh=$('#sheet');if(sh)sh.scrollIntoView()}catch(e){alert('That file is not a saved game from this app.')}};r.readAsText(file)}
 function save(){try{localStorage.setItem(SAVE,JSON.stringify(G))}catch(e){}}
-function loadSave(){try{const s=localStorage.getItem(SAVE);return s?JSON.parse(s):null}catch(e){return null}}
+function loadSave(){try{const s=localStorage.getItem(SAVE),g=s?JSON.parse(s):null;if(g&&g.cfg&&g.cfg.mix)mixAdd(g.cfg.mix);return g}catch(e){return null}}
 function newGame(cfg){
- const B=BIZ.find(b=>b.id===cfg.biz);
+ const B=BIZ.find(b=>b.id===cfg.biz)||(cfg.mix?mixAdd(cfg.mix):null);
  G={v:1,rs:(Math.random()*2**31)|0,cfg,year:1,start:new Date().getFullYear()+1,phase:'decide',
   fin:{cash:cfg.capital,ar:0,inv:0,ap:0,dep:0,fixed:0,loans:[],credit:{lim:0,bal:0,rate:.11},od:0,paid:cfg.capital,ret:0,partner:0,lossCF:0,hold:[]},
-  mk:{ch:{},pr:50,fol:0,q:50,cu:0,staff:{ops:0,sales:0,mgr:0,out:0},mor:60,L:0,cert:0,gen:0,lowPay:0,rentM:1,util:.6},
+  mk:{ch:{},pr:50+(B&&B.pr0||0),fol:0,q:50,cu:0,staff:{ops:0,sales:0,mgr:0,out:0},mor:60,L:0,cert:0,gen:0,lowPay:0,rentM:1,util:.6},
   issues:[],hist:[],log:[],draft:{spons:{},inv:{}},econ:'normal'};
  genYearSetup();
  G.log.push({t:'brief'});
@@ -2792,6 +2974,7 @@ function paintScene(B,fg,mood,lvl){
  let over=`<rect width="800" height="320" fill="url(#lt)" style="mix-blend-mode:soft-light"/>`;
  if(M.tint)over+=`<rect width="800" height="320" fill="${M.tint[0]}" opacity="${M.tint[1]}" style="mix-blend-mode:multiply"/>`;
  if(M.win>.5)over+=`<ellipse cx="400" cy="210" rx="190" ry="90" fill="url(#warm)" style="mix-blend-mode:screen"/>`;
+ if(B.snow&&!M.rain)over+=`<g fill="#fff" opacity=".85">${Array.from({length:46},(_,i)=>`<circle cx="${(hsh(i+7)*820).toFixed(0)}" cy="${(hsh(i+91)*300).toFixed(0)}" r="${(1.2+hsh(i+3)*2).toFixed(1)}"/>`).join('')}</g>`;
  if(M.rain)over+=`<g stroke="#dfe8ee" stroke-opacity=".35" stroke-width="1.5">${Array.from({length:70},(_,i)=>{const x=hsh(i)*820,y=hsh(i+40)*300;return `<path d="M${x.toFixed(0)} ${y.toFixed(0)}l-8 22"/>`}).join('')}</g>`;
  over+=`<rect width="800" height="320" fill="url(#vig)"/>`;
  const svg=`<svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(B.industry)} illustration">${d}${b}${GR[0]}${fg}${GR[1]}${over}</svg>`;
@@ -2863,10 +3046,10 @@ const pick2=a=>a[Math.floor(Math.random()*a.length)];
 function renderTitle(){
  $('#hud').hidden=true;$('#plan').hidden=true;
  const sv=loadSave();
- $('#top').innerHTML=`<section class="title-band"><div class="tb-art">${paintScene({abroad:0,art:'',industry:'Landscape'},'','golden').replace('xMidYMid slice','xMidYMax slice')}</div><div class="in"><h1>${esc(APP_NAME)}</h1><p class="lede">Ten years. One business. Every choice has a cost you cannot see yet.</p><div class="feat"><span><b>${BIZ.length}</b> businesses</span><span><b>100+</b> situations</span><span><b>13</b> calls a year</span><span><b>10</b> years to survive</span></div><div class="cta"><button class="btn big" id="go" type="button">Start a new simulation</button>${sv&&sv.cfg?`<button class="btn ghost" id="cont" type="button">Continue ${esc(sv.cfg.name)} (Year ${Math.min(sv.year,10)})</button>`:''}<button class="btn ghost" id="loadf" type="button">Load a save file</button><input type="file" id="loadin" accept="application/json,.json" hidden></div><p class="fine">Set in the Eastern Caribbean and ${BIZ.filter(b=>b.abroad).length} cities worldwide. All money in Eastern Caribbean dollars (XCD).</p></div></section>`;
+ $('#top').innerHTML=`<section class="title-band"><div class="tb-art">${paintScene({abroad:0,art:'',industry:'Landscape'},'','golden').replace('xMidYMid slice','xMidYMax slice')}</div><div class="in"><h1>${esc(APP_NAME)}</h1><p class="lede">Ten years. One business. Every choice has a cost you cannot see yet.</p><div class="feat"><span><b>${HB().length}</b> hand-made businesses</span><span><b>${Math.round((MXN=MXN||mxCount())/1000)},000+</b> mix &amp; match</span><span><b>100+</b> situations</span><span><b>13</b> calls a year</span><span><b>10</b> years to survive</span></div><div class="cta"><button class="btn big" id="go" type="button">Start a new simulation</button>${sv&&sv.cfg?`<button class="btn ghost" id="cont" type="button">Continue ${esc(sv.cfg.name)} (Year ${Math.min(sv.year,10)})</button>`:''}<button class="btn ghost" id="loadf" type="button">Load a save file</button><input type="file" id="loadin" accept="application/json,.json" hidden></div><p class="fine">Set in the Eastern Caribbean and ${LOCS.filter(l=>!l.c).length} cities worldwide. All money in Eastern Caribbean dollars (XCD).</p></div></section>`;
  feed.innerHTML='';
 }
-let setup={capital:30000,skills:{},other:'',biz:'random',diff:'Hard',name:''};
+let setup={capital:30000,skills:{},other:'',biz:'random',diff:'Hard',name:'',mix:mxNew()};
 function renderSetup(){
  $('#top').innerHTML='';$('#hud').hidden=true;$('#plan').hidden=true;
  feed.innerHTML=you('Start a new simulation')+sim(`<p>Welcome to a brand-new 10-year business simulation. I will randomise the market, competitors and challenges; you build the company from the ground up.</p>
@@ -2877,8 +3060,8 @@ function renderSetup(){
   <p class="small" id="capnote">${capNote(setup.capital)}</p></div></div>
  <div class="step"><div class="sn">2</div><div class="sb"><h3>Your qualifications</h3><p class="small">Tap a skill to raise its level: certificate, degree, then expert, then off. Anything you lack that the business needs is hired or contracted.</p><div class="skills" id="skills">${SKILLS.map(([k,l])=>skillBtn(k,l)).join('')}</div>
   <label for="other" class="lab">Anything else?</label><input id="other" type="text" value="${esc(setup.other)}" placeholder="e.g. BSc marketing, 5 years in a hotel"></div></div>
- <div class="step"><div class="sn">3</div><div class="sb"><h3>Choose your business</h3><div class="bizs" id="bizs"><button class="bz rnd" type="button" data-biz="random" aria-pressed="${setup.biz==='random'}"><span class="th"><svg viewBox="0 0 120 60" aria-hidden="true"><rect x="38" y="8" width="44" height="44" rx="10" fill="#fff" opacity=".95"/><g fill="#0b3d5c"><circle cx="50" cy="20" r="4"/><circle cx="70" cy="20" r="4"/><circle cx="60" cy="30" r="4"/><circle cx="50" cy="40" r="4"/><circle cx="70" cy="40" r="4"/></g></svg></span><span class="bt"><b>Surprise me</b><small>A random business from all ${BIZ.length}</small></span></button>
-  <div class="bzh">International &amp; online · ${BIZ.filter(b=>b.abroad).length}</div>${BIZ.filter(b=>b.abroad).map(bzCard).join('')}<div class="bzh">Eastern Caribbean · ${BIZ.filter(b=>!b.abroad).length}</div>${BIZ.filter(b=>!b.abroad).map(bzCard).join('')}</div></div></div>
+ <div class="step"><div class="sn">3</div><div class="sb"><h3>Choose your business</h3><div class="bizs" id="bizs"><button class="bz rnd" type="button" data-biz="random" aria-pressed="${setup.biz==='random'}"><span class="th"><svg viewBox="0 0 120 60" aria-hidden="true"><rect x="38" y="8" width="44" height="44" rx="10" fill="#fff" opacity=".95"/><g fill="#0b3d5c"><circle cx="50" cy="20" r="4"/><circle cx="70" cy="20" r="4"/><circle cx="60" cy="30" r="4"/><circle cx="50" cy="40" r="4"/><circle cx="70" cy="40" r="4"/></g></svg></span><span class="bt"><b>Surprise me</b><small>A random business from all ${HB().length}</small></span></button><button class="bz rnd mix" type="button" data-biz="mix" aria-pressed="${setup.biz==='mix'}"><span class="th"><svg viewBox="0 0 120 60" aria-hidden="true"><g transform="translate(24 8)"><rect width="20" height="20" rx="5" fill="#fff"/><rect x="24" width="20" height="20" rx="5" fill="#f2b134"/><rect x="48" width="20" height="20" rx="5" fill="#fff" opacity=".7"/><rect y="24" width="20" height="20" rx="5" fill="#e8624f"/><rect x="24" y="24" width="20" height="20" rx="5" fill="#fff"/><rect x="48" y="24" width="20" height="20" rx="5" fill="#3aa265"/></g></svg></span><span class="bt"><b>Mix &amp; match</b><small>Pick an industry, city, model and twists</small></span></button><div class="mixer" id="mixer" hidden></div>
+  <div class="bzh">International &amp; online · ${HB().filter(b=>b.abroad).length}</div>${HB().filter(b=>b.abroad).map(bzCard).join('')}<div class="bzh">Eastern Caribbean · ${HB().filter(b=>!b.abroad).length}</div>${HB().filter(b=>!b.abroad).map(bzCard).join('')}</div></div></div>
  <div class="step"><div class="sn">4</div><div class="sb"><h3>Difficulty</h3><div class="diffs">${[['Normal','Fewer emergencies and a kinder economy',1],['Hard','Realistic. Most founders fail',2],['Brutal','More shocks, more recessions',3]].map(([d,h,n])=>`<button class="df" type="button" data-diff="${d}" aria-pressed="${setup.diff===d}"><span class="bars">${[1,2,3].map(k=>`<i class="${k<=n?'on':''}"></i>`).join('')}</span><b>${d}</b><small>${h}</small></button>`).join('')}</div></div></div>
  <div class="step"><div class="sn">5</div><div class="sb"><h3>Company name</h3><input id="cname" type="text" value="${esc(setup.name)}" placeholder="Leave blank for a generated name"></div></div>
  <div class="launch"><button class="btn big" id="launch" type="button">Register the founder and start</button></div>`);
@@ -3060,9 +3243,10 @@ function startGame(){
  setup.capital=cap;setup.other=$('#other').value.trim();setup.name=$('#cname').value.trim();
  const skills={...setup.skills};
  KEYW.forEach(([re,k])=>{if(re.test(setup.other)&&!skills[k])skills[k]=/master|msc|mba|phd|expert|\d{2}\+? ?years/i.test(setup.other)?3:2});
- const bid=setup.biz==='random'?BIZ[Math.floor(Math.random()*BIZ.length)].id:setup.biz;
+ const H=HB(),rc=setup.biz==='mix'?mxResolve(setup.mix):null,MB=rc?mixAdd(rc):null;
+ const bid=MB?MB.id:setup.biz==='random'?H[Math.floor(Math.random()*H.length)].id:setup.biz;
  const B=BIZ.find(b=>b.id===bid);
- newGame({capital:cap,skills,other:setup.other,biz:bid,diff:setup.diff,name:setup.name||B.names[Math.floor(Math.random()*B.names.length)]});
+ newGame({capital:cap,skills,other:setup.other,biz:bid,diff:setup.diff,...(rc?{mix:rc}:{}),name:setup.name||(MB?B.names[0]:B.names[Math.floor(Math.random()*B.names.length)])});
  save();renderAll();window.scrollTo(0,0);
 }
 function refreshDec(id){
@@ -3076,13 +3260,15 @@ function refreshDec(id){
 }
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
- if(t.id==='go'){setup={capital:30000,skills:{},other:'',biz:'random',diff:'Hard',name:''};renderSetup();return}
+ if(t.id==='go'){setup={capital:30000,skills:{},other:'',biz:'random',diff:'Hard',name:'',mix:mxNew()};renderSetup();return}
  if(t.id==='savef'){exportSave();return}
  if(t.id==='loadf'){$('#loadin').click();return}
  if(t.id==='cont'){G=loadSave();renderAll();const s=$('#sheet');if(s)s.scrollIntoView();return}
  if(t.dataset.cap){$('#cap').value=t.dataset.cap;$('#capr').value=capToR(+t.dataset.cap);$('#capnote').textContent=capNote(+t.dataset.cap);return}
  if(t.dataset.skill){const k=t.dataset.skill;setup.skills[k]=((setup.skills[k]||0)+1)%4;t.outerHTML=skillBtn(k,SKN[k]);return}
- if(t.dataset.biz){setup.biz=t.dataset.biz;document.querySelectorAll('[data-biz]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.biz===setup.biz));return}
+ if(t.dataset.biz){setup.biz=t.dataset.biz;document.querySelectorAll('[data-biz]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.biz===setup.biz));mixerShow();if(setup.biz==='mix')$('#mixer').scrollIntoView({block:'nearest',behavior:'smooth'});return}
+ if(t.dataset.mq){const m=setup.mix,v=t.dataset.mq;if(v==='any')m.q='any';else if(v==='none')m.q=[];else{let q=Array.isArray(m.q)?[...m.q]:[];q=q.includes(v)?q.filter(x=>x!==v):[...q,v].slice(-2);m.q=q}mixerShow();return}
+ if(t.id==='mx-shuf'){setup.mix.s=1+Math.floor(Math.random()*1e9);mixerShow();SFX.tone&&SFX.tone(660,.06,'triangle',.04);return}
  if(t.dataset.diff){setup.diff=t.dataset.diff;document.querySelectorAll('[data-diff]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.diff===setup.diff));return}
  if(t.id==='launch'){startGame();return}
  if(!G)return;
@@ -3095,21 +3281,21 @@ document.addEventListener('click',e=>{
  if(t.id==='submit'){if(!allDone())return;t.disabled=true;t.textContent='Simulating twelve months…';t.classList.add('pulse');setTimeout(()=>{submitYear();const R=G.log.filter(z=>z.t==='report').at(-1).r;playYear(R,()=>{renderAll();const reps=feed.querySelectorAll('.msg.you');const lastYou=reps[reps.length-1];if(lastYou)lastYou.scrollIntoView({behavior:RM()?'auto':'smooth'});badgeToasts(R.badges)})},RM()?50:300);return}
  if(t.id==='restart'){$('#dlgin').innerHTML=`<h3 style="margin-top:0">Start a new game?</h3><p>Your current simulation (${esc(G.cfg.name)}, Year ${Math.min(G.year,10)}) will be discarded.</p><div style="display:flex;gap:10px"><button class="btn" id="yes" type="button">Start over</button><button class="btn ghost" id="no" type="button">Keep playing</button></div>`;$('#dlg').showModal();return}
  if(t.id==='no'){$('#dlg').close();return}
- if(t.id==='yes'||t.id==='again'){$('#dlg').open&&$('#dlg').close();try{localStorage.removeItem(SAVE)}catch(e){}G=null;setup={capital:30000,skills:{},other:'',biz:'random',diff:'Hard',name:''};renderSetup();return}
+ if(t.id==='yes'||t.id==='again'){$('#dlg').open&&$('#dlg').close();try{localStorage.removeItem(SAVE)}catch(e){}G=null;setup={capital:30000,skills:{},other:'',biz:'random',diff:'Hard',name:'',mix:mxNew()};renderSetup();return}
 });
 function carryParams(id,p){return {...(p||{})}}
 
 // hot reload & boot
 function start(data){
- if(data&&data.cfg)G=data;else{const s=loadSave();G=null;if(s&&s.cfg&&s.phase){/* show title with continue */}}
+ if(data&&data.cfg){if(data.cfg.mix)mixAdd(data.cfg.mix);G=data}else{const s=loadSave();G=null;if(s&&s.cfg&&s.phase){/* show title with continue */}}
  renderAll();
 }
 window.claude?.hot?.snapshot?.(()=>G);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='capr'){const v=rToCap(+t.value);$('#cap').value=v;$('#capnote').textContent=capNote(v)}if(t.id==='cap'){const v=+t.value||0;$('#capr').value=capToR(v);$('#capnote').textContent=capNote(v)}});
-document.addEventListener('change',e=>{if(e.target&&e.target.id==='loadin'&&e.target.files[0])importSave(e.target.files[0])});
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='loadin'&&e.target.files[0])importSave(e.target.files[0]);const id=e.target&&e.target.id;if(id==='mx-b'||id==='mx-l'||id==='mx-m'){setup.mix[id.slice(3)]=e.target.value;mixerShow();const f=$('#'+id);if(f)f.focus()}});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window.self){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-window.__cv={get G(){return G},set G(v){G=v},newGame,decisions,simulate,submitYear,renderAll,allDone,valuation,BIZ,INV,bandwidth,plan};
+window.__cv={get G(){return G},set G(v){G=v},newGame,decisions,simulate,submitYear,renderAll,allDone,valuation,BIZ,INV,bandwidth,plan,mixAdd,mxResolve,mxWhy,mxCount,LOCS,MODELS,QUIRKS,HB};
 }
 </script>
 </body>

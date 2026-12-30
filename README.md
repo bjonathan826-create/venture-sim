@@ -1,6 +1,6 @@
 # Founder’s Gauntlet
 
-A ten-year small-business simulation game. Pick one of 50 businesses (36 in cities around the world, 14 in the Eastern Caribbean), make 13 decisions a year, survive 100+ random situations, and hear what four coaches think of your choices.
+A ten-year small-business simulation game. Pick one of 50 hand-made businesses (36 in cities around the world, 14 in the Eastern Caribbean), or build your own with Mix & match: any industry, in one of 69 cities, with a business model and up to two twists. Make 13 decisions a year, survive 100+ random situations, and hear what four coaches think of your choices.
 
 - `index.html`: the whole game (one file, works offline, saves progress in the browser)
 - `manifest.webmanifest` and `sw.js`: let players install it on a phone or computer and play offline
