@@ -1,0 +1,17 @@
+{
+  "name": "Caribbean Venture",
+  "short_name": "Venture",
+  "description": "A ten-year small-business simulation: pick a business anywhere in the world, make the calls, survive the emergencies.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f2f4d",
+  "theme_color": "#0f2f4d",
+  "categories": ["games", "education", "business"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
