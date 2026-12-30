@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Founder’s Gauntlet</title>
-<meta name="claude:search" content="Founder’s Gauntlet: a ten-year small-business simulation game set in the Caribbean and around the world, played in Eastern Caribbean dollars. You set your starting capital and qualifications, receive a business, then make twelve-plus clickable management decisions with execution parameters each year and read a full annual report with profit and loss, balance sheet, emergencies, PR score and management assessment. Similar to a business tycoon or management sim, styled like a clean chat transcript.">
+<meta name="claude:search" content="Founder’s Gauntlet: a ten-year small-business simulation game set in the Caribbean and around the world, played in Eastern Caribbean dollars. You set your starting capital and qualifications, receive a business, then make twelve-plus clickable management decisions with execution parameters each year and read a full annual report with profit and loss, balance sheet, emergencies, PR score and management assessment. Fifty businesses in the Eastern Caribbean and cities worldwide, four animated coaches who review every year, a year-end newspaper, badges and a decade replay. Similar to a business tycoon or management sim, styled like a clean chat transcript.">
 <meta name="theme-color" content="#0f2f4d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Founder’s Gauntlet">
@@ -417,6 +417,24 @@ body.broke .hs.cashp{border-color:var(--r)}
 @media(max-width:600px){.rp-st{grid-template-columns:repeat(2,1fr)}#hudin .hn{grid-column:span 4!important}#hudin .hb.snd{grid-column:span 2!important;width:auto}}
 @media (prefers-reduced-motion:reduce){.paper{transform:none}}
 @media(max-width:600px){.rp-ov{position:static;background:#0a2233;padding:12px 16px 4px}.th-top{position:static;padding:10px 14px;background:#0a2233}.th-mo,.th-cash{background:transparent;padding:0}.th-ev{min-height:150px}}
+.coaches{margin:18px 0}.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}
+.coach{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--sh)}
+.cav{flex:none;width:78px;height:78px;border-radius:50%;overflow:hidden;box-shadow:0 8px 18px -10px #0b1d2a90}.cav svg{width:100%;height:100%;display:block}
+.cbody{min-width:0}.cbody b{display:block;font-family:var(--disp);font-size:16px}.cbody small{display:block;color:var(--mut);font-size:12.5px;margin-bottom:6px}
+.say{position:relative;margin:0;background:var(--soft);border-radius:4px 16px 16px 16px;padding:10px 12px;font-size:15px;line-height:1.5}
+.coach.intro p{margin:0;font-size:14px;color:var(--mut)}
+.coach[data-c=marcus] .say{border-left:3px solid #1d8a8a}.coach[data-c=priya] .say{border-left:3px solid #f2b134}.coach[data-c=kenji] .say{border-left:3px solid #3b5bdb}.coach[data-c=sofia] .say{border-left:3px solid #e8624f}
+.cav .hd{animation:cbob 4.5s ease-in-out infinite;transform-box:view-box;transform-origin:60px 110px}
+.coach:nth-child(2) .hd{animation-delay:-1.2s}.coach:nth-child(3) .hd{animation-delay:-2.4s}.coach:nth-child(4) .hd{animation-delay:-3.3s}
+@keyframes cbob{50%{transform:translateY(-1.6px) rotate(-1.2deg)}}
+.cav .eyes{animation:blink 5.5s infinite;transform-box:fill-box;transform-origin:center}
+.coach:nth-child(2) .eyes{animation-delay:-2s}.coach:nth-child(3) .eyes{animation-delay:-3.7s}.coach:nth-child(4) .eyes{animation-delay:-1s}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.cav .mo{opacity:0;transform-box:fill-box;transform-origin:center}
+.coach.talk .mo{opacity:1;animation:talk .16s ease-in-out infinite alternate}.coach.talk .cav{box-shadow:0 0 0 3px var(--sun),0 8px 18px -10px #0b1d2a90}
+@keyframes talk{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.coach.talk .say::after{content:"▍";animation:cur .7s steps(1) infinite;margin-left:1px;color:var(--mut)}@keyframes cur{50%{opacity:0}}
+@media(max-width:600px){.cav{width:62px;height:62px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -442,6 +460,108 @@ const pc=(x,d=1)=>(x*100).toFixed(d)+'%';
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const L6='ABCDEF';
 let G=null;
+/* ===== coaches ===== */
+const COACHES=[
+ {id:'marcus',name:'Marcus Thompson',role:'Money coach',from:'Kingston, Jamaica',bio:'Spent 20 years as a bank credit officer saying no to founders. Blunt, dry, and allergic to running out of cash.',idx:[1,3,8],bg:['#1d8a8a','#0f4f5c'],
+  open:{good:['Look at that: cash in the bank, and nobody begging the bank manager.','Now we are talking. Profit you can actually spend.','Good year. I almost smiled.'],
+   mid:['Not a disaster. Not a victory either.','You survived. The bank noticed, but you survived.','Average. And average does not pay the rent for long.'],
+   bad:['I will be straight with you: that year burned cash.','Cash is oxygen, and you held your breath all year.','I have seen this movie before. It ends with the bank calling.']},
+  praise:(l,r)=>`“${l}”? ${r==='Excellent'?'Textbook.':'Sensible.'} I would not change it.`,
+  crit:(l,r,n)=>`Where it hurt: “${l}”, rated ${r.toLowerCase()}. ${n}`,
+  tips:{1:'Buy capacity only when demand is already knocking.',3:'Pay yourself, but only from profit that has actually landed in the account.',8:'Borrow before you need it, never after. And never from a loan shark.',x:'Keep six weeks of costs in the bank. Always.'},
+  sign:['Cash is oxygen.','Count it twice.','Next year, bring me receipts.']},
+ {id:'priya',name:'Priya Raman',role:'Customer & marketing coach',from:'Leicester, United Kingdom',bio:'Built brands for high-street chains before going independent. Endlessly upbeat, but she will tell you when the campaign flopped.',idx:[4,5,6,12],bg:['#f2b134','#c26a00'],
+  open:{good:['Yes! Customers are noticing you!','What a year for the brand. People are talking!','I love this. The story is finally landing.'],
+   mid:['Okay, some sparks, but no fireworks yet.','Customers know you exist. Now we make them care.','Decent! But we can be so much louder.'],
+   bad:['Okay, deep breath. The market did not hear us.','Honestly? Nobody knew what we stood for this year.','We need to fix the story, fast.']},
+  praise:(l,r)=>`Love what you did with “${l}”. That was ${r.toLowerCase()}!`,
+  crit:(l,r,n)=>`Real talk: “${l}” came out ${r.toLowerCase()}. ${n}`,
+  tips:{4:'Price for the customer you want, not the one haggling at the door.',5:'Match the budget to the plan. Half a campaign is worse than none.',6:'Pick one message and repeat it until you are sick of it. That is when customers start to notice.',12:'Show up for the community and they will show up for you.',x:'Ask ten customers why they chose you. Then say that, louder.'},
+  sign:['Let’s get loud!','Be the brand people tell their friends about.','Onwards!']},
+ {id:'kenji',name:'Kenji Watanabe',role:'Operations coach',from:'Nagoya, Japan',bio:'Ran production lines for 25 years. Calm, precise, speaks in short sentences, and measures everything.',idx:[2,7,9,10],bg:['#3b5bdb','#1f2f7a'],
+  open:{good:['Operations were stable. Good.','The machine ran smoothly this year.','Few surprises. That is what we want.'],
+   mid:['Some friction in the system.','It worked. It could work better.','Small leaks. They add up.'],
+   bad:['The system broke down this year.','Too many fires to put out.','The process failed. Let us find where.']},
+  praise:(l,r)=>`“${l}” worked. Keep the process.`,
+  crit:(l,r,n)=>`Problem: “${l}”. Rating: ${r.toLowerCase()}. ${n}`,
+  tips:{2:'Size the team to the orders you actually have. Check it every month.',7:'Controls must fit the business. Too few leak money. Too many waste time.',9:'One supplier is zero suppliers. Line up a second.',10:'Quality is a process, not a promise. Train, check, repeat.',x:'Fix one bottleneck at a time.'},
+  sign:['Measure. Improve. Repeat.','Small steps, every day.','Calm is fast.']},
+ {id:'sofia',name:'Sofía Herrera',role:'Strategy & risk coach',from:'Guadalajara, Mexico',bio:'Corporate lawyer turned founder of three companies, one of which failed. Warm, sceptical, and always asks the awkward question.',idx:[0,11],bg:['#e8624f','#9c2f22'],
+  open:{good:['I came ready to argue, and you gave me very little to argue with.','A smart year. Bold where it mattered, careful where it counted.','I like how you played that.'],
+   mid:['Interesting choices. Some I would defend in court, some not.','You got away with a few things this year.','Not bad, but luck carried part of it.'],
+   bad:['Let me ask the uncomfortable question: was this the plan?','Mira, the warning signs were there.','A hard year. Let us learn from it before it repeats.']},
+  praise:(l,r)=>`I will admit it: “${l}” was the right call.`,
+  crit:(l,r,n)=>`Let me play devil’s advocate on “${l}”: rated ${r.toLowerCase()}. ${n}`,
+  tips:{0:'Before the next big move, ask: what would make this fail? Then plan for that.',11:'Insurance feels like a waste until the day it isn’t.',x:'Read every contract twice. Then ask someone else to read it.'},
+  sign:['Hope is not a strategy.','Plan for the storm, enjoy the sun.','Ask the awkward question first.']}
+];
+const cap1=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+const lc1=s=>s?s.charAt(0).toLowerCase()+s.slice(1):s;
+const KSC={good:2,info:1,warn:0,bad:-1};
+function coachSay(C,R){
+ const pick=(a,salt)=>a[Math.floor(hsh(R.year*13+salt+C.id.length*7)*a.length)];
+ const items=C.idx.map(i=>R.as&&R.as[i]?{i,l:String(R.as[i][0]),r:R.as[i][1],k:R.as[i][2],n:R.as[i][3]||'',s:KSC[R.as[i][2]]??1}:null).filter(Boolean);
+ if(!items.length)return pick(C.open.mid,1)+' '+C.tips.x;
+ let avg=items.reduce((a,x)=>a+x.s,0)/items.length;const prD=R.pr?R.pr.to-R.pr.from:0,bad=(R.ev||[]).filter(e=>e.k==='bad');
+ if(C.id==='marcus')avg+=R.net>0?.6:R.net<-R.rev*.25?-1.6:-.3;
+ if(C.id==='priya')avg+=prD>=3?.5:prD<=-3?-.5:0;
+ if(C.id==='kenji')avg+=(R.lostR||0)>.1?-.6:0;
+ if(C.id==='sofia')avg+=bad.length>=3?-.5:bad.length?-.1:.3;
+ const tone=R.insolvent>=0?'bad':avg>=1.4?'good':avg>=.6?'mid':'bad';
+ const srt=[...items].sort((a,b)=>b.s-a.s),best=srt[0],worst=srt[srt.length-1];
+ const out=[pick(C.open[tone],2)];
+ if(C.id==='marcus')out.push(R.net>=0?`You kept ${xcd(R.net)} of profit on ${xcd(R.rev)} of sales.`:`You lost ${xcd(-R.net)} on ${xcd(R.rev)} of sales.`);
+ if(C.id==='priya'&&Math.abs(prD)>=2)out.push(prD>0?`PR up ${Math.round(prD)} points!`:`PR down ${Math.round(-prD)} points. That hurts.`);
+ if(C.id==='kenji'&&(R.lostR||0)>.05)out.push(`You turned away ${pc(R.lostR,0)} of demand. Capacity was the bottleneck.`);
+ if(C.id==='sofia'&&bad.length)out.push(`And “${lc1(bad[0].n)}”: was that bad luck, or did we leave the door open?`);
+ if(best&&best.s>=1&&best!==worst)out.push(C.praise(best.l,best.r));
+ if(worst&&worst.s<=0)out.push(C.crit(worst.l,worst.r,worst.n));else if(best&&best.s>=1&&items.length===1)out.push(C.praise(best.l,best.r));
+ out.push((worst&&worst.s<=0&&C.tips[worst.i])||C.tips.x);
+ out.push(pick(C.sign,3));
+ return out.filter(Boolean).join(' ');
+}
+function coachSVG(id){
+ const P={
+  marcus:{sk:'#5a3825',sk2:'#46291a',bg:['#1d8a8a','#0f4f5c'],
+   back:'',cloth:'<path d="M14 122c4-24 20-34 46-34s42 10 46 34z" fill="#1f3a5f"/><path d="M48 90l12 18 12-18" fill="#f4f6f8"/><path d="M57 96h6l-1 16h-4z" fill="#c2553f"/><path d="M40 92l12 22-6 6M80 92l-12 22 6 6" stroke="#2c4f7c" stroke-width="5" fill="none"/>',
+   hair:'<path d="M38 50c0-18 10-27 22-27s22 9 22 27c-3-7-8-11-22-11s-19 4-22 11z" fill="#141414"/>',
+   beard:'<path d="M38 60c0 18 9 28 22 28s22-10 22-28c-3 9-8 13-12 13-3-3-6-4-10-4s-7 1-10 4c-4 0-9-4-12-13z" fill="#1b1b1b"/>',
+   acc:'<g fill="none" stroke="#1a1a1a" stroke-width="2.2"><rect x="41" y="52" width="15" height="10" rx="3"/><rect x="64" y="52" width="15" height="10" rx="3"/><path d="M56 56h8"/></g>',
+   brow:'#141414',lip:'#e0a084'},
+  priya:{sk:'#a8714a',sk2:'#8f5d3b',bg:['#f2b134','#c26a00'],
+   back:'<path d="M32 54c-6 26-2 52 6 64h44c8-12 12-38 6-64z" fill="#1a1210"/>',
+   cloth:'<path d="M16 122c4-22 20-32 44-32s40 10 44 32z" fill="#e8624f"/><path d="M48 90q12 12 24 0" fill="none" stroke="#c94a36" stroke-width="3"/>',
+   hair:'<path d="M36 56c-2-22 10-34 25-34 16 0 26 12 24 34-4-12-12-18-22-19-6 6-15 10-27 19z" fill="#1a1210"/>',
+   beard:'',acc:'<circle cx="37" cy="66" r="3.4" fill="none" stroke="#e6b422" stroke-width="2"/><circle cx="83" cy="66" r="3.4" fill="none" stroke="#e6b422" stroke-width="2"/>',
+   brow:'#1a1210',lip:'#9c3b3b'},
+  kenji:{sk:'#e8c4a0',sk2:'#d4ab84',bg:['#3b5bdb','#1f2f7a'],
+   back:'',cloth:'<path d="M14 122c4-24 20-34 46-34s42 10 46 34z" fill="#3a3f47"/><path d="M46 88c4 6 24 6 28 0v10c-4 5-24 5-28 0z" fill="#4a5059"/>',
+   hair:'<path d="M37 52c-1-19 10-29 24-29 15 0 24 10 22 28-6-9-16-13-30-12-6 3-11 7-16 13z" fill="#1d1d1f"/><path d="M76 34c4 5 6 10 7 17-2-3-4-5-7-6z" fill="#9aa0a6"/><path d="M40 44c1-4 3-7 5-9" stroke="#9aa0a6" stroke-width="2.5" fill="none"/>',
+   beard:'',acc:'<path d="M44 74q3 2 6 1M70 75q3 1 6-1" stroke="#c49a76" stroke-width="1.2" fill="none"/>',
+   brow:'#2a2a2c',lip:'#a86a5a'},
+  sofia:{sk:'#c48a5e',sk2:'#ab7449',bg:['#e8624f','#9c2f22'],
+   back:'<path d="M28 54c-8 18-6 40 2 50 10 4 50 4 60 0 8-10 10-32 2-50z" fill="#3b2418"/><g fill="#3b2418"><circle cx="30" cy="74" r="9"/><circle cx="90" cy="74" r="9"/><circle cx="32" cy="92" r="8"/><circle cx="88" cy="92" r="8"/></g>',
+   cloth:'<path d="M16 122c4-22 20-32 44-32s40 10 44 32z" fill="#0f8a7e"/><path d="M50 90l10 12 10-12" fill="#0b6e64"/>',
+   hair:'<g fill="#3b2418"><circle cx="42" cy="38" r="11"/><circle cx="56" cy="30" r="12"/><circle cx="71" cy="32" r="11"/><circle cx="81" cy="44" r="9"/><circle cx="37" cy="50" r="8"/><circle cx="83" cy="55" r="7"/></g>',
+   beard:'',acc:'<circle cx="37" cy="68" r="4.5" fill="none" stroke="#e6b422" stroke-width="2"/><circle cx="83" cy="68" r="4.5" fill="none" stroke="#e6b422" stroke-width="2"/>',
+   brow:'#2b1810',lip:'#b8323a'}}[id];
+ const u='cv'+(++sceneN);
+ return `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="bg${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.bg[0]}"/><stop offset="1" stop-color="${P.bg[1]}"/></linearGradient><radialGradient id="sh${u}" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity=".1"/></radialGradient></defs>
+ <clipPath id="cl${u}"><circle cx="60" cy="60" r="60"/></clipPath><circle cx="60" cy="60" r="60" fill="url(#bg${u})"/><g clip-path="url(#cl${u})"><g class="hd">${P.back}${P.cloth}<rect x="52" y="76" width="16" height="16" rx="6" fill="${P.sk2}"/>
+ <ellipse cx="37" cy="62" rx="4.5" ry="6.5" fill="${P.sk2}"/><ellipse cx="83" cy="62" rx="4.5" ry="6.5" fill="${P.sk2}"/><ellipse cx="60" cy="58" rx="22" ry="26" fill="${P.sk}"/><ellipse cx="60" cy="58" rx="22" ry="26" fill="url(#sh${u})"/>${P.hair}
+ <path d="M44 49q5-3 10 0M66 49q5-3 10 0" stroke="${P.brow}" stroke-width="2.6" fill="none" stroke-linecap="round"/><g class="eyes"><ellipse cx="49" cy="57" rx="2.8" ry="3.2" fill="#1a1a1a"/><ellipse cx="71" cy="57" rx="2.8" ry="3.2" fill="#1a1a1a"/><circle cx="50" cy="56" r=".9" fill="#fff"/><circle cx="72" cy="56" r=".9" fill="#fff"/></g>
+ <path d="M60 60q-3 7 0 9" stroke="${P.sk2}" stroke-width="2" fill="none" stroke-linecap="round"/>${P.beard}${P.acc}
+ <g class="mouth"><path d="M51 74q9 6 18 0" stroke="${P.lip}" stroke-width="2.6" fill="none" stroke-linecap="round"/><ellipse class="mo" cx="60" cy="75.5" rx="6" ry="3.4" fill="#5a1f1f"/></g></g></g></svg>`;
+}
+function coachesHTML(R){return `<section class="coaches" data-y="${R.year}"><h3>Coaches’ corner</h3><div class="cgrid">${COACHES.map(C=>`<div class="coach" data-c="${C.id}"><div class="cav">${coachSVG(C.id)}</div><div class="cbody"><b>${esc(C.name)}</b><small>${esc(C.role)} · ${esc(C.from)}</small><p class="say">${esc(coachSay(C,R))}</p></div></div>`).join('')}</div></section>`}
+function coachIntroHTML(){return `<h3>Meet your coaches</h3><p>Four coaches will review your decisions at the end of every year. They do not always agree.</p><div class="cgrid">${COACHES.map(C=>`<div class="coach intro" data-c="${C.id}"><div class="cav">${coachSVG(C.id)}</div><div class="cbody"><b>${esc(C.name)}</b><small>${esc(C.role)} · ${esc(C.from)}</small><p>${esc(C.bio)}</p></div></div>`).join('')}</div>`}
+const coachDone=new Set();
+function animateCoaches(){const sec=[...document.querySelectorAll('.coaches')].pop();if(!sec)return;const y=+sec.dataset.y;if(coachDone.has(y)||RM())return;coachDone.add(y);
+ const cards=[...sec.querySelectorAll('.coach')],texts=cards.map(c=>c.querySelector('.say').textContent);cards.forEach(c=>{const p=c.querySelector('.say');p.style.minHeight=p.offsetHeight+'px';p.textContent=''});
+ const run=i=>{if(i>=cards.length)return;const c=cards[i],p=c.querySelector('.say'),t=texts[i];let n=0;c.classList.add('talk');SFX.tone(520+i*90,.08,'sine',.03);
+  const tm=setInterval(()=>{n=Math.min(t.length,n+3);p.textContent=t.slice(0,n);if(n>=t.length){clearInterval(tm);c.classList.remove('talk');p.style.minHeight='';setTimeout(()=>run(i+1),250)}},22)};
+ const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();run(0)}},{threshold:.25});io.observe(sec)}
+
 /* ===== Founder's Gauntlet: motion, sound, badges, newspaper, replay ===== */
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- sound and vibration ---------- */
@@ -1325,6 +1445,315 @@ const BIZ=[
  sp:{n:'Ramadan iftar tent',a:'medium',fit:1.4,c:.01,d:'Free iftar meals for workers every evening of Ramadan.'},
  inc:'A delivery triggered a customer’s allergic reaction; the label had been missed.',ev:['appcommission','ramadan']}
 ];
+/* ===== relocations: 15 Caribbean businesses moved abroad (text rewritten, money scaled by local cost factor kf) ===== */
+const MOVE={
+ bakery:{kf:3,place:'Lyon',region:'France',island2:'Paris',tax:.25,names:['Croix-Rousse Fournil','Maison Levain','Le Pain des Pentes','Boulangerie Saint-Jean'],
+  model:'Bake bread and viennoiseries before dawn; sell over the counter, wholesale to bistros and hotels, cater events and run a market stall at Les Halles.',
+  chal:['Three other bakeries within 500 metres','Butter and flour prices swing with the harvest','Bakers start at 3am and are hard to keep','Rent on the slopes of Croix-Rousse','Strict hygiene inspections','Customers expect perfection for €1.20 a baguette','Food tourists love a famous bakery'],
+  sup:'mills and dairy cooperatives',chans:{cafe:{l:'Walk-in bakery counter'},whole:{l:'Wholesale bread to bistros & hotels'},cater:{l:'Catering & corporate breakfasts'},deliv:{l:'Online pre-orders & bike delivery'},cruise:{l:'Weekend stall at Les Halles market',se:'holiday'}},
+  y1:['Walk-in bakery counter','Wholesale bread to bistros and hotels','Catering and corporate breakfasts','Counter, wholesale and catering together','Delivery-only bakery with online pre-orders'],
+  csr:['Train young apprentices for the CAP baker’s exam','Give unsold bread to a food bank every night'],side:'open a wine bar next door',
+  sp:{n:'Lyon Street Food Festival',d:'Title sponsor of the bakery tent at the city’s street-food festival.'}},
+ garage:{kf:1.2,place:'Monterrey',region:'Mexico',island2:'Saltillo',tax:.30,names:['Taller Cerro de la Silla','Motores del Norte','Garage San Pedro','Autoservicio Fundidora'],
+  model:'Diagnose, service and repair cars and pickups; sell parts and tyres; win maintenance contracts with factory and delivery fleets.',
+  chal:['Certified mechanics are poached by car plants','Parts imported from the US get stuck at the border','Customers dispute bills','Fleet clients pay 60+ days late','Diagnostic tools for newer and hybrid cars','Liability for damaged customer vehicles','Monterrey’s factories run huge vehicle fleets'],
+  chans:{fleet:{l:'Fleet contracts (factories & delivery firms)',se:'flat'}},
+  y1:['Walk-in repairs for private car owners','Fleet maintenance contracts','Parts and accessories shop','Tyre and quick-service bay','Full-service garage: repairs, parts and tyres'],
+  side:'start a used-pickup dealership',sp:{n:'Rally de Nuevo León',d:'Your branding on the service park and timing tower.'}},
+ agency:{kf:.7,place:'Bengaluru',region:'India',island2:'Pune',tax:.25,names:['Indiranagar Digital','Koramangala Labs','Cubbon Code Works','Silk Board Studio'],
+  model:'Build websites, apps and cloud systems for Indian SMEs and overseas clients; sell managed IT support and cyber-security audits.',
+  chal:['Thousands of competing agencies','Good developers job-hop for 30% raises','Overseas clients haggle hard','Government tenders take months to pay','Traffic eats two hours of every day','Data-protection rules are tightening','Huge demand for digital services'],
+  chans:{smb:{l:'Websites & apps for Indian SMEs'},gov:{l:'State government & PSU tenders'},off:{l:'Outsourced development for US & UK clients'}},
+  y1:['Websites and apps for Indian SMEs','Managed IT support contracts','State government and PSU tenders','Outsourced development for overseas clients','Mixed: SME web, managed IT and tenders'],
+  side:'open a gaming café',sp:{n:'City college hackathon',d:'Prizes, food and mentors for a 36-hour student hackathon.'}},
+ tutoring:{kf:2.2,place:'Seoul',region:'South Korea',island2:'Busan',tax:.22,names:['Daechi Bright Academy','Gangnam Summit Prep','Mapo Learning Lab','Hangang Scholars'],
+  model:'Run after-school exam-prep classes for the Suneung, one-to-one tutoring and English programmes; sell online courses across Korea.',
+  chal:['Daechi-dong has hundreds of hagwons','Parents judge you on last year’s results','Curfew rules limit late classes','Star teachers leave and take students','Rent in Gangnam','A falling birth rate shrinks the market','Parents spend heavily on education'],
+  inc:'A parent filed a complaint that a tutor shamed their child in class.',
+  chans:{group:{l:'Suneung group exam-prep classes'},home:{l:'One-to-one private tutoring'},primary:{l:'Primary English & maths programme'},school:{l:'After-school programmes for schools'},online:{l:'Online lecture courses across Korea'}},
+  y1:['Suneung group classes','One-to-one private tutoring','Primary English and maths programme','After-school contracts with schools','Group classes, tutoring and primary together'],
+  side:'run a winter English camp',sp:{n:'Seoul youth maths olympiad',d:'Title sponsor of a citywide maths competition for middle schools.'}},
+ courier:{kf:.45,place:'Lagos',region:'Nigeria',island2:'Abuja',tax:.30,names:['Ikeja Express','Lekki Dispatch','Eko Swift Logistics','Third Mainland Couriers'],
+  model:'Pick up and deliver parcels across Lagos by motorbike and van; clear imports at the port and airport; deliver for online shops and pharmacies.',
+  chal:['Lagos traffic can turn 10 km into three hours','Okada motorbike bans change by district','Port clearance delays','Fuel prices swing wildly','Cash-on-delivery customers who do not pay','Theft on the road','E-commerce is booming'],
+  inc:'A rider vanished with a bag of customers’ phones.',
+  chans:{shop:{l:'Cash-on-delivery for online shops',se:'holiday'},biz:{l:'Port clearing & freight forwarding'},last:{l:'Same-day delivery for Lagos retailers'},pharma:{l:'Pharmacy & lab-sample courier'},export:{l:'Inter-city express to Abuja & Ibadan'}},
+  y1:['Cash-on-delivery for online shops','Port clearing and freight forwarding','Same-day delivery for Lagos retailers','Pharmacy and lab-sample courier','Online shops, businesses and same-day together'],
+  side:'open a parcel-pickup kiosk network',sp:{n:'Lagos City Marathon water stations',d:'Branded water stations along the marathon route.'}},
+ gym:{kf:3.8,place:'Miami, Florida',region:'United States',island2:'Fort Lauderdale',tax:.26,hurr:.08,coast:1,names:['Biscayne Strong','Wynwood Iron Club','South Beach Pulse','Brickell Fit Lab'],
+  model:'Sell monthly memberships, personal training and group classes; run corporate wellness programmes and a smoothie bar.',
+  chal:['A boutique studio on every block','Members leave after the New Year rush','Air-conditioning costs in the heat','Certified trainers want a cut of PT fees','Rent in Brickell and Wynwood','Hurricane season','Miami is obsessed with looking good'],
+  chans:{class:{l:'Group classes (spin, HIIT, boxing)'}},
+  side:'open a recovery and sauna room',sp:{n:'Miami beach 5K',d:'Title sponsor of a charity 5K along the beach.'}},
+ pharmacy:{kf:3.5,place:'Vancouver, British Columbia',region:'Canada',island2:'Victoria',tax:.27,names:['Kitsilano Community Pharmacy','Main Street Apothecary','Commercial Drive Pharmacy','False Creek Health'],
+  model:'Dispense prescriptions, sell health and beauty products, bill provincial and private drug plans, and deliver to chronic-care patients.',
+  chal:['Chain pharmacies on every corner','Drug-plan reimbursements keep falling','Pharmacists are scarce','Rent in Vancouver','Strict college-of-pharmacists inspections','Medicine shortages','An ageing population needs more care'],
+  chans:{nhi:{l:'PharmaCare & private drug-plan prescriptions'}},
+  y1:['Walk-in prescriptions and over-the-counter','Over-the-counter, health and beauty','Drug-plan prescriptions','Supply private clinics and doctors','Prescriptions, drug plans and over-the-counter together'],
+  side:'open a travel-vaccine clinic',sp:{n:'Seawall health walk',d:'Branded water stations and blood-pressure checks along the Seawall.'}},
+ carrental:{kf:4,place:'Reykjavík',region:'Iceland',island2:'Akureyri',tax:.20,names:['Aurora Wheels','Ring Road Rentals','Fjord 4x4','Geysir Car Hire'],
+  model:'Rent cars, 4x4s and camper vans to tourists driving the Ring Road; partner with hotels and tour firms; lease vehicles to local companies.',
+  chal:['Tourism collapses in the dark winter months','Gravel and ash damage paint and windscreens','Tourists ignore road closures','Insurance is expensive','Imported cars face high taxes','Booking sites take big commissions','Record visitor numbers in summer'],
+  inc:'A tourist rolled one of your 4x4s on a closed highland road and is blaming the car.',
+  chans:{tour:{l:'Tourists via booking sites',se:'summer'},hotel:{l:'Hotel & tour-company partnerships',se:'summer'},local:{l:'Locals & winter tyre rentals',se:'flat'},corp:{l:'Corporate fleet leases'},jeep:{l:'Camper vans & highland 4x4s',se:'summer'}},
+  y1:['Tourists via booking sites','Hotel and tour-company partnerships','Locals and companies','Corporate fleet leases','Tourists, hotels and locals together'],
+  side:'open a car wash and detailing bay',sp:{n:'Reykjavík Culture Night shuttle',d:'Branded shuttle vans for festival-goers.'}},
+ construction:{kf:3.4,place:'Auckland',region:'New Zealand',island2:'Hamilton',tax:.28,names:['Ponsonby Builders','Harbour Bridge Construction','Waitematā Homes','Mt Eden Renovations'],
+  model:'Renovate and extend houses, build new homes and townhouses, re-roof and weather-proof, and subcontract on commercial jobs.',
+  chal:['Strict building consents and inspections','Leaky-building liability','Skilled builders move to Australia','Timber and steel price swings','Wet winters stop work','Fixed-price quotes that go wrong','A housing shortage keeps demand high'],
+  inc:'A deck you built gave way at a party; three guests were injured.',
+  chans:{newb:{l:'New homes & townhouses'},roof:{l:'Re-roofing & weather-tightness repairs'},gov:{l:'Council & school building tenders'}},
+  y1:['Home renovations and extensions','New homes and townhouses','Re-roofing and weather-tightness','Subcontracts on commercial projects','Renovations, roofs and subcontracts together'],
+  side:'open a building-supplies yard',sp:{n:'Habitat home build',d:'Labour and materials to help build a home for a family in need.'}},
+ laundry:{kf:2.6,place:'Singapore',region:'Singapore',island2:'Johor Bahru',tax:.17,names:['Tiong Bahru Wash Co.','Katong Fresh Laundry','Bugis Press & Fold','Toa Payoh Laundromat'],
+  model:'Run self-service laundromats, wash-and-fold with pickup, dry-cleaning and linen contracts for hotels, gyms and clinics.',
+  chal:['24-hour self-service laundromats everywhere','Water and electricity tariffs','Foreign-worker quotas limit hiring','Hotels squeeze contract prices','Machine breakdowns','Shop rent in HDB estates','Busy residents happily pay to save time'],
+  chans:{hotel:{l:'Hotel & serviced-apartment linen contracts',se:'flat'},clinic:{l:'Clinic & gym linen'}},
+  y1:['Self-service laundromat','Wash-and-fold with pickup','Dry-cleaning and uniforms','Hotel and serviced-apartment linen','Laundromat, wash-and-fold and hotels together'],
+  side:'add a shoe and bag cleaning counter',sp:{n:'Hari Raya community bazaar',d:'Free laundry vouchers and a stall at the neighbourhood bazaar.'}},
+ events:{kf:1.1,place:'Cape Town',region:'South Africa',island2:'Stellenbosch',tax:.27,coast:1,names:['Table Bay Occasions','Winelands Weddings Co.','Bo-Kaap Events','Camps Bay Celebrations'],
+  model:'Plan destination weddings in the Winelands, local weddings and parties, corporate events and conferences; rent out marquees and décor.',
+  chal:['The Cape Doctor wind wrecks outdoor setups','Load-shedding power cuts','Overseas couples cancel when the rand moves','Venue prices in the Winelands','Suppliers who do not turn up','Deposits and refunds','A world-famous wedding destination'],
+  inc:'A marquee blew down in the wind during a wedding reception.',
+  chans:{wed:{l:'Destination weddings in the Winelands',se:'tourism'},fest:{l:'Festival & concert production',se:'tourism'}},
+  y1:['Destination weddings','Local weddings and parties','Corporate events and conferences','Marquee, chair and décor rentals','Local parties, corporate events and rentals together'],
+  side:'open a bridal and formal-wear rental shop',sp:{n:'Cape Town jazz festival',d:'Official décor partner for the festival’s VIP area.'}},
+ cosmetics:{kf:1.2,place:'São Paulo',region:'Brazil',island2:'Rio de Janeiro',tax:.34,names:['Vila Madalena Botânica','Açaí & Argila','Pinheiros Natural','Casa Cupuaçu'],
+  model:'Make natural soaps, creams and hair products from Amazon ingredients; sell through pharmacies, salons, beauty marketplaces and export distributors.',
+  chal:['Anvisa registration for every product','Brazil’s complex tax rules','Big beauty brands dominate pharmacies','Amazon ingredients need certified suppliers','The real swings against the dollar','Copycat products','Brazilians spend heavily on beauty'],
+  sup:'Amazon cooperatives and ingredient suppliers',
+  chans:{tourist:{l:'Beauty marketplaces & influencers',se:'holiday'},spa:{l:'Salons & spas (private label)',se:'flat'},local:{l:'Pharmacy chains'},online:{l:'Own online store'},export:{l:'Export distributors in Europe'}},
+  y1:['Beauty marketplaces and influencers','Private-label products for salons','Pharmacy chains','Own online store','Marketplaces, salons and pharmacies together'],
+  csr:['Pay Amazon cooperatives above fair-trade prices','Collect and refill empty jars'],side:'open a spa treatment room',
+  sp:{n:'São Paulo Fashion Week backstage',d:'Your products used backstage, with a branded beauty bar.'}},
+ accounting:{kf:1,place:'Kuala Lumpur',region:'Malaysia',island2:'Penang',tax:.24,names:['Bangsar Ledger','KLCC Accounts Co.','Petaling Tax Partners','Mont Kiara Books'],
+  model:'Keep books and run payroll for small firms, file personal and company tax, prepare audits and advise on loans and grants.',
+  chal:['Big firms and cheap freelancers squeeze you','E-invoicing rules keep changing','Clients bring records at the last minute','Qualified accountants move to Singapore','Professional-indemnity risk','Cloud software makes basic bookkeeping cheap','Thousands of new SMEs every year'],
+  chans:{payroll:{l:'Payroll, EPF & SOCSO processing'}},
+  y1:['Monthly bookkeeping for small businesses','Personal and company tax returns','Payroll and EPF processing','Audits and bank-ready accounts','Bookkeeping, tax and payroll together'],
+  side:'open a co-working space',sp:{n:'SME growth awards',d:'Sponsor the city’s small-business awards night.'}},
+ eldercare:{kf:2.3,place:'Barcelona',region:'Spain',island2:'Girona',tax:.25,names:['Casa Montjuïc','Residència Gràcia','Sant Andreu Cuidados','Eixample Senior Care'],
+  model:'Run residential care beds and home-care visits; sell care packages to families abroad, take regional-government placements and offer respite care.',
+  chal:['Strict Generalitat care licences','Carers are hard to recruit and keep','Long waiting lists for state placements','Families worry about costs','Summer heatwaves are dangerous for residents','Liability for falls and errors','Spain has one of the oldest populations in Europe'],
+  inc:'A resident fell and was badly hurt while unsupervised at night.',
+  chans:{abroad:{l:'Care packages bought by families abroad'},gov:{l:'Regional-government placements'}},
+  y1:['Residential care beds','Home-care visits','Care packages for families abroad','Regional-government placements','Home care, families abroad and government together'],
+  side:'start a medical-equipment rental service',sp:{n:'Festa Major seniors’ lunch',d:'Lunch and live music for 150 seniors during the neighbourhood festival.'}},
+ printing:{kf:.9,place:'Istanbul',region:'Türkiye',island2:'Ankara',tax:.25,names:['Kadıköy Baskı','Galata Print House','Beşiktaş Sign Co.','Karaköy Matbaa'],
+  model:'Print signs, banners and stationery for businesses; make T-shirts and branded merchandise; wrap vehicles and shopfronts; sell custom gifts online.',
+  chal:['Hundreds of print shops in Merter and Topkapı','Ink and vinyl priced in euros as the lira falls','Election printing comes in sudden waves','Clients want everything tomorrow','Machine maintenance','Copied designs','A huge market of small shops'],
+  chans:{school:{l:'Schools, football clubs & associations'},online:{l:'Online custom gifts shipped across Türkiye'}},
+  y1:['Signs, banners and stationery for businesses','T-shirts, uniforms and merchandise','Vehicle wraps and shopfronts','Schools, clubs and associations','Business printing, merchandise and schools together'],
+  side:'open a photo studio',sp:{n:'Kadıköy street festival',d:'Banners and printed programmes for the neighbourhood festival.'}}
+};
+for(const [id,o] of Object.entries(MOVE)){const B=BIZ.find(b=>b.id===id);if(!B)continue;
+ const {chans,y1,side,sp,...rest}=o;Object.assign(B,rest);B.region=o.region;B.hurr=o.hurr||0;B.abroad=1;
+ if(chans)for(const k in chans)Object.assign(B.chans[k],chans[k]);
+ for(const [k,c] of Object.entries(B.chans))if((c.se==='cruise'||c.se==='tourism')&&!(chans&&chans[k]&&chans[k].se))c.se=o.kf>=3?'summer':'holiday';
+ if(y1)B.y1=B.y1.map((x,i)=>[y1[i]||x[0],x[1]]);if(side)B.side=[side,B.side[1]];if(sp)B.sp={...B.sp,...sp}}
+
+/* ===== 10 new hand-made businesses (money in Caribbean-baseline XCD; kf scales the international ones) ===== */
+BIZ.push(
+{id:'brewery',art:'bar',tint:['#c98a1b','#3b2a12'],kf:1.8,place:'Prague',region:'Czechia',island2:'Brno',tax:.21,
+ names:['Vinohrady Brewing','Žižkov Taproom','Vltava Craft Ales','Letná Pivovar'],
+ model:'Brew craft beer in small batches; pour it in your own taproom, sell kegs to pubs and restaurants, bottle for shops and run brewery tours.',diff:'Hard',
+ chal:['Czechs drink the world’s cheapest lager','Big breweries tie pubs into exclusive contracts','Excise duty is paid before you sell','Hops and malt prices swing','Stag parties can damage your reputation','Tanks and kegs cost a fortune','Tourists will pay for something special'],
+ sup:'maltsters and hop farmers',asset:'brewhouse, fermentation tanks, kegs and taproom fit-out',varL:'Excise duty, kegs & delivery',core:['food','hospitality'],
+ fte:110000,sal:[16000,15000,34000,28000],baseCap:65000,turn:3,coreCap:1,invD:30,varP:.08,waste:.04,hurr:0,
+ fixed:[['Brewery & taproom rent',26000],['Energy & water',9000],['Administration',2400],['Brewing licence & excise bond',2000]],
+ start:{licence:2500,brand:2000,legal:1500,dep:4000},
+ roles:[{sk:['food'],n:'Head brewer',c:22000,l:.45},{sk:['engineering','trades'],n:'Tank & glycol servicing',c:2500,l:.05},{sk:['sales'],n:'Pub account manager',c:5000,l:.08}],
+ chans:{tap:{l:'Taproom pints & food',a:1500000,gm:.68,sm:.2,b2b:0,se:'summer',el:1.1,t:45,cx:22000},
+  pubs:{l:'Kegs to pubs & restaurants',a:1600000,gm:.40,sm:.15,b2b:1,late:30,se:'summer',el:1.5,t:6000,cx:12000},
+  shops:{l:'Bottles & cans in shops',a:1400000,gm:.32,sm:.12,b2b:1,late:45,se:'holiday',el:1.6,t:9000,cx:15000},
+  tours:{l:'Brewery tours & tastings',a:700000,gm:.72,sm:.25,b2b:0,se:'summer',el:.9,t:120,cx:5000},
+  export:{l:'Export to German & Polish bars',a:900000,gm:.30,sm:.1,b2b:1,late:45,se:'flat',el:1.4,t:15000,cx:10000,g:1}},
+ y1:[['Taproom pints and food',['tap']],['Kegs to pubs and restaurants',['pubs']],['Bottles and cans in shops',['shops']],['Brewery tours and tastings',['tours']],['Taproom, pubs and tours together',['tap','pubs','tours']]],
+ csr:['Run a free homebrewing course for neighbours','Give spent grain to city farms for animal feed'],
+ side:['open a beer garden by the river',35000],isl:70000,islFix:24000,
+ sp:{n:'Prague beer festival',a:'medium',fit:1.4,c:.012,d:'A branded bar and live tapping at the city beer festival.'},
+ inc:'A batch of beer was infected and customers got sick.',ev:['badbatch','pubtie']},
+{id:'bubbletea',mk:0.8,art:'cafe',tint:['#e88aa8','#5a2a3a'],kf:1.8,place:'Taipei',region:'Taiwan',island2:'Taichung',tax:.20,hurr:.03,stormN:'Typhoon',
+ names:['Ximen Pearl House','Da’an Boba Lab','Shilin Tea Garden','Zhongshan Milk Tea'],
+ model:'Brew fresh tea and cook tapioca pearls every few hours; sell bubble tea over the counter, through delivery apps and from a night-market stall; supply offices.',diff:'Hard',
+ chal:['A bubble tea shop on every corner','Pearls go hard after four hours','Delivery apps take 30% commission','Tea leaf and sugar prices','Typhoon season shuts the city','Copycat flavours within a week','Taiwanese drink tea every day'],
+ sup:'tea estates and tapioca suppliers',asset:'tea brewers, sealing machines, fridges and shop fit-out',varL:'Cups, seals & app fees',core:['food'],
+ fte:85000,sal:[14000,14000,30000,26000],baseCap:50000,turn:4,coreCap:1,invD:4,varP:.06,waste:.10,
+ fixed:[['Shop rent',20000],['Electricity & water',6000],['Administration',2000],['Food licence',800]],
+ start:{licence:800,brand:2000,legal:1000,dep:3000},
+ roles:[{sk:['food'],n:'Tea master & recipe developer',c:12000,l:.35},{sk:['marketing','design'],n:'Social media designer',c:4000,l:.06}],
+ chans:{counter:{l:'Walk-in shop counter',a:1500000,gm:.70,sm:.2,b2b:0,se:'summer',el:1.2,t:18,cx:15000},
+  apps:{l:'Delivery apps',a:1300000,gm:.45,sm:.2,b2b:0,se:'summer',el:1.3,t:30,cx:3000},
+  night:{l:'Night-market stall',a:800000,gm:.62,sm:.25,b2b:0,se:'flat',el:1.1,t:16,cx:6000},
+  office:{l:'Office & event orders',a:700000,gm:.50,sm:.2,b2b:1,late:20,se:'flat',el:1.2,t:900,cx:3000},
+  kits:{l:'DIY bubble tea kits online',a:600000,gm:.55,sm:.15,b2b:0,se:'holiday',el:1.1,t:90,cx:6000,g:1}},
+ y1:[['Walk-in shop counter',['counter']],['Delivery apps only',['apps']],['Night-market stall',['night']],['Office and event orders',['office']],['Shop, apps and night market together',['counter','apps','night']]],
+ csr:['Switch to reusable cups with a deposit','Buy tea direct from small mountain growers'],
+ side:['open a dessert café',30000],isl:55000,islFix:20000,
+ sp:{n:'Lantern festival tea stand',a:'medium',fit:1.4,c:.012,d:'Free tea tastings at the city lantern festival.'},
+ inc:'A customer found a foreign object in a drink and posted it online.',ev:['pearlcost','viralflavour']},
+{id:'retreat',art:'villa',kf:.6,coast:1,place:'Canggu, Bali',region:'Indonesia',island2:'Ubud',tax:.22,
+ names:['Batu Bolong Retreat','Echo Beach Surf & Yoga','Canggu Rice Field Retreat','Pererenan Wellness House'],
+ model:'Run surf-and-yoga retreats in a villa near the beach: week-long packages for overseas guests, drop-in classes, surf lessons and corporate wellness trips.',diff:'Hard',
+ chal:['Hundreds of retreats compete on Instagram','Foreign-ownership rules mean a local partner','Visa rules for teachers keep changing','Rainy season empties the island','Booking platforms take big commissions','Bad reviews spread fast','Remote workers want community'],
+ sup:'local farms, laundries and surf-board shapers',asset:'villa lease, yoga shala, boards and kitchen',varL:'Food, transfers & platform fees',core:['hospitality','health'],
+ fte:120000,sal:[14000,15000,32000,26000],baseCap:60000,turn:2.5,coreCap:1,invD:5,varP:.12,waste:.03,
+ fixed:[['Villa lease',30000],['Utilities & internet',5000],['Administration',2000],['Licences & local partner fee',4000]],
+ start:{licence:2000,brand:2500,legal:3000,dep:6000},
+ roles:[{sk:['health'],n:'Certified yoga teacher',c:9000,l:.3},{sk:['maritime'],n:'Surf coach',c:7000,l:.2},{sk:['hospitality'],n:'Guest experience manager',c:6000,l:.1}],
+ chans:{week:{l:'Week-long retreat packages',a:1800000,gm:.55,sm:.2,b2b:0,se:'summer',el:1,t:3600,cx:15000},
+  drop:{l:'Drop-in yoga & surf lessons',a:900000,gm:.65,sm:.25,b2b:0,se:'summer',el:1.2,t:45,cx:4000},
+  corp:{l:'Corporate wellness trips',a:800000,gm:.50,sm:.15,b2b:1,late:30,se:'flat',el:1,t:30000,cx:8000},
+  nomad:{l:'Monthly memberships for remote workers',a:700000,gm:.60,sm:.2,b2b:0,se:'flat',el:1.1,t:500,cx:5000,sticky:1},
+  teach:{l:'Yoga teacher training courses',a:600000,gm:.58,sm:.15,b2b:0,se:'flat',el:.9,t:5000,cx:6000,g:1}},
+ y1:[['Week-long retreat packages',['week']],['Drop-in yoga and surf lessons',['drop']],['Corporate wellness trips',['corp']],['Monthly memberships for remote workers',['nomad']],['Retreats, drop-ins and memberships together',['week','drop','nomad']]],
+ csr:['Run free surf lessons for local children','Organise monthly beach clean-ups'],
+ side:['open a healthy café',30000],isl:60000,islFix:22000,
+ sp:{n:'Bali spirit festival',a:'medium',fit:1.4,c:.012,d:'Host free sunrise yoga sessions at the festival.'},
+ inc:'A guest was badly hurt in a surf lesson and is posting about it.',ev:['visarule','surfinjury']},
+{id:'flowers',mk:1.5,art:'farm',tint:['#e8624f','#2f6b3a'],kf:.4,coast:1,place:'Naivasha',region:'Kenya',island2:'Nakuru',tax:.30,
+ names:['Lake Naivasha Blooms','Rift Valley Roses','Hell’s Gate Flowers','Crescent Island Stems'],
+ model:'Grow roses and summer flowers in greenhouses by Lake Naivasha; ship them by air to the Amsterdam auction, supermarkets in Europe and florists in Nairobi.',diff:'Very hard',
+ chal:['Air-freight costs decide your margin','The Dutch auction price changes daily','Valentine’s Day is half your year','Water from the lake is under pressure','Pests and fungus in greenhouses','The shilling and euro move against you','Europe buys millions of Kenyan roses'],
+ sup:'seed breeders, fertiliser and cold-chain firms',asset:'greenhouses, irrigation, cold rooms and a reefer truck',varL:'Air freight, packaging & auction fees',core:['agriculture'],
+ fte:130000,sal:[12000,14000,30000,24000],baseCap:70000,turn:2,coreCap:1,invD:3,varP:.14,waste:.12,
+ fixed:[['Land & greenhouse lease',16000],['Water & power',8000],['Administration',2000],['Export & plant-health licences',2500]],
+ start:{licence:2500,brand:1000,legal:2000,dep:4000},
+ roles:[{sk:['agriculture'],n:'Greenhouse agronomist',c:14000,l:.45},{sk:['logistics'],n:'Cold-chain & export coordinator',c:6000,l:.1}],
+ chans:{auction:{l:'Dutch flower auction',a:2000000,gm:.30,sm:.12,b2b:1,late:14,se:'holiday',el:1.6,t:20000,cx:8000},
+  super:{l:'European supermarket contracts',a:1800000,gm:.34,sm:.1,b2b:1,late:60,se:'holiday',el:1.4,t:40000,cx:15000,cert:1},
+  local:{l:'Nairobi florists & hotels',a:700000,gm:.45,sm:.25,b2b:1,late:20,se:'holiday',el:1.1,t:1500,cx:3000},
+  valen:{l:'Valentine’s & Mother’s Day specials',a:900000,gm:.55,sm:.2,b2b:1,late:20,se:'holiday',el:.9,t:25000,cx:5000},
+  online:{l:'Direct online bouquets in Kenya',a:500000,gm:.55,sm:.2,b2b:0,se:'holiday',el:1.2,t:60,cx:6000,g:1}},
+ y1:[['Dutch flower auction',['auction']],['European supermarket contracts',['super']],['Nairobi florists and hotels',['local']],['Valentine’s and Mother’s Day specials',['valen']],['Auction, florists and specials together',['auction','local','valen']]],
+ csr:['Build a clinic for farm workers’ families','Recycle greenhouse water and cut lake extraction'],
+ side:['grow vegetables for Nairobi supermarkets',30000],isl:60000,islFix:18000,
+ sp:{n:'Naivasha schools sports day',a:'small',fit:1.2,c:.008,d:'Kits and prizes for the local schools sports day.'},
+ inc:'Workers protested over pay and the story reached European newspapers.',ev:['freightspike','botrytis']},
+{id:'escape',mk:0.7,art:'house',tint:['#5b3fa0','#1a1030'],kf:1.5,place:'Budapest',region:'Hungary',island2:'Vienna',tax:.09,
+ names:['Ruin Bar Riddles','Danube Lock Rooms','Pest Puzzle House','Castle Hill Escapes'],
+ model:'Build themed escape rooms in old apartment buildings; sell bookings to friends, tourists and stag parties, run team-building for companies and sell game kits online.',diff:'Medium',
+ chal:['Budapest has over 100 escape rooms','A room gets stale after a year','Building rooms is expensive','Fire-safety inspections','Bad reviews kill bookings','Players break props','Tourists love Budapest’s escape rooms'],
+ sup:'set builders, electronics and prop makers',asset:'room sets, puzzles, electronics and cameras',varL:'Booking fees, repairs & cleaning',core:['design','engineering'],
+ fte:90000,sal:[14000,15000,30000,24000],baseCap:55000,turn:2,coreCap:1,invD:0,varP:.05,waste:0,
+ fixed:[['Apartment rent',18000],['Utilities',4000],['Administration',2000],['Fire-safety & insurance',2500]],
+ start:{licence:1000,brand:2000,legal:1000,dep:3000},
+ roles:[{sk:['design'],n:'Puzzle & set designer',c:8000,l:.3},{sk:['engineering','it'],n:'Electronics technician',c:5000,l:.1}],
+ chans:{walk:{l:'Bookings from friends & families',a:1000000,gm:.75,sm:.25,b2b:0,se:'holiday',el:1.1,t:90,cx:12000},
+  tour:{l:'Tourists & stag parties',a:1100000,gm:.72,sm:.25,b2b:0,se:'summer',el:1.2,t:110,cx:6000},
+  team:{l:'Corporate team-building',a:800000,gm:.65,sm:.2,b2b:1,late:30,se:'flat',el:1,t:1500,cx:5000},
+  kits:{l:'Print-and-play game kits online',a:500000,gm:.80,sm:.15,b2b:0,se:'holiday',el:1.2,t:25,cx:4000},
+  mobile:{l:'Pop-up rooms at festivals & malls',a:600000,gm:.55,sm:.2,b2b:1,late:20,se:'summer',el:1,t:4000,cx:8000,g:1}},
+ y1:[['Bookings from friends and families',['walk']],['Tourists and stag parties',['tour']],['Corporate team-building',['team']],['Game kits sold online',['kits']],['Locals, tourists and team-building together',['walk','tour','team']]],
+ csr:['Host free puzzle nights for schools','Make one room fully wheelchair-accessible'],
+ side:['open a board-game café',25000],isl:50000,islFix:18000,
+ sp:{n:'Sziget festival pop-up room',a:'medium',fit:1.3,c:.012,d:'A free mini escape room at the island music festival.'},
+ inc:'A player was trapped when a lock jammed and called the police.',ev:['stale','propsmash']},
+{id:'barber',mk:0.7,art:'shop',tint:['#b71c1c','#16324a'],kf:3.6,place:'Atlanta, Georgia',region:'United States',island2:'Savannah',tax:.26,
+ names:['Peachtree Fade Co.','Old Fourth Ward Cuts','Little Five Barbers','West End Grooming'],
+ model:'Run a barbershop and grooming lounge: walk-in cuts, booked appointments, a members club, men’s grooming products and on-set grooming for film crews.',diff:'Medium',
+ chal:['Star barbers rent their own chairs and leave','A barbershop on every block','Licensing for every barber','Customers follow barbers, not shops','No-shows on booked slots','Rent in popular neighbourhoods','Atlanta’s film industry needs groomers'],
+ sup:'grooming product distributors',asset:'chairs, clippers, mirrors and shop fit-out',varL:'Products, towels & card fees',core:['hospitality','design'],
+ fte:70000,sal:[16000,15000,32000,26000],baseCap:45000,turn:4,coreCap:1,invD:30,varP:.04,waste:.01,
+ fixed:[['Shop rent',18000],['Utilities',3500],['Administration',2000],['Barber & shop licences',1200]],
+ start:{licence:1000,brand:2000,legal:1000,dep:3000},
+ roles:[{sk:['hospitality'],n:'Master barber',c:12000,l:.4},{sk:['marketing'],n:'Booking app & social media',c:3000,l:.05}],
+ chans:{walk:{l:'Walk-in cuts',a:1000000,gm:.70,sm:.25,b2b:0,se:'holiday',el:1.1,t:35,cx:10000},
+  book:{l:'Booked appointments & fades',a:900000,gm:.72,sm:.25,b2b:0,se:'holiday',el:1,t:45,cx:3000},
+  club:{l:'Monthly grooming memberships',a:600000,gm:.70,sm:.2,b2b:0,se:'flat',el:.9,t:80,cx:3000,sticky:1},
+  prod:{l:'Grooming products',a:500000,gm:.45,sm:.2,b2b:0,se:'holiday',el:1.2,t:25,cx:4000},
+  film:{l:'On-set grooming for film & TV',a:700000,gm:.55,sm:.15,b2b:1,late:30,se:'flat',el:1,t:3000,cx:3000,g:1}},
+ y1:[['Walk-in cuts',['walk']],['Booked appointments only',['book']],['Monthly grooming memberships',['club']],['Grooming products shop',['prod']],['Walk-ins, bookings and memberships together',['walk','book','club']]],
+ csr:['Free back-to-school haircuts for kids','Train young people as apprentice barbers'],
+ side:['open a sneaker and streetwear corner',25000],isl:45000,islFix:15000,
+ sp:{n:'Neighbourhood back-to-school day',a:'small',fit:1.3,c:.008,d:'Free haircuts and school supplies at the community centre.'},
+ inc:'A customer got a bad skin infection and blamed your clippers.',ev:['chairrent','noshows']},
+{id:'games',art:'laptop',tint:['#7a5cc4','#1f2f7a'],kf:3.6,online:1,place:'Helsinki',region:'Finland',island2:'Tampere',tax:.20,lowOwn:1,
+ names:['Kallio Pixel Works','Northern Lights Games','Suomenlinna Studio','Huvila Play'],
+ model:'Make mobile puzzle games; earn from in-game purchases and ads, publishing deals, work-for-hire for bigger studios and licensing your characters.',diff:'Very hard',
+ chal:['Thousands of new games launch every day','Most games never earn back their cost','App stores take 15–30%','Paid user acquisition is expensive','Good developers get offers from big studios','A hit is unpredictable','Players spend billions on mobile games'],
+ sup:'game engines, ad networks and cloud hosts',asset:'computers, devices, software and test labs',varL:'Store fees, servers & ad spend',core:['it','design'],
+ fte:110000,sal:[24000,20000,40000,32000],baseCap:60000,turn:3,coreCap:1,invD:0,varP:.06,waste:0,
+ fixed:[['Studio rent',12000],['Software & cloud',6000],['Administration',2000],['Insurance & licences',1000]],
+ start:{licence:500,brand:2500,legal:1500,dep:2000},
+ roles:[{sk:['it'],n:'Senior game programmer',c:20000,l:.45},{sk:['design'],n:'Game artist & animator',c:10000,l:.15}],
+ chans:{iap:{l:'In-game purchases',a:2000000,gm:.70,sm:.12,b2b:0,se:'holiday',el:1.1,t:6,cx:12000},
+  ads:{l:'Ad-supported free games',a:1200000,gm:.75,sm:.1,b2b:0,se:'holiday',el:1.2,t:1,cx:6000},
+  pub:{l:'Publishing deal with a big publisher',a:1000000,gm:.50,sm:.1,b2b:1,late:60,se:'flat',el:1,t:60000,cx:8000},
+  wfh:{l:'Work-for-hire for bigger studios',a:900000,gm:.40,sm:.15,b2b:1,late:30,se:'flat',el:1.1,t:25000,cx:4000},
+  lic:{l:'Character licensing & merchandise',a:600000,gm:.80,sm:.1,b2b:1,late:45,se:'holiday',el:.9,t:15000,cx:5000,g:1}},
+ y1:[['In-game purchases',['iap']],['Ad-supported free games',['ads']],['Sign a publishing deal',['pub']],['Work-for-hire for bigger studios',['wfh']],['Own games plus work-for-hire',['iap','ads','wfh']]],
+ csr:['Run a free game-dev course for teenagers','Make your games fully accessible for colour-blind players'],
+ side:['make a board game of your hit',25000],isl:50000,islFix:15000,
+ sp:{n:'Helsinki game jam',a:'small',fit:1.3,c:.008,d:'Food, prizes and mentors for a 48-hour game jam.'},
+ inc:'Players found a bug that let them get paid items for free.',ev:['featured','storeban']},
+{id:'mascamp',mk:1.4,art:'tent',tint:['#e8624f','#7a1a10'],place:'Grenada',island2:'Carriacou',tax:.28,hurr:.1,
+ names:['Spice Isle Mas Camp','Jab Jab Collective','St George’s Carnival Co.','Grand Anse Mas'],
+ model:'Design and sew carnival costumes; sell band memberships for Spicemas, rent costumes, make costumes for other bands and sell feathered pieces to the diaspora abroad.',diff:'Hard',
+ chal:['Half your year’s sales happen in August','Feathers, beads and fabric are imported','Masqueraders pay late, then all at once','Sewing teams work through the night','Rival bands poach designers','Rain on the road','The diaspora flies home for carnival'],
+ sup:'feather, bead and fabric importers',asset:'sewing machines, a mas camp and cutting tables',varL:'Feathers, fabric & shipping',core:['design'],
+ fte:85000,sal:[14000,14000,30000,26000],baseCap:50000,turn:3,coreCap:1,invD:40,varP:.06,waste:.06,
+ fixed:[['Mas camp rent',12000],['Electricity',5000],['Administration',2000],['Band registration & permits',1500]],
+ start:{licence:800,brand:2000,legal:800,dep:2000},
+ roles:[{sk:['design'],n:'Lead costume designer',c:10000,l:.4},{sk:['management'],n:'Band manager',c:6000,l:.1}],
+ chans:{band:{l:'Spicemas band memberships',a:1400000,gm:.45,sm:.25,b2b:0,se:'summer',el:1.1,t:900,cx:12000},
+  rent:{l:'Costume rentals',a:600000,gm:.60,sm:.25,b2b:0,se:'summer',el:1.2,t:150,cx:4000},
+  other:{l:'Costumes for other bands',a:800000,gm:.35,sm:.2,b2b:1,late:20,se:'summer',el:1.3,t:12000,cx:5000},
+  dias:{l:'Online sales to the diaspora',a:700000,gm:.50,sm:.2,b2b:0,se:'summer',el:1.1,t:350,cx:5000},
+  events:{l:'Costumes for hotels & cruise shows',a:500000,gm:.50,sm:.2,b2b:1,late:30,se:'tourism',el:1,t:4000,cx:3000,g:1}},
+ y1:[['Spicemas band memberships',['band']],['Costume rentals',['rent']],['Costumes for other bands',['other']],['Online sales to the diaspora',['dias']],['Band, rentals and other bands together',['band','rent','other']]],
+ csr:['Teach young people costume-making','Switch to recycled and plant-based materials'],
+ side:['make Jab Jab merchandise',20000],isl:40000,islFix:15000,
+ sp:{n:'Children’s carnival parade',a:'medium',fit:1.4,c:.012,d:'Free costumes for a school band in the kiddies’ parade.'},
+ inc:'A costume collapsed on stage at the national show.',ev:['feathers','roadrain']},
+{id:'watertaxi',mk:1.4,art:'boat',place:'St Vincent and the Grenadines',island2:'Bequia',tax:.30,hurr:.12,
+ names:['Grenadines Water Taxi','Bequia Express Boats','Tobago Cays Shuttle','Kingstown Harbour Taxis'],
+ model:'Run fast water taxis between Kingstown, Bequia and the Grenadines; carry tourists, locals and cargo; charter boats to yachts and hotels.',diff:'Very hard',
+ chal:['Fuel is your biggest cost','The government ferry is cheaper','Rough seas cancel trips','Boat captains need licences','Engine breakdowns strand passengers','Safety inspections','Yachts and hotels need reliable boats'],
+ sup:'marine fuel and engine suppliers',asset:'fast boats, engines and a booking kiosk',varL:'Fuel, docking & maintenance',core:['maritime'],
+ fte:140000,sal:[20000,16000,38000,30000],baseCap:65000,turn:2,coreCap:1,invD:5,varP:.16,waste:0,
+ fixed:[['Dock & kiosk rent',10000],['Boat insurance',9000],['Administration',2000],['Maritime licences',2000]],
+ start:{licence:2000,brand:1000,legal:1500,dep:3000},
+ roles:[{sk:['maritime'],n:'Licensed boat captain',c:18000,l:.45},{sk:['engineering','trades'],n:'Marine engine mechanic',c:5000,l:.08}],
+ chans:{sched:{l:'Scheduled taxis Kingstown–Bequia',a:1200000,gm:.45,sm:.25,b2b:0,se:'tourism',el:1.2,t:60,cx:8000},
+  tour:{l:'Day trips to the Tobago Cays',a:1300000,gm:.55,sm:.25,b2b:0,se:'tourism',el:1.1,t:250,cx:8000},
+  yacht:{l:'Yacht & hotel charters',a:900000,gm:.50,sm:.2,b2b:1,late:20,se:'tourism',el:1,t:1500,cx:5000},
+  cargo:{l:'Small cargo & grocery runs',a:700000,gm:.35,sm:.25,b2b:1,late:15,se:'flat',el:1.3,t:400,cx:3000},
+  gov:{l:'Government & medical transfers',a:500000,gm:.40,sm:.2,b2b:1,late:60,se:'flat',el:1,t:2000,cx:2000,g:1}},
+ y1:[['Scheduled taxis Kingstown–Bequia',['sched']],['Day trips to the Tobago Cays',['tour']],['Yacht and hotel charters',['yacht']],['Small cargo and grocery runs',['cargo']],['Scheduled, day trips and charters together',['sched','tour','yacht']]],
+ csr:['Free transfers for school sports teams','Fund reef-mooring buoys in the Cays'],
+ side:['open a dockside snack bar',25000],isl:60000,islFix:20000,
+ sp:{n:'Bequia Easter regatta',a:'medium',fit:1.4,c:.012,d:'Official spectator boats for the regatta.'},
+ inc:'A boat lost power at sea with passengers on board.',ev:['fuelspike','ferrycut']},
+{id:'provision',mk:1.2,art:'truck',place:'Antigua and Barbuda',island2:'Barbuda',tax:.25,hurr:.1,
+ names:['English Harbour Provisions','Falmouth Yacht Supply','Nelson’s Galley Co.','Jolly Harbour Chandlery'],
+ model:'Supply yachts and superyachts with food, wine, parts and laundry; run a chandlery shop and deliver to villas and charter fleets.',diff:'Hard',
+ chal:['Superyacht chefs want impossible ingredients by tomorrow','Imported food spoils in the heat','Yachts pay on departure, or not at all','Customs paperwork for duty-free supplies','The winter season is short','Big competitors in St Martin','Sailing week brings thousands of sailors'],
+ sup:'food importers and marine parts suppliers',asset:'cold store, delivery van and chandlery shop',varL:'Freight, chilling & delivery',core:['logistics','food'],
+ fte:180000,sal:[17000,16000,36000,28000],baseCap:65000,turn:5,coreCap:1,invD:20,varP:.05,waste:.06,
+ fixed:[['Cold store & shop rent',20000],['Electricity',9000],['Administration',2500],['Customs bond & licences',2000]],
+ start:{licence:1500,brand:1500,legal:1500,dep:3500},
+ roles:[{sk:['logistics'],n:'Customs & duty-free coordinator',c:8000,l:.2},{sk:['food'],n:'Fine-food buyer',c:6000,l:.1}],
+ chans:{super:{l:'Superyacht provisioning',a:1600000,gm:.30,sm:.2,b2b:1,late:20,se:'tourism',el:1.2,t:15000,cx:10000},
+  charter:{l:'Charter fleet supply contracts',a:1100000,gm:.25,sm:.25,b2b:1,late:30,se:'tourism',el:1.4,t:6000,cx:6000},
+  shop:{l:'Chandlery shop & parts',a:900000,gm:.35,sm:.25,b2b:0,se:'tourism',el:1.3,t:200,cx:8000},
+  villa:{l:'Villa & hotel grocery delivery',a:700000,gm:.30,sm:.25,b2b:0,se:'tourism',el:1.2,t:600,cx:4000},
+  laundry:{l:'Yacht laundry & concierge',a:500000,gm:.45,sm:.2,b2b:1,late:15,se:'tourism',el:1,t:500,cx:5000,g:1}},
+ y1:[['Superyacht provisioning',['super']],['Charter fleet supply contracts',['charter']],['Chandlery shop and parts',['shop']],['Villa and hotel grocery delivery',['villa']],['Superyachts, charters and chandlery together',['super','charter','shop']]],
+ csr:['Buy fruit and vegetables from Antiguan farmers','Collect yacht plastic waste for recycling'],
+ side:['open a dockside café',30000],isl:60000,islFix:20000,
+ sp:{n:'Antigua Sailing Week',a:'large',fit:1.4,c:.02,d:'Official provisioner of the regatta village.'},
+ inc:'A superyacht chef found spoiled seafood in your delivery.',ev:['yachtpay','coldfailp']}
+);
+/* scale international businesses to local prices */
+/* wages, markets and prices follow the local cost factor kf; equipment, set-up and premises follow its square root */
+for(const B of BIZ){const k=B.kf;if(!k||B._sc)continue;B._sc=1;B.abroad=1;const m=k,q=Math.sqrt(k),r=(v,s)=>Math.round(v/s)*s;
+ B.fte=r(B.fte*m,1000);B.sal=B.sal.map(v=>r(v*k,500));B.baseCap=r(B.baseCap*m,1000);
+ B.roles.forEach(o=>o.c=r(o.c*k,100));B.fixed=B.fixed.map(([n,v])=>[n,r(v*q,100)]);for(const x in B.start)B.start[x]=r(B.start[x]*q,100);
+ for(const c of Object.values(B.chans)){c.a=r(c.a*m,1000);c.t=Math.max(1,Math.round(c.t*k));c.cx=r(c.cx*q,100)}
+ B.isl=r(B.isl*q,1000);B.islFix=r(B.islFix*q,1000);B.side=[B.side[0],r(B.side[1]*q,1000)]}
+
+
 
 const SPONS=[
  {n:'Youth cricket league season kit',a:'medium',fit:1,c:.012,d:'The parish youth league needs uniforms and balls for 14 teams.'},
@@ -1376,7 +1805,7 @@ const loanBal=()=>G.fin.loans.reduce((s,l)=>s+l.bal,0);
 const debt=()=>loanBal()+G.fin.credit.bal+G.fin.od;
 const lastH=()=>G.hist[G.hist.length-1];
 const has=id=>G.issues.find(i=>i.id===id);
-const chDef=k=>{const B=biz();if(k==='side')return{l:'Side venture: '+B.side[0],a:260000,gm:.33,sm:.3,b2b:0,se:'tourism',el:1.2,t:60,cx:0};const base=B.chans[k.replace('@','')];if(k.endsWith('@'))return{...base,l:base.l+' — '+B.island2,a:base.a*.6*MKT*dfA(),gm:base.gm+GMB+dfG()+(GMX[B.id]||0)};return{...base,a:base.a*MKT*dfA()*(B.mk||1),gm:base.gm+GMB+dfG()+(GMX[B.id]||0)}};const dfA=()=>({Normal:1.15,Hard:1,Brutal:.9}[G.cfg&&G.cfg.diff]||1),dfG=()=>({Normal:.03,Hard:0,Brutal:-.02}[G.cfg&&G.cfg.diff]||0);const GMX={roastery:.1,kente:.04,agency:.08,tours:.06,garage:.04,sauce:.06,solar:.09,construction:.14,pharmacy:.05,eldercare:0,fishing:.05,tutoring:.03,courier:.03,farm:.04};const MKT=1.7,GMB=.06;
+const chDef=k=>{const B=biz();if(k==='side')return{l:'Side venture: '+B.side[0],a:260000,gm:.33,sm:.3,b2b:0,se:'tourism',el:1.2,t:60,cx:0};const base=B.chans[k.replace('@','')];if(k.endsWith('@'))return{...base,l:base.l+' — '+B.island2,a:base.a*.6*MKT*dfA(),gm:base.gm+GMB+dfG()+(GMX[B.id]||0)};return{...base,a:base.a*MKT*dfA()*(B.mk||1),gm:base.gm+GMB+dfG()+(GMX[B.id]||0)}};const dfA=()=>({Normal:1.15,Hard:1,Brutal:.9}[G.cfg&&G.cfg.diff]||1),dfG=()=>({Normal:.03,Hard:0,Brutal:-.02}[G.cfg&&G.cfg.diff]||0);const GMX={flowers:.12,watertaxi:.09,mascamp:.06,provision:.06,escape:-.22,barber:-.09,bubbletea:-.12,roastery:.1,kente:.04,agency:.08,tours:.06,garage:.04,sauce:.06,solar:.09,construction:.14,pharmacy:.05,eldercare:0,fishing:.05,tutoring:.03,courier:.03,farm:.04};const MKT=1.7,GMB=.06;
 const activeCh=()=>Object.keys(G.mk.ch).filter(k=>G.mk.ch[k].on);
 function refRev(){const B=biz();const tot=Object.values(B.chans).reduce((s,c)=>s+c.a,0);const h=lastH();return h?Math.max(h.rev,40000):Math.min(Math.max(G.cfg.capital*3,60000),tot*.15)}
 function rolesCost(rev){const B=biz();return B.roles.filter(r=>best(r.sk)===0).map(r=>[r.n,Math.round(r.c*wage()*clamp(.6+rev/1e6,.6,1.3))])}
@@ -1603,10 +2032,36 @@ const EVENTS={
  injury:{b:'tours',p:c=>.04+Math.max(0,60-c.q)/150,m:[1,3,12-11],run(c,m){return EVENTS.incident.run(c,m)}}
 };
 const evB=(b,p,m,run)=>({b,p:typeof p==='function'?p:()=>p,m,run});
-const lossE=(lo,hi,o)=>function(c,m){const l=nice(rnd(lo,hi)+(o.refP?c.ref*o.refP:0)),rec=o.claim?c.claim(l,o.claim):0;c.cost(m,l,o.cat||'emerg');if(rec)c.cashIn(m,rec,'Insurance recoveries');if(o.pr)c.pr+=o.pr;if(o.cap)c.capHit(m,o.cap,o.capN||2);if(o.dem)c.dem(m,o.dem,o.demN||2);if(o.issue&&!has(o.issue))c.issue(o.issue);return{ic:o.ic||'alert',k:o.k||'bad',n:o.n,c:xcd(l)+(o.claim?(rec?' · '+xcd(rec)+' covered':' · uninsured'):'')+(o.pr?' · '+(o.pr>0?'+':'−')+Math.abs(o.pr)+' PR':''),d:o.d}};
+const lossE=(lo,hi,o)=>function(c,m){const l=nice(rnd(lo,hi)*(biz().kf||1)+(o.refP?c.ref*o.refP:0)),rec=o.claim?c.claim(l,o.claim):0;c.cost(m,l,o.cat||'emerg');if(rec)c.cashIn(m,rec,'Insurance recoveries');if(o.pr)c.pr+=o.pr;if(o.cap)c.capHit(m,o.cap,o.capN||2);if(o.dem)c.dem(m,o.dem,o.demN||2);if(o.issue&&!has(o.issue))c.issue(o.issue);return{ic:o.ic||'alert',k:o.k||'bad',n:o.n,c:xcd(l)+(o.claim?(rec?' · '+xcd(rec)+' covered':' · uninsured'):'')+(o.pr?' · '+(o.pr>0?'+':'−')+Math.abs(o.pr)+' PR':''),d:o.d}};
 const capE=(o)=>function(c,m){if(o.cap)c.capHit(m,o.cap,o.capN||2);if(o.dem)c.dem(m,o.dem,o.demN||2);if(o.shock)c.shock(m,o.shock,o.shockN||4);if(o.ch)c.chHit(o.ch,o.chM,4);if(o.pr)c.pr+=o.pr;if(o.issue&&!has(o.issue))c.issue(o.issue);return{ic:o.ic||'down',k:o.k||'warn',n:o.n,c:o.c,d:o.d}};
+
 Object.assign(EVENTS,{
- results:evB('tutoring',c=>c.q>=68||c.q<55?1.3:0,[7],(c,m)=>{if(c.q>=68){c.dem(m,1.18,5);c.pr+=4;return{ic:'star',k:'good',n:'Strong exam results',c:'Enrolment up · +4 PR',d:'Your students beat the national pass rate in CSEC maths and English. Parents are recommending you.'}}c.dem(m,.82,5);c.pr-=5;return{ic:'down',k:'bad',n:'Disappointing exam results',c:'Enrolment down · −5 PR',d:'Several students you prepared failed their exams. Parents are talking.'}}),
+ badbatch:evB('brewery',c=>.08+Math.max(0,60-c.q)/150,[4,8],lossE(2000,6000,{pr:-3,ic:'alert',n:'Infected batch poured away',d:'Wild yeast got into a fermenter. Two thousand litres went down the drain and some kegs had already gone out.'})),
+ pubtie:evB('brewery',.2,[2,7],capE({ch:'pubs',chM:.7,ic:'scale',n:'A big brewery ties up your best pubs',c:'Keg sales down',d:'A national brewer offered your pubs free fridges and taps if they dropped craft beer.'})),
+ pearlcost:evB('bubbletea',.25,[3,9],capE({shock:.07,shockN:4,ic:'down',n:'Tapioca and tea prices jump',c:'+7% ingredient costs',d:'A poor cassava harvest in Southeast Asia pushed tapioca prices up.'})),
+ viralflavour:evB('bubbletea',.2,[4,6],capE({dem:1.2,demN:3,pr:3,ic:'up',k:'good',n:'Your new flavour goes viral',c:'Queues around the block · +3 PR',d:'A food influencer filmed your brown-sugar mango tea. Queues stretched down the street.'})),
+ visarule:evB('retreat',.2,[2,8],lossE(1000,3000,{cap:.85,capN:2,ic:'scale',k:'warn',n:'Visa rules change for foreign teachers',d:'Immigration tightened work permits. Two teachers had to leave and classes were cancelled.'})),
+ surfinjury:evB('retreat',c=>.06+(c.q<60?.06:0),[1,5,10],lossE(2000,6000,{claim:'liab',pr:-3,ic:'alert',n:'Guest injured in a surf lesson',d:'A beginner was hit by a board on a big-swell day. The review went viral.'})),
+ freightspike:evB('flowers',.3,[1,9],capE({shock:.1,shockN:3,ic:'ship',n:'Air-freight rates spike',c:'+10% costs for three months',d:'Airlines cut cargo space out of Nairobi and freight rates jumped.'})),
+ botrytis:evB('flowers',c=>.15+Math.max(0,60-c.q)/150,[5,6,7],lossE(1500,5000,{cap:.8,capN:2,ic:'down',n:'Fungus spreads through the greenhouses',d:'Grey mould hit two greenhouses in the cold season. Stems were rejected at the auction.'})),
+ stale:evB('escape',c=>G.year>=3?.3:.05,[3,9],capE({dem:.85,demN:6,ic:'down',n:'Your rooms feel stale',c:'Bookings slow',d:'Regulars have played every room, and reviewers say the puzzles are dated.'})),
+ propsmash:evB('escape',.25,[2,6,10],lossE(800,2500,{cat:'repairs',cap:.9,capN:1,ic:'gear',k:'warn',n:'A stag party wrecks a room',d:'A group forced locks and smashed props. The room was closed for repairs.'})),
+ chairrent:evB('barber',c=>c.heads>0?.22*(c.pay===2?.5:1):.05,[3,8],capE({dem:.85,demN:6,ic:'people',n:'Your star barber opens a rival shop',c:'Regulars follow',d:'Your best barber rented a chair across the street, and their regulars followed.'})),
+ noshows:evB('barber',.25,[0,5],capE({cap:.9,capN:3,ic:'down',k:'warn',n:'No-shows pile up',c:'Empty chairs',d:'One booking in five did not turn up, leaving chairs empty at peak times.'})),
+ featured:evB('games',c=>c.q>=70?.2:.05,[2,8],capE({ch:'iap',chM:1.6,pr:4,ic:'star',k:'good',n:'An app store features your game',c:'Downloads soar · +4 PR',d:'Your puzzle game was picked for the store’s front page.'})),
+ storeban:evB('games',.1,[4,10],capE({ch:'iap',chM:.5,ic:'lock',k:'bad',n:'Game pulled from the store',c:'Purchases collapse for months',d:'An automated review flagged your loot boxes and removed the game until you changed them.'})),
+ feathers:evB('mascamp',.3,[2,4],capE({shock:.1,shockN:4,ic:'ship',n:'Feather shipment stuck in customs',c:'+10% materials',d:'Your feather order sat in customs for six weeks. You paid double for emergency stock.'})),
+ roadrain:evB('mascamp',.25,[7],lossE(1000,4000,{pr:-2,ic:'storm',n:'Rain soaks carnival Monday',d:'A tropical wave hit during the road march. Costumes were ruined and masqueraders wanted refunds.'})),
+ fuelspike:evB('watertaxi',.3,[2,8],capE({shock:.12,shockN:4,ic:'down',n:'Marine fuel prices jump',c:'+12% costs for four months',d:'World oil prices rose and marine diesel followed.'})),
+ ferrycut:evB('watertaxi',.15,[4,9],capE({dem:.85,demN:6,issue:'competitor',ic:'people',n:'The ferry cuts its fares',c:'Ongoing threat',d:'The government ferry added sailings and cut fares to win back passengers.'})),
+ yachtpay:evB('provision',.25,[2,4],lossE(2000,6000,{refP:.005,ic:'money',n:'A superyacht sails without paying',d:'A yacht left for St Barths with an unpaid provisioning bill.'})),
+ coldfailp:evB('provision',c=>.15*(c.mnt?.5:1),[5,6,7],lossE(1500,5000,{cat:'repairs',ic:'power',k:'warn',n:'Cold store fails in the heat',d:'The compressor died overnight and a week of stock had to be thrown away.'})),
+ heatcare:evB('eldercare',.2,[5,6,7],lossE(1000,3000,{cap:.9,capN:2,ic:'down',k:'warn',n:'Summer heatwave',d:'Temperatures passed 40°C. You added staff, fans and medical checks for frail residents.'})),
+ laundryquota:evB('laundry',.2,[1,7],capE({cap:.85,capN:3,ic:'people',n:'Foreign-worker quota cut',c:'Fewer staff for three months',d:'New quota rules meant two machine operators could not renew their work permits.'}))
+});
+delete EVENTS.ash;BIZ.find(b=>b.id==='eldercare').ev=['nurseleaves','heatcare'];BIZ.find(b=>b.id==='laundry').ev=['washer','laundryquota'];
+Object.assign(EVENTS,{
+ results:evB('tutoring',c=>c.q>=68||c.q<55?1.3:0,[7],(c,m)=>{if(c.q>=68){c.dem(m,1.18,5);c.pr+=4;return{ic:'star',k:'good',n:'Strong exam results',c:'Enrolment up · +4 PR',d:'Your students beat the national average in the exams. Parents are recommending you.'}}c.dem(m,.82,5);c.pr-=5;return{ic:'down',k:'bad',n:'Disappointing exam results',c:'Enrolment down · −5 PR',d:'Several students you prepared failed their exams. Parents are talking.'}}),
  tutorquit:evB('tutoring',c=>c.heads>0?.18*(c.pay===2?.5:1):0,[5,8],(c,m)=>EVENTS.quit.run(c,m)),
  badreview:evB('guesthouse',c=>c.q<60?.3:.08,[1,3,11],capE({ch:'ota',chM:.85,pr:-4,ic:'down',k:'bad',n:'Viral one-star review',c:'−15% platform bookings · −4 PR',d:'A guest posted photos of mould and a broken air-conditioner. It became the top review on the booking site.'})),
  waterout:evB('guesthouse',.15,[3,4,5],lossE(800,3000,{cap:.75,capN:1,ic:'power',k:'warn',n:'Island-wide water outage',d:'Mains water was off for days. You trucked in water at a premium and turned customers away.'})),
@@ -1618,17 +2073,17 @@ Object.assign(EVENTS,{
  pests:evB('farm',c=>.22*(c.q<55?1.5:1),[4,5,6],lossE(1000,3500,{cap:.7,capN:3,ic:'down',n:'Whitefly infestation',d:'Pests spread through two greenhouses. You lost crops and paid for treatment.'})),
  larceny:evB('farm',.15,[2,9],lossE(800,3000,{ic:'alert',k:'warn',n:'Crops stolen overnight',d:'Thieves stripped a greenhouse of peppers and tomatoes the night before harvest.'})),
  customs:evB('courier',.25,[3,10],capE({cap:.8,capN:2,ic:'ship',n:'Customs system outage',c:'Parcels held for weeks',d:'The customs computer system went down. Thousands of parcels sat in the port and customers blamed you.'})),
- lostparcel:evB('courier',c=>.08+Math.max(0,60-c.q)/150,[2,6,11],lossE(1500,6000,{claim:'liab',pr:-2,ic:'alert',n:'Parcels lost in transit',d:'A pallet of customer parcels went missing between Miami and the island.'})),
- acfail:evB('gym',c=>.15*(c.mnt?.5:1),[5,6,7],lossE(3000,8000,{cat:'repairs',cap:.85,capN:1,ic:'gear',k:'warn',n:'Air-conditioning fails in the heat',d:'The main air-conditioning unit died in August. Members cancelled while you waited for parts.'})),
- bootcamp:evB('gym',.15,[0,4],capE({dem:.9,demN:6,issue:'competitor',ic:'people',n:'Cheap outdoor bootcamp poaches members',c:'Ongoing threat',d:'A former trainer launched beach bootcamps at half your price and took some of your members.'})),
+ lostparcel:evB('courier',c=>.08+Math.max(0,60-c.q)/150,[2,6,11],lossE(1500,6000,{claim:'liab',pr:-2,ic:'alert',n:'Parcels lost in transit',d:'A pallet of customer parcels went missing between the port and your depot.'})),
+ acfail:evB('gym',c=>.15*(c.mnt?.5:1),[5,6,7],lossE(3000,8000,{cat:'repairs',cap:.85,capN:1,ic:'gear',k:'warn',n:'Air-conditioning fails in the heat',d:'The main air-conditioning unit died at the height of summer. Members cancelled while you waited for parts.'})),
+ bootcamp:evB('gym',.15,[0,4],capE({dem:.9,demN:6,issue:'competitor',ic:'people',n:'Cheap outdoor bootcamp poaches members',c:'Ongoing threat',d:'A former trainer launched outdoor bootcamps at half your price and took some of your members.'})),
  expiry:evB('pharmacy',c=>.2+(c.books===0?.1:0),[5,11],lossE(2000,4000,{refP:.008,ic:'down',k:'warn',n:'Expired stock written off',d:'Slow-moving medicines expired on the shelves and had to be destroyed.'})),
  medshort:evB('pharmacy',.18,[3,8],capE({cap:.85,capN:2,ic:'ship',n:'Medicine shortage from wholesalers',c:'Lost sales',d:'Your wholesaler ran out of common blood-pressure and diabetes medicines for weeks.'})),
- crash:evB('carrental',.25,[0,2,11],lossE(3000,12000,{claim:'prop',cap:.9,capN:3,ic:'alert',n:'Tourist writes off a rental car',d:'A visitor drove on the wrong side of the road and wrote off one of your cars.'})),
+ crash:evB('carrental',.25,[0,2,11],lossE(3000,12000,{claim:'prop',cap:.9,capN:3,ic:'alert',n:'Tourist writes off a rental car',d:'A visitor drove onto a closed road in bad weather and wrote off one of your cars.'})),
  carstolen:evB('carrental',.08,[6],lossE(15000,30000,{claim:'prop',cap:.9,capN:6,ic:'lock',n:'Rental car stolen and never returned',d:'A renter used false documents. The car was never found.'})),
  overrun:evB('construction',c=>.2+Math.max(0,60-c.q)/100,[3,7],lossE(2000,5000,{refP:.03,ic:'money',n:'Fixed-price job runs over budget',d:'Hidden rot and price rises turned a fixed-price renovation into a loss.'})),
- rains:evB('construction',.25,[6,7,8,9],capE({cap:.7,capN:2,ic:'storm',n:'Heavy rains stop work',c:'Two months at reduced capacity',d:'Weeks of rain flooded sites and delayed every job you had running.'})),
- washer:evB('laundry',c=>.25*(c.mnt?.5:1),[2,6,10],lossE(1500,5000,{cat:'repairs',cap:.8,capN:2,ic:'gear',k:'warn',n:'Industrial washer breaks down',d:'Your largest washer failed and parts took weeks to arrive from Miami.'})),
- rainout:evB('events',.25,[5,6,7,8,9,10],lossE(2000,8000,{pr:-2,ic:'storm',n:'Storm ruins an outdoor event',d:'A tropical wave hit on the day of a beach wedding. Décor was destroyed and the couple wants compensation.'})),
+ rains:evB('construction',.25,[5,6,7,8],capE({cap:.7,capN:2,ic:'storm',n:'Heavy rains stop work',c:'Two months at reduced capacity',d:'Weeks of rain flooded sites and delayed every job you had running.'})),
+ washer:evB('laundry',c=>.25*(c.mnt?.5:1),[2,6,10],lossE(1500,5000,{cat:'repairs',cap:.8,capN:2,ic:'gear',k:'warn',n:'Industrial washer breaks down',d:'Your largest washer failed and parts took weeks to arrive from Europe.'})),
+ rainout:evB('events',.25,[5,6,7,8,9,10],lossE(2000,8000,{pr:-2,ic:'storm',n:'Storm ruins an outdoor event',d:'A storm hit on the day of an outdoor wedding. Décor was destroyed and the couple wants compensation.'})),
  cancel:evB('events',.2,[1,4,9],lossE(1000,3000,{refP:.01,ic:'money',k:'warn',n:'Client cancels and demands the deposit back',d:'A couple called off their wedding a month before. You had already paid suppliers.'})),
  rancid:evB('cosmetics',c=>.08+Math.max(0,60-c.q)/120,[3,8],lossE(1500,5000,{pr:-2,ic:'down',n:'A batch goes rancid on the shelves',d:'Heat and a weak preservative spoiled a batch of body butter in shops.'})),
  jars:evB('cosmetics',.2,[2,7],capE({shock:.06,shockN:3,cap:.85,capN:2,ic:'ship',n:'Jar and label shortage',c:'Lost sales & +6% packaging',d:'Your packaging supplier ran out; emergency stock cost more.'})),
@@ -2286,7 +2741,7 @@ const MOODS={
 let sceneN=0;
 const hsh=i=>{let x=Math.sin(i*127.1+11.7)*43758.5;return x-Math.floor(x)};
 function paintScene(B,fg,mood,lvl){
- const M=MOODS[mood]||MOODS.day,u='s'+(++sceneN),city=!!B.abroad,boat=B.art==='boat';
+ const M=MOODS[mood]||MOODS.day,u='s'+(++sceneN),city=!!B.abroad&&!B.coast,boat=B.art==='boat';
  const g=(id,a,b,x2=0,y2=1)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
  const cloud=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" opacity="${M.clo}"><ellipse cx="0" cy="10" rx="70" ry="18" fill="${M.cl}"/><circle cx="-26" cy="2" r="22" fill="${M.cl}"/><circle cx="6" cy="-6" r="28" fill="${M.cl}"/><circle cx="36" cy="4" r="18" fill="${M.cl}"/><ellipse cx="0" cy="22" rx="66" ry="8" fill="#000" opacity=".07"/></g>`;
  let d=`<defs>
@@ -2402,13 +2857,13 @@ function renderAll(){
  hud();
  G.log.forEach((e,i)=>{const last=i===G.log.length-1;if(e.t==='brief')feed.insertAdjacentHTML('beforeend',briefHTML());if(e.t==='you')feed.insertAdjacentHTML('beforeend',you(e.text)+`<div class="worked">Simulated twelve months ›</div>`);if(e.t==='report'){const stale=G.log.slice(i+1).some(z=>z.t==='report');feed.insertAdjacentHTML('beforeend',stale?`<details class="old"><summary>${esc(G.cfg.name)} — Year ${e.r.year} results · revenue ${xcd(e.r.rev)} · net ${sgn(e.r.net)}</summary>${reportHTML(e.r)}</details>`:sim(reportHTML(e.r)))}if(e.t==='final')feed.insertAdjacentHTML('beforeend',sim(finalHTML(e.over)))});
  if(G.phase==='decide'){feed.insertAdjacentHTML('beforeend',sim(sheetHTML()));planBar()}else $('#plan').hidden=true;
- drawCharts();setHudH();cashLight();initReplay();
+ drawCharts();setHudH();cashLight();initReplay();animateCoaches();
 }
 const pick2=a=>a[Math.floor(Math.random()*a.length)];
 function renderTitle(){
  $('#hud').hidden=true;$('#plan').hidden=true;
  const sv=loadSave();
- $('#top').innerHTML=`<section class="title-band"><div class="tb-art">${paintScene({abroad:0,art:'',industry:'Landscape'},'','golden').replace('xMidYMid slice','xMidYMax slice')}</div><div class="in"><h1>${esc(APP_NAME)}</h1><p class="lede">Ten years. One business. Every choice has a cost you cannot see yet.</p><div class="feat"><span><b>40</b> businesses</span><span><b>100+</b> situations</span><span><b>13</b> calls a year</span><span><b>10</b> years to survive</span></div><div class="cta"><button class="btn big" id="go" type="button">Start a new simulation</button>${sv&&sv.cfg?`<button class="btn ghost" id="cont" type="button">Continue ${esc(sv.cfg.name)} (Year ${Math.min(sv.year,10)})</button>`:''}<button class="btn ghost" id="loadf" type="button">Load a save file</button><input type="file" id="loadin" accept="application/json,.json" hidden></div><p class="fine">Set in the Eastern Caribbean and 14 cities worldwide. All money in Eastern Caribbean dollars (XCD).</p></div></section>`;
+ $('#top').innerHTML=`<section class="title-band"><div class="tb-art">${paintScene({abroad:0,art:'',industry:'Landscape'},'','golden').replace('xMidYMid slice','xMidYMax slice')}</div><div class="in"><h1>${esc(APP_NAME)}</h1><p class="lede">Ten years. One business. Every choice has a cost you cannot see yet.</p><div class="feat"><span><b>${BIZ.length}</b> businesses</span><span><b>100+</b> situations</span><span><b>13</b> calls a year</span><span><b>10</b> years to survive</span></div><div class="cta"><button class="btn big" id="go" type="button">Start a new simulation</button>${sv&&sv.cfg?`<button class="btn ghost" id="cont" type="button">Continue ${esc(sv.cfg.name)} (Year ${Math.min(sv.year,10)})</button>`:''}<button class="btn ghost" id="loadf" type="button">Load a save file</button><input type="file" id="loadin" accept="application/json,.json" hidden></div><p class="fine">Set in the Eastern Caribbean and ${BIZ.filter(b=>b.abroad).length} cities worldwide. All money in Eastern Caribbean dollars (XCD).</p></div></section>`;
  feed.innerHTML='';
 }
 let setup={capital:30000,skills:{},other:'',biz:'random',diff:'Hard',name:''};
@@ -2422,8 +2877,8 @@ function renderSetup(){
   <p class="small" id="capnote">${capNote(setup.capital)}</p></div></div>
  <div class="step"><div class="sn">2</div><div class="sb"><h3>Your qualifications</h3><p class="small">Tap a skill to raise its level: certificate, degree, then expert, then off. Anything you lack that the business needs is hired or contracted.</p><div class="skills" id="skills">${SKILLS.map(([k,l])=>skillBtn(k,l)).join('')}</div>
   <label for="other" class="lab">Anything else?</label><input id="other" type="text" value="${esc(setup.other)}" placeholder="e.g. BSc marketing, 5 years in a hotel"></div></div>
- <div class="step"><div class="sn">3</div><div class="sb"><h3>Choose your business</h3><div class="bizs" id="bizs"><button class="bz rnd" type="button" data-biz="random" aria-pressed="${setup.biz==='random'}"><span class="th"><svg viewBox="0 0 120 60" aria-hidden="true"><rect x="38" y="8" width="44" height="44" rx="10" fill="#fff" opacity=".95"/><g fill="#0b3d5c"><circle cx="50" cy="20" r="4"/><circle cx="70" cy="20" r="4"/><circle cx="60" cy="30" r="4"/><circle cx="50" cy="40" r="4"/><circle cx="70" cy="40" r="4"/></g></svg></span><span class="bt"><b>Surprise me</b><small>A random business from all 40</small></span></button>
-  <div class="bzh">Eastern Caribbean</div>${BIZ.filter(b=>!b.abroad).map(bzCard).join('')}<div class="bzh">International &amp; online</div>${BIZ.filter(b=>b.abroad).map(bzCard).join('')}</div></div></div>
+ <div class="step"><div class="sn">3</div><div class="sb"><h3>Choose your business</h3><div class="bizs" id="bizs"><button class="bz rnd" type="button" data-biz="random" aria-pressed="${setup.biz==='random'}"><span class="th"><svg viewBox="0 0 120 60" aria-hidden="true"><rect x="38" y="8" width="44" height="44" rx="10" fill="#fff" opacity=".95"/><g fill="#0b3d5c"><circle cx="50" cy="20" r="4"/><circle cx="70" cy="20" r="4"/><circle cx="60" cy="30" r="4"/><circle cx="50" cy="40" r="4"/><circle cx="70" cy="40" r="4"/></g></svg></span><span class="bt"><b>Surprise me</b><small>A random business from all ${BIZ.length}</small></span></button>
+  <div class="bzh">International &amp; online · ${BIZ.filter(b=>b.abroad).length}</div>${BIZ.filter(b=>b.abroad).map(bzCard).join('')}<div class="bzh">Eastern Caribbean · ${BIZ.filter(b=>!b.abroad).length}</div>${BIZ.filter(b=>!b.abroad).map(bzCard).join('')}</div></div></div>
  <div class="step"><div class="sn">4</div><div class="sb"><h3>Difficulty</h3><div class="diffs">${[['Normal','Fewer emergencies and a kinder economy',1],['Hard','Realistic. Most founders fail',2],['Brutal','More shocks, more recessions',3]].map(([d,h,n])=>`<button class="df" type="button" data-diff="${d}" aria-pressed="${setup.diff===d}"><span class="bars">${[1,2,3].map(k=>`<i class="${k<=n?'on':''}"></i>`).join('')}</span><b>${d}</b><small>${h}</small></button>`).join('')}</div></div></div>
  <div class="step"><div class="sn">5</div><div class="sb"><h3>Company name</h3><input id="cname" type="text" value="${esc(setup.name)}" placeholder="Leave blank for a generated name"></div></div>
  <div class="launch"><button class="btn big" id="launch" type="button">Register the founder and start</button></div>`);
@@ -2446,6 +2901,7 @@ function briefHTML(){
  <p><b>Industry:</b> ${esc(B.industry)}</p><p><b>Location:</b> ${esc(B.place)}, ${esc(B.region||'Eastern Caribbean')}</p><p><b>Business model:</b> ${esc(B.model)}</p><p><b>Difficulty:</b> <span class="${C.diff==='Normal'?'wrn':'neg'}">${esc(C.diff)}</span> (industry: ${esc(B.diff)})</p><p><b>Simulation duration:</b> 10 years</p><p><b>Currency:</b> Eastern Caribbean Dollars (XCD)</p><p><b>Starting position:</b> Pre-launch. No assets, employees, customers or debt.</p>
  <h4 style="margin-top:16px">Your potential challenges</h4><ul>${B.chal.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>
  <h4>How the simulation works</h4><ul><li>10 years of operations with full annual financial statements.</li><li>13 strategic decisions each year, each with execution parameters. Poor parameters mean poor execution and real losses.</li><li>A PR score that drives demand, goodwill and social following.</li><li>Unannounced emergencies and economic shocks.</li><li>External investments outside the company.</li><li>Insolvency is possible. Bad decisions will not be quietly corrected for you.</li></ul>
+ ${coachIntroHTML()}
  <h3>${esc(C.name)} — Founder registration</h3>
  <div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b>Company status</b><span class="eyebrow">Founder confirmed</span></div><div class="big pos">${xcd(C.capital)}</div><div class="small">Initial available capital · 100% equity-funded</div>
  <div class="scroll"><table class="stack"><thead><tr><th>Founder attribute</th><th>Details</th></tr></thead><tbody>${sk.map(([k,v])=>`<tr><td>${esc(SKN[k])}</td><td>${esc(LEVELS[v])}</td></tr>`).join('')}${covered.map(r=>`<tr><td>${esc(r.n)}</td><td class="pos">You can cover this yourself (uses your time)</td></tr>`).join('')}${missing.map(r=>`<tr><td>${esc(r.n)}</td><td class="wrn">Not established — contracted at ≈ ${xcd(r.c)}/yr</td></tr>`).join('')}<tr><td>Initial debt</td><td>$0</td></tr><tr><td>Other investors</td><td>None</td></tr><tr><td>Owner salary</td><td>Not yet established</td></tr></tbody></table></div></div>
@@ -2526,7 +2982,7 @@ function planBar(){
 function reportHTML(R){
  const B=biz(),N=G.cfg.name;
  const prD=R.pr.to-R.pr.from;
- let h=`<div class="banner res m-${resultMood(R)}"><div class="ba">${scene(B.id,N,resultMood(R),growthLvl(G.hist.find(x=>x.y===R.year)))}</div><div class="bo"><span class="kick">Year ${R.year} results · ${esc(R.period)}</span><h2>${R.net>=0?'Profit':'Loss'} <span class="${R.net>=0?'pg':'ng'}">${sgn(R.net)}</span></h2><p>on ${xcd(R.rev)} of revenue</p></div></div><div class="tags">${R.tags.map(t=>tag(t[0],t[1])).join('')}</div>${badgeStrip(R.badges)}${R.mcash?paperHTML(R):''}${R.intro.map(p=>`<p>${esc(p)}</p>`).join('')}`;
+ let h=`<div class="banner res m-${resultMood(R)}"><div class="ba">${scene(B.id,N,resultMood(R),growthLvl(G.hist.find(x=>x.y===R.year)))}</div><div class="bo"><span class="kick">Year ${R.year} results · ${esc(R.period)}</span><h2>${R.net>=0?'Profit':'Loss'} <span class="${R.net>=0?'pg':'ng'}">${sgn(R.net)}</span></h2><p>on ${xcd(R.rev)} of revenue</p></div></div><div class="tags">${R.tags.map(t=>tag(t[0],t[1])).join('')}</div>${badgeStrip(R.badges)}${R.mcash?paperHTML(R):''}${coachesHTML(R)}${R.intro.map(p=>`<p>${esc(p)}</p>`).join('')}`;
  h+=`<h3>1. Strategic execution</h3><div class="card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(R.stLabel)}</b><span class="eyebrow" style="color:var(--${R.as[0][2]==='good'?'g':R.as[0][2]==='info'?'b':R.as[0][2]==='warn'?'a':'r'})">${esc(R.as[0][1])}</span></div><ul>${R.launched.length?`<li>Launched: ${esc(R.launched.join(', '))}.</li>`:''}<li>Team: ${esc(R.staffLine)}</li>${R.roles.length?`<li>Contracted skills you lack: ${esc(R.roles.map(r=>r[0]+' ('+xcd(r[1])+')').join(', '))}.</li>`:''}${R.finNote?`<li>${esc(R.finNote)}</li>`:''}<li>Economy: ${esc(ECON[R.econ][0])} (forecast was ${esc(ECON[R.fc][0].toLowerCase())}).</li><li>Founder workload: ${Math.round(R.bw*100)}% of capacity.</li></ul></div>`;
  if(R.startup){h+=`<div class="card"><b>Startup execution</b><div class="big pos">${xcd(G.cfg.capital)}</div>${tbl([...R.startup.mand.filter(x=>x[1]).map(x=>[x[0],x[1]]),[B.asset.charAt(0).toUpperCase()+B.asset.slice(1),R.startup.equip],['Uncommitted capital (working capital)',Math.max(0,G.cfg.capital-R.startup.total-Math.max(0,R.startup.mand.reduce((a,x)=>a+x[1],0)-R.startup.total))],['Total',G.cfg.capital,1]])}<p class="small">Licensing, branding and legal costs are expensed as pre-opening costs; deposits are held as assets.</p></div>`}
  h+=`<h3>2. Operating performance</h3><div class="card"><b>Monthly revenue</b><div class="small">${esc(N)} Year ${R.year}, XCD.${R.lost>1000?' Hatched: orders turned away for lack of capacity.':''}</div><svg class="chart" data-chart="m" data-v="${R.monthly.map(Math.round).join(',')}" aria-label="Monthly revenue chart"></svg></div>
