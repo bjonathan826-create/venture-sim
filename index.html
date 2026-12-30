@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Founder’s Gauntlet</title>
-<meta name="claude:search" content="Founder’s Gauntlet: a ten-year small-business simulation game set in the Caribbean and around the world, played in Eastern Caribbean dollars. You set your starting capital and qualifications, receive a business, then make twelve-plus clickable management decisions with execution parameters each year and read a full annual report with profit and loss, balance sheet, emergencies, PR score and management assessment. Fifty hand-made businesses plus a mix-and-match builder (any industry, 69 cities, six business models and optional twists), four animated coaches who review every year, a year-end newspaper, badges and a decade replay. Similar to a business tycoon or management sim, styled like a clean chat transcript.">
+<meta name="claude:search" content="Founder’s Gauntlet: a ten-year small-business simulation game set in the Caribbean and around the world, played in the local currency of each country. You set your starting capital and qualifications, receive a business, then make twelve-plus clickable management decisions with execution parameters each year and read a full annual report with profit and loss, balance sheet, emergencies, PR score and management assessment. Fifty hand-made businesses plus a mix-and-match builder (any industry, 69 cities, six business models and optional twists), four animated coaches who review every year, a year-end newspaper, badges and a decade replay. Similar to a business tycoon or management sim, styled like a clean chat transcript.">
 <meta name="theme-color" content="#0f2f4d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Founder’s Gauntlet">
@@ -463,13 +463,27 @@ body.broke .hs.cashp{border-color:var(--r)}
 'use strict';
 /* ================= utilities ================= */
 const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])).replace(/§(-?\d+)§/g,(m,n)=>xcd(+n));
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
-const nice=x=>{x=Math.max(0,x);if(x<1000)return Math.round(x/50)*50;if(x<10000)return Math.round(x/250)*250;if(x<100000)return Math.round(x/1000)*1000;return Math.round(x/5000)*5000};
+const nice0=x=>{x=Math.max(0,x);if(x<1000)return Math.round(x/50)*50;if(x<10000)return Math.round(x/250)*250;if(x<100000)return Math.round(x/1000)*1000;if(x<1e6)return Math.round(x/5000)*5000;const st=5*Math.pow(10,Math.floor(Math.log10(x))-2);return Math.round(x/st)*st};
+/* round to a tidy figure in the local currency */
+const nice=x=>{const f=G&&G.cfg?CUR().f:1;if(f===1)return Math.max(0,x)<1e6?nice0(x):Math.round(Math.max(0,x)/5000)*5000;return nice0(x*f)/f};
 const n0=x=>Math.abs(Math.round(x)).toLocaleString('en-US');
-const acc=x=>{const r=Math.round(x);return r<0?'($'+n0(r)+')':'$'+n0(r)};
-const sgn=x=>{const r=Math.round(x);return (r<0?'−$':r>0?'+$':'$')+n0(r)};
-const xcd=x=>(Math.round(x)<0?'−':'')+'XCD $'+n0(x);
+/* ===== local currencies: the engine runs in XCD; money is shown in the currency of the business's country.
+   Rates are fixed for the game, per US dollar (approximate). ===== */
+const CURS={XCD:['EC$',2.7,'Eastern Caribbean dollars'],USD:['US$',1,'US dollars'],BBD:['Bds$',2,'Barbados dollars'],TTD:['TT$',6.8,'Trinidad and Tobago dollars'],EUR:['€',.92,'euros'],GBP:['£',.79,'pounds sterling'],CAD:['C$',1.37,'Canadian dollars'],MXN:['MX$',18.5,'Mexican pesos'],COP:['COL$',4000,'Colombian pesos'],PEN:['S/',3.75,'Peruvian soles'],BRL:['R$',5.5,'Brazilian reais'],ARS:['AR$',1100,'Argentine pesos'],CLP:['CLP$',940,'Chilean pesos'],CZK:['Kč',23,'Czech koruna',1],HUF:['Ft',365,'Hungarian forint',1],SEK:['kr',10.5,'Swedish kronor',1],ISK:['kr',138,'Icelandic krónur',1],TRY:['₺',38,'Turkish lira'],NGN:['₦',1550,'Nigerian naira'],GHS:['GH₵',15,'Ghanaian cedis'],KES:['KSh',129,'Kenyan shillings'],TZS:['TSh',2600,'Tanzanian shillings'],ZAR:['R',18,'South African rand'],EGP:['E£',49,'Egyptian pounds'],MAD:['DH',9.8,'Moroccan dirhams',1],AED:['AED ',3.67,'UAE dirhams'],INR:['₹',85,'Indian rupees'],THB:['฿',34,'Thai baht'],VND:['₫',25500,'Vietnamese đồng',1],PHP:['₱',57,'Philippine pesos'],IDR:['Rp',16000,'Indonesian rupiah'],MYR:['RM',4.4,'Malaysian ringgit'],SGD:['S$',1.33,'Singapore dollars'],HKD:['HK$',7.8,'Hong Kong dollars'],TWD:['NT$',31,'New Taiwan dollars'],KRW:['₩',1380,'South Korean won'],JPY:['¥',150,'Japanese yen'],AUD:['A$',1.53,'Australian dollars'],NZD:['NZ$',1.68,'New Zealand dollars']};
+const CURBY={'United States':'USD','Canada':'CAD','Mexico':'MXN','Colombia':'COP','Peru':'PEN','Brazil':'BRL','Argentina':'ARS','Chile':'CLP','United Kingdom':'GBP','Ireland':'EUR','France':'EUR','Germany':'EUR','Netherlands':'EUR','Portugal':'EUR','Spain':'EUR','Italy':'EUR','Finland':'EUR','Czechia':'CZK','Hungary':'HUF','Sweden':'SEK','Iceland':'ISK','Türkiye':'TRY','Nigeria':'NGN','Ghana':'GHS','Kenya':'KES','Tanzania':'TZS','South Africa':'ZAR','Egypt':'EGP','Morocco':'MAD','United Arab Emirates':'AED','India':'INR','Thailand':'THB','Vietnam':'VND','Philippines':'PHP','Indonesia':'IDR','Malaysia':'MYR','Singapore':'SGD','China':'HKD','Taiwan':'TWD','South Korea':'KRW','Japan':'JPY','Australia':'AUD','New Zealand':'NZD','British Virgin Islands':'USD','Barbados':'BBD','Trinidad and Tobago':'TTD'};
+const curOf=B=>B&&(CURBY[B.region]||CURBY[B.place])||'XCD';
+let CURK,CURC;
+function CUR(){const id=G&&G.cfg?G.cfg.biz:'@usd';if(id!==CURK||!CURC){CURK=id;const k=id==='@usd'?'USD':id?curOf(biz()):'XCD',c=CURS[k];CURC={k,sym:c[0],f:c[1]/2.7,usd:c[1],name:c[2],post:!!c[3]}}return CURC}
+const curStr=(C,a)=>C.post?a+' '+C.sym:C.sym+a;
+const money=(x,full)=>{const C=CUR(),v=x*C.f,a=Math.abs(v),neg=Math.round(v)<0;const t=!full&&a>=1e9?(a/1e9).toFixed(2)+' bn':!full&&a>=1e7?(a/1e6).toFixed(1)+' M':Math.round(a).toLocaleString('en-US');return (neg?'−':'')+curStr(C,t)};
+const moneyK=x=>{const C=CUR(),a=Math.abs(x*C.f);return curStr(C,a>=1e9?(a/1e9).toFixed(1)+'bn':a>=1e6?(a/1e6).toFixed(1)+'M':a>=1e3?Math.round(a/1e3)+'k':Math.round(a))};
+const usdF=x=>'US$'+Math.round(x/2.7).toLocaleString('en-US');
+
+const acc=x=>{const C=CUR(),r=Math.round(x*C.f);return r<0?'('+curStr(C,n0(r))+')':curStr(C,n0(r))};
+const sgn=x=>{const C=CUR(),r=Math.round(x*C.f);return (r<0?'−':r>0?'+':'')+curStr(C,n0(r))};
+const xcd=x=>money(x);
 const pc=(x,d=1)=>(x*100).toFixed(d)+'%';
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const L6='ABCDEF';
@@ -631,7 +645,7 @@ const BADGES=[
  ['nodebt','Owe nobody','Finish five years in a row with no debt','shield'],
  ['legend','Local legend','Reach a PR score of 80','heart'],
  ['gold','Gold standard','Reach quality of 85','gem'],
- ['seven','Seven figures','Earn XCD 1,000,000 of revenue in a year','coins'],
+ ['seven','Big league','Earn §1000000§ of revenue in a year','coins'],
  ['rainy','Rainy-day fund','End a year with three times the cash reserve','umb'],
  ['clean','Clean slate','End a year after Year 2 with no open problems','spark'],
  ['ten','Gauntlet runner','Survive all ten years','flag']];
@@ -1793,7 +1807,7 @@ const INV={
  tb:{n:'Regional government securities',d:'≈5.5% yield; small risk of a sovereign debt restructuring',mu:.055,sd:.008,sell:.01,crash:.03,cl:.35},
  ecse:{n:'Eastern Caribbean stock exchange shares',d:'Bank and telecom stocks; thinly traded (4% to sell)',mu:.07,sd:.15,sell:.04},
  us:{n:'US index fund via a broker',d:'Diversified; 2% FX and transfer cost to buy, 1% yearly fee',mu:.085,sd:.17,buy:.02,fee:.01,sell:.01},
- re:{n:'Rental apartment',d:'Rent plus appreciation ≈8%; storm exposure; 8% cost to sell; minimum XCD 120,000',mu:.08,sd:.06,sell:.08,min:120000},
+ re:{n:'Rental apartment',d:'Rent plus appreciation ≈8%; storm exposure; 8% cost to sell; minimum §120000§',mu:.08,sd:.06,sell:.08,min:120000},
  cr:{n:'Cryptocurrency',d:'Extremely volatile; exchanges can fail',mu:.15,sd:.75,crash:.04,cl:.9,sell:.01}
 };
 
@@ -1883,7 +1897,7 @@ function decisions(){
  // 2 capital
  const pcts=[.1,.25,.4,.55,.75],nm=y===1?['ultra-lean launch','conservative launch','balanced launch','aggressive launch','all-in launch']:['preserve cash','modest improvements','targeted expansion','aggressive investment','major expansion'];
  const st=B.start,mand=st.licence+st.brand+(sk('law')?0:st.legal)+st.dep;
- D.push({id:'capital',t:y===1?'Initial capital allocation':'Capital allocation',ctx:y===1?`How much of your ${xcd(cash)} should be committed to setup? Mandatory start-up items (licences, branding, legal, deposits) cost ≈ ${xcd(mand)} and come out first; the rest buys ${B.asset}. Unspent capital stays as working capital.`:`Investment in ${B.asset} this year. Opening cash: ${xcd(cash)}. Each XCD of equipment supports roughly XCD ${B.turn} of annual sales.`,
+ D.push({id:'capital',t:y===1?'Initial capital allocation':'Capital allocation',ctx:y===1?`How much of your ${xcd(cash)} should be committed to setup? Mandatory start-up items (licences, branding, legal, deposits) cost ≈ ${xcd(mand)} and come out first; the rest buys ${B.asset}. Unspent capital stays as working capital.`:`Investment in ${B.asset} this year. Opening cash: ${xcd(cash)}. Each unit of currency spent on equipment supports roughly ${B.turn} in annual sales.`,
   opts:pcts.map((p,i)=>{const a=nice(cash*p);return{l:xcd(a)+' — '+nm[i],sub:'',d:{amt:a}}}),
   prm:[{id:'src',l:'Equipment sourcing',ch:[['New, with warranty','Reliable; least capacity per dollar'],['Certified refurbished','≈30% more capacity per dollar; some breakdown risk'],['Cheapest used equipment','≈60% more capacity per dollar; frequent breakdowns']]},
    {id:'foc',l:'Spending focus',ch:[['Production capacity','Maximises how much you can sell'],['Technology and systems','Less capacity; better control, less waste'],['Facility and customer experience','Less capacity; better quality perception'],['Balanced mix','Some of each']]},
@@ -1898,11 +1912,11 @@ function decisions(){
  D.push({id:'staffing',t:'Staffing structure',ctx:`Current team: ${cur.ops} operations, ${cur.sales} sales${cur.mgr?', 1 supervisor':''}${cur.out?' (contractors)':''}. An operations hire costs ≈ ${xcd(s[0]*wage())}/yr + 5% NIS and handles ≈ ${xcd(B.fte)} of annual sales.`,
   opts:so.map(o=>({l:o.l,sub:`${o.ops} ops · ${o.sales} sales${o.mgr?' · 1 supervisor':''} · ≈ ${xcd(staffCost(o,1))}/yr`,d:o})),
   prm:[{id:'pay',l:'Pay level',ch:[['Below market (−15%)','Cheaper; higher turnover and lower effort'],['Market rate','Standard'],['Above market (+15%)','Attracts and keeps better people']]},
-   {id:'hire',l:'Hiring method',ch:[['Friends and family','No fees; hard to manage or dismiss'],['Open recruitment','≈ XCD 600 per hire'],['Recruitment agency','15% of first-year salary per hire']]},
-   {id:'train',l:'Training',ch:[['None','Learn on the job'],['On-the-job, by you','Uses your time; only as good as your own skills'],['Structured programme','≈ XCD 1,200 per person']]}]});
+   {id:'hire',l:'Hiring method',ch:[['Friends and family','No fees; hard to manage or dismiss'],['Open recruitment','≈ '+xcd(600)+' per hire'],['Recruitment agency','15% of first-year salary per hire']]},
+   {id:'train',l:'Training',ch:[['None','Learn on the job'],['On-the-job, by you','Uses your time; only as good as your own skills'],['Structured programme','≈ '+xcd(1200)+' per person']]}]});
  // 4 owner
  const ob=clamp(ref*.08,6000,60000),oa=[0,nice(ob*.5),nice(ob),nice(ob*2),nice(ob*3.5)];
- D.push({id:'owner',t:'Owner compensation',ctx:'What you pay yourself this year. A typical household needs ≈ XCD 24,000 a year to live on.',
+ D.push({id:'owner',t:'Owner compensation',ctx:'What you pay yourself this year. A typical household needs ≈ '+xcd(24000)+' a year to live on.',
   opts:oa.map((a,i)=>({l:xcd(a)+' annually',sub:i===0?'Preserves cash; you live on savings':'',d:{amt:a}})),
   prm:[{id:'how',l:'How you take it',show:o=>o>0,ch:[['Payroll salary','Tax-deductible expense; 5% NIS'],['Dividends from profits','Only paid if there is a profit; partners get their share too'],['Ad-hoc cash withdrawals','Take money whenever you need it']]}]});
  // 5 pricing
@@ -1917,13 +1931,13 @@ function decisions(){
  D.push({id:'mbudget',t:'Annual marketing budget',ctx:'Media and activity spend. Production fees and analytics are extra (set under marketing strategy).',opts:ma.map(a=>({l:xcd(a),sub:'',d:{amt:a}})),prm:[]});
  // 7 marketing strategy
  D.push({id:'mstrat',t:'Marketing execution strategy',ctx:'Choose an approach appropriate to your selected budget. A strategy that needs more money than you give it will be executed poorly.',opts:MSTRAT.map((m,i)=>({l:m.l,sub:m.s,d:{k:i}})),
-  prm:[{id:'prod',l:'Who produces the work',ch:[['Do it yourself','Free; quality depends on your marketing or design skills'],['Freelancer','≈15% of budget extra'],['Agency retainer','≈30% of budget extra, minimum XCD 6,000']]},
+  prm:[{id:'prod',l:'Who produces the work',ch:[['Do it yourself','Free; quality depends on your marketing or design skills'],['Freelancer','≈15% of budget extra'],['Agency retainer','≈30% of budget extra, minimum '+xcd(6000)]]},
    {id:'tgt',l:'Targeting',ch:[['Broad audience','Reaches everyone, converts few'],['Targeted at core segment','Better conversion if you know who they are']]},
-   {id:'meas',l:'Measurement',ch:[['No measurement',''],['Basic tracking (codes, links)','Small cost, some learning'],['Full attribution analytics','≈ XCD 1,500 unless you have data or IT skills']]}]});
+   {id:'meas',l:'Measurement',ch:[['No measurement',''],['Basic tracking (codes, links)','Small cost, some learning'],['Full attribution analytics','≈ '+xcd(1500)+' unless you have data or IT skills']]}]});
  // 8 management
  D.push({id:'mgmt',t:'Management system',ctx:`Current system: ${MGMT[M.L][0].toLowerCase()}. Bigger businesses need stronger controls; small ones waste money on heavy systems.`,
   opts:MGMT.map(([l,c,one],i)=>({l:(i===M.L&&y>1?'Maintain: ':'')+l,sub:(c?'≈ '+xcd(c)+'/yr':'No cost')+(one&&i>M.L?' + '+xcd(one)+' to implement':''),d:{L:i}})),
-  prm:[{id:'impl',l:'Implementation',show:o=>o>M.L,ch:[['Set it up yourself','Free; depends on your accounting/management/IT skills'],['External accountant or consultant','≈ XCD 1,500'],['Software vendor package','≈ XCD 4,000; best for larger systems']]},
+  prm:[{id:'impl',l:'Implementation',show:o=>o>M.L,ch:[['Set it up yourself','Free; depends on your accounting/management/IT skills'],['External accountant or consultant','≈ '+xcd(1500)],['Software vendor package','≈ '+xcd(4000)+'; best for larger systems']]},
    {id:'books',l:'Bookkeeping and tax filing',ch:[['You keep the books','Free; uses your time; risky without accounting skills'],['Part-time bookkeeper','≈ '+xcd(3600*(1+ref/5e5))+'/yr'],['Outsourced accounting firm','≈ '+xcd(6000*(1+ref/5e5))+'/yr; bank-ready accounts']]}]});
  // 9 finance
  const fo=[{t:'self',l:'Keep all funding inside the business; no borrowing',sub:'No interest; no safety net'},{t:'credit',l:'Arrange a revolving credit facility',sub:'Interest only on what you draw; used automatically when cash runs short'+(F.credit.lim?' (current limit '+xcd(F.credit.lim)+')':'')},{t:'loan',l:'Take a term bank loan',sub:'Fixed repayments; bank decides how much it will lend'},{t:'equity',l:'Bring in an equity partner',sub:'Cash without repayments; you give up a share of the company'},{t:'supplier',l:'Use supplier financing (longer payment terms)',sub:'Suppliers wait 30 days longer but charge ≈2.5% more'},{t:'shark',l:'Borrow from a private lender',sub:'Fast cash, no paperwork, ≈32% interest, repay within a year'}];
@@ -1941,18 +1955,18 @@ function decisions(){
    {id:'bk',l:'Backup supplier',ch:[['Backup supplier lined up','Small premium; protects against failures'],['No backup','']]}]});
  // 11 quality
  const sp=Math.round(B.sal[3]*wage());
- const QO=[['Basic inspection at purchase','≈ XCD 600/yr'],['Outsourced inspections and audits','≈ XCD 3,500/yr'],[M.spec&&y>1?'Keep the qualified quality specialist':'Hire a qualified quality specialist','≈ '+xcd(sp)+'/yr salary'],['Comprehensive monitoring, traceability and documented procedures','≈ XCD 7,500/yr + XCD 4,000 equipment'],['Minimal spending until revenue increases','No cost']];
+ const QO=[['Basic inspection at purchase','≈ '+xcd(600)+'/yr'],['Outsourced inspections and audits','≈ '+xcd(3500)+'/yr'],[M.spec&&y>1?'Keep the qualified quality specialist':'Hire a qualified quality specialist','≈ '+xcd(sp)+'/yr salary'],['Comprehensive monitoring, traceability and documented procedures','≈ '+xcd(7500)+'/yr + '+xcd(4000)+' equipment'],['Minimal spending until revenue increases','No cost']];
  D.push({id:'quality',t:'Quality control and operations',ctx:`Current quality consistency: ${qLabel(M.q)}${M.cert?' · certified':''}.`,opts:QO.map(([l,s],i)=>({l,sub:s,d:{k:i}})),
   prm:[{id:'freq',l:'Inspection frequency',ch:[['Every batch / job',''],['Weekly',''],['Monthly','']]},
-   {id:'cert',l:'Certification (HACCP / ISO)',ch:M.cert?[['Let certification lapse','Saves money; loses certified-only customers'],['Maintain certification','≈ XCD 2,000/yr']]:[['No certification',''],['Pursue certification','≈ XCD 8,000; required for some channels']]},
-   {id:'trn',l:'Process and hygiene training',ch:[['None',''],['Annual workshop','≈ XCD 800'],['Ongoing training','≈ XCD 2,500']]}]});
+   {id:'cert',l:'Certification (HACCP / ISO)',ch:M.cert?[['Let certification lapse','Saves money; loses certified-only customers'],['Maintain certification','≈ '+xcd(2000)+'/yr']]:[['No certification',''],['Pursue certification','≈ '+xcd(8000)+'; required for some channels']]},
+   {id:'trn',l:'Process and hygiene training',ch:[['None',''],['Annual workshop','≈ '+xcd(800)],['Ongoing training','≈ '+xcd(2500)]]}]});
  // 12 risk
  const ins=insEst();
  const RO=[['No insurance — self-insure','Saves premiums; you pay every loss'],['Basic property cover','≈ '+xcd(ins[1])+'/yr'],['Property + public liability','≈ '+xcd(ins[2])+'/yr'],['Comprehensive: property, liability and business interruption','≈ '+xcd(ins[3])+'/yr'],['Comprehensive + parametric hurricane cover','≈ '+xcd(ins[4])+'/yr; pays out fast after a named storm']];
  D.push({id:'risk',t:'Risk management and insurance',ctx:'Emergencies are not announced in advance. Uninsured losses come straight out of cash.',opts:RO.map(([l,s],i)=>({l,sub:s,d:{k:i}})),
   prm:[{id:'ded',l:'Deductible',show:o=>o>0,ch:[['Low deductible','Higher premium'],['High deductible','≈20% cheaper premium; you absorb small losses']]},
    {id:'mnt',l:'Maintenance approach',ch:[['Reactive — fix when broken','No upfront cost'],['Preventive schedule','≈2% of equipment value per year']]},
-   {id:'bcp',l:'Business continuity',ch:[['No plan',''],['Basic written plan','≈ XCD 500'],['Full plan with backup generator',M.gen?'≈ XCD 600/yr upkeep':'≈ XCD 4,500 generator + XCD 600/yr']]}]});
+   {id:'bcp',l:'Business continuity',ch:[['No plan',''],['Basic written plan','≈ '+xcd(500)],['Full plan with backup generator',M.gen?'≈ '+xcd(600)+'/yr upkeep':'≈ '+xcd(4500)+' generator + '+xcd(600)+'/yr']]}]});
  // 13 CSR
  const cb=[nice(Math.max(500,ref*.004)),nice(Math.max(1500,ref*.012)),nice(Math.max(4000,ref*.03))];
  D.push({id:'csr',t:'Corporate social responsibility and PR',ctx:'Declining every sponsorship opportunity damages your PR score, but spending beyond your means damages the business.',
@@ -2018,7 +2032,7 @@ const EVENTS={
  inspect:{p:()=>.2,m:[2,5,8,10],run(c,m){if(c.q<55||(c.needCert&&!c.cert)){const f=nice(rnd(2000,6000));c.cost(m,f,'emerg');c.pr-=3;if(!has('compliance'))c.issue('compliance');return{ic:'scale',k:'bad',n:'Failed regulatory inspection',c:xcd(f)+' fine',d:'Inspectors found gaps in your procedures and records. A compliance notice was issued.'}}c.pr+=1;return{ic:'shield',k:'good',n:'Regulatory inspection passed',c:'No cost',d:'An unannounced inspection found your procedures in order.'}}},
  rent:{p:()=>.12,m:[0,6],run(c,m){const r=rnd(.15,.25);G.mk.rentM=(G.mk.rentM||1)*(1+r);c.rentUp(m,r);return{ic:'up',k:'bad',n:'Landlord raises the rent',c:'+'+pc(r,0)+' premises costs',d:'Your landlord increased rent at renewal. The increase is permanent.'}}},
  quit:{p:c=>c.heads>0?(.08+(c.pay===0?.15:0)+(c.train===0?.07:0)+(has('turnover')?.15:0)):0,m:[2,4,6,9],run(c,m){const l=nice(2000+biz().sal[0]*.1);c.cost(m,l,'people');c.capHit(m,.9,2);if(chance(.4)&&!has('turnover'))c.issue('turnover');return{ic:'people',k:'bad',n:'Key employee resigns',c:xcd(l)+' to replace',d:'Your most capable employee left for a better offer. Output fell while you recruited.'}}},
- burnout:{p:c=>.03+c.over*.4+(G.mk.lowPay>=2?.08:0)+(has('burnout')?.2:0),m:[3,5,7,9],run(c,m){c.cost(m,3000,'people');c.dem(m,.85,2);if(!has('burnout'))c.issue('burnout');return{ic:'alert',k:'bad',n:'Founder burnout',c:'XCD $3,000 temporary cover',d:'Months of overwork caught up with you. You were ill for weeks and decisions slipped.'}}},
+ burnout:{p:c=>.03+c.over*.4+(G.mk.lowPay>=2?.08:0)+(has('burnout')?.2:0),m:[3,5,7,9],run(c,m){c.cost(m,3000,'people');c.dem(m,.85,2);if(!has('burnout'))c.issue('burnout');return{ic:'alert',k:'bad',n:'Founder burnout',c:xcd(3000)+' temporary cover',d:'Months of overwork caught up with you. You were ill for weeks and decisions slipped.'}}},
  cyber:{p:c=>.04+((biz().base||biz().id)==='agency'||c.L>=4?.04:0)-(sk('it')?.03:0),m:[1,4,7,10],run(c,m){const l=nice(rnd(2500,10000));c.cost(m,l,'emerg');return{ic:'lock',k:'bad',n:'Cyber attack',c:xcd(l),d:'Ransomware locked your computers. Recovery took a week.'}}},
  viral:{p:c=>c.digital?.12:.03,m:[2,4,6,8,10],run(c,m){if(c.q>=65){c.pr+=6;c.fol+=2000;c.dem(m,1.06,12-m);return{ic:'star',k:'good',n:'A post about you goes viral',c:'+6 PR',d:'A customer’s glowing video was shared thousands of times across the region.'}}c.pr-=7;c.dem(m,.95,3);return{ic:'down',k:'bad',n:'A complaint goes viral',c:'−7 PR',d:'A customer’s angry video about your service was shared thousands of times.'}}},
  contract:{p:c=>G.mk.pr>=65?.15:.03,m:[3,6,9],run(c,m){const v=nice(c.ref*rnd(.04,.08));c.windfall(m,v);return{ic:'up',k:'good',n:'Large one-off contract won',c:'+'+xcd(v)+' sales',d:'Your reputation won you a large one-off order from a public body.'}}},
@@ -2611,7 +2625,7 @@ const ISSUES={
  badDebt:['Bad-debt backlog','Large unpaid invoices and slack credit control.','Shorten terms to 30 days or less and use monthly controls or better.'],
  supplierDispute:['Supplier dispute','Suppliers are charging you more after payment disputes.','Use relationship-based or contracted suppliers and pay within 30 days.'],
  compliance:['Compliance notice','Regulators have you on watch; fines continue.','Pursue or maintain certification, or use outsourced inspections or better.'],
- burnout:['Founder burnout','You are exhausted; your execution suffers.','Pay yourself a living wage (≈ XCD 24,000), add staff or a supervisor, and keep your workload under 100%.'],
+ burnout:['Founder burnout','You are exhausted; your execution suffers.','Pay yourself a living wage (≈ '+xcd(24000)+'), add staff or a supervisor, and keep your workload under 100%.'],
  priceWar:['Price war','Your undercutting triggered retaliation; margins are crushed.','Lasts two years; premium or segment pricing with strong quality shortens it.'],
  pledge:['Broken CSR pledge','You abandoned a public commitment.','Keep running CSR; it fades after a year.']
 };
@@ -3251,7 +3265,7 @@ const pick2=a=>a[Math.floor(Math.random()*a.length)];
 function renderTitle(){
  $('#hud').hidden=true;$('#plan').hidden=true;
  const sv=loadSave();
- $('#top').innerHTML=`<section class="title-band"><div class="tb-art">${paintScene({abroad:0,art:'',industry:'Landscape'},'','golden').replace('xMidYMid slice','xMidYMax slice')}</div><div class="in"><h1>${esc(APP_NAME)}</h1><p class="lede">Ten years. One business. Every choice has a cost you cannot see yet.</p><div class="feat"><span><b>${HB().length}</b> hand-made businesses</span><span><b>${Math.round((MXN=MXN||mxCount())/1000)},000+</b> mix &amp; match</span><span><b>100+</b> situations</span><span><b>13</b> calls a year</span><span><b>10</b> years to survive</span></div><div class="cta"><button class="btn big" id="go" type="button">Start a new simulation</button>${sv&&sv.cfg?`<button class="btn ghost" id="cont" type="button">Continue ${esc(sv.cfg.name)} (Year ${Math.min(sv.year,10)})</button>`:''}<button class="btn ghost" id="loadf" type="button">Load a save file</button><input type="file" id="loadin" accept="application/json,.json" hidden></div><p class="fine">Set in the Eastern Caribbean and ${LOCS.filter(l=>!l.c).length} cities worldwide. All money in Eastern Caribbean dollars (XCD).</p></div></section>`;
+ $('#top').innerHTML=`<section class="title-band"><div class="tb-art">${paintScene({abroad:0,art:'',industry:'Landscape'},'','golden').replace('xMidYMid slice','xMidYMax slice')}</div><div class="in"><h1>${esc(APP_NAME)}</h1><p class="lede">Ten years. One business. Every choice has a cost you cannot see yet.</p><div class="feat"><span><b>${HB().length}</b> hand-made businesses</span><span><b>${Math.round((MXN=MXN||mxCount())/1000)},000+</b> mix &amp; match</span><span><b>100+</b> situations</span><span><b>13</b> calls a year</span><span><b>10</b> years to survive</span></div><div class="cta"><button class="btn big" id="go" type="button">Start a new simulation</button>${sv&&sv.cfg?`<button class="btn ghost" id="cont" type="button">Continue ${esc(sv.cfg.name)} (Year ${Math.min(sv.year,10)})</button>`:''}<button class="btn ghost" id="loadf" type="button">Load a save file</button><input type="file" id="loadin" accept="application/json,.json" hidden></div><p class="fine">Set in the Eastern Caribbean and ${LOCS.filter(l=>!l.c).length} cities worldwide. Money is shown in each country’s own currency.</p></div></section>`;
  feed.innerHTML='';
 }
 let setup={capital:30000,skills:{},other:'',biz:'random',diff:'Hard',name:'',mix:mxNew()};
@@ -3259,10 +3273,10 @@ function renderSetup(){
  $('#top').innerHTML='';$('#hud').hidden=true;$('#plan').hidden=true;
  feed.innerHTML=you('Start a new simulation')+sim(`<p>Welcome to a brand-new 10-year business simulation. I will randomise the market, competitors and challenges; you build the company from the ground up.</p>
  <div class="step"><div class="sn">1</div><div class="sb"><h3>Starting capital</h3><p class="small">How much money you put in on day one.</p>
-  <div class="money"><span>XCD</span><input id="cap" type="number" min="1000" step="1000" inputmode="numeric" value="${setup.capital}" aria-label="Starting capital in XCD"></div>
+  <div class="money"><span>US$</span><input id="cap" type="number" min="500" step="500" inputmode="numeric" value="${Math.round(setup.capital/2.7/500)*500}" aria-label="Starting capital in US dollars"></div>
   <input id="capr" type="range" min="0" max="1000" step="1" value="${capToR(setup.capital)}" aria-label="Starting capital slider">
-  <div class="chips">${[10000,30000,75000,150000,250000,500000].map(v=>`<button class="chip" type="button" data-cap="${v}">${v>=1000?(v/1000)+'k':v}</button>`).join('')}</div>
-  <p class="small" id="capnote">${capNote(setup.capital)}</p></div></div>
+  <div class="chips">${[5000,10000,25000,50000,100000,200000].map(v=>`<button class="chip" type="button" data-cap="${v*2.7}">${'$'+(v/1000)+'k'}</button>`).join('')}</div>
+  <p class="small" id="capnote">${capNote(setup.capital)}</p><p class="small">Entered in US dollars. Once the game starts, all money is shown in the local currency of the country your business is in.</p></div></div>
  <div class="step"><div class="sn">2</div><div class="sb"><h3>Your qualifications</h3><p class="small">Tap a skill to raise its level: certificate, degree, then expert, then off. Anything you lack that the business needs is hired or contracted.</p><div class="skills" id="skills">${SKILLS.map(([k,l])=>skillBtn(k,l)).join('')}</div>
   <label for="other" class="lab">Anything else?</label><input id="other" type="text" value="${esc(setup.other)}" placeholder="e.g. BSc marketing, 5 years in a hotel"></div></div>
  <div class="step"><div class="sn">3</div><div class="sb"><h3>Choose your business</h3><div class="bizs" id="bizs"><button class="bz rnd" type="button" data-biz="random" aria-pressed="${setup.biz==='random'}"><span class="th"><svg viewBox="0 0 120 60" aria-hidden="true"><rect x="38" y="8" width="44" height="44" rx="10" fill="#fff" opacity=".95"/><g fill="#0b3d5c"><circle cx="50" cy="20" r="4"/><circle cx="70" cy="20" r="4"/><circle cx="60" cy="30" r="4"/><circle cx="50" cy="40" r="4"/><circle cx="70" cy="40" r="4"/></g></svg></span><span class="bt"><b>Surprise me</b><small>A random business from all ${HB().length}</small></span></button><button class="bz rnd mix" type="button" data-biz="mix" aria-pressed="${setup.biz==='mix'}"><span class="th"><svg viewBox="0 0 120 60" aria-hidden="true"><g transform="translate(24 8)"><rect width="20" height="20" rx="5" fill="#fff"/><rect x="24" width="20" height="20" rx="5" fill="#f2b134"/><rect x="48" width="20" height="20" rx="5" fill="#fff" opacity=".7"/><rect y="24" width="20" height="20" rx="5" fill="#e8624f"/><rect x="24" y="24" width="20" height="20" rx="5" fill="#fff"/><rect x="48" y="24" width="20" height="20" rx="5" fill="#3aa265"/></g></svg></span><span class="bt"><b>Mix &amp; match</b><small>Pick an industry, city, model and twists</small></span></button><div class="mixer" id="mixer" hidden></div>
@@ -3284,9 +3298,9 @@ function briefHTML(){
  const sk=Object.entries(C.skills).filter(([k,v])=>v);
  const st=B.start,mand=st.licence+st.brand+(C.skills.law?0:st.legal)+st.dep;
  const minChan=Math.min(...Object.values(B.chans).filter(c=>!c.g).map(c=>c.cx));
- return you(`$${n0(C.capital)}. ${sk.length?sk.map(([k,v])=>LEVELS[v].split(' /')[0]+' in '+SKN[k].toLowerCase()).join(', '):'No formal qualifications'}${C.other?'. '+C.other:''}`)+sim(`
+ return you(`${xcd(C.capital)}. ${sk.length?sk.map(([k,v])=>LEVELS[v].split(' /')[0]+' in '+SKN[k].toLowerCase()).join(', '):'No formal qualifications'}${C.other?'. '+C.other:''}`)+sim(`
  <div class="banner m-golden"><div class="ba">${scene(B.id,C.name,'golden')}</div><div class="bo"><span class="kick">New simulation · ${esc(B.place)}, ${esc(B.region||'Eastern Caribbean')}</span><h2>${esc(C.name)}</h2><p>${esc(B.industry)}</p></div></div><div class="card">
- <p><b>Industry:</b> ${esc(B.industry)}</p><p><b>Location:</b> ${esc(B.place)}, ${esc(B.region||'Eastern Caribbean')}</p><p><b>Business model:</b> ${esc(B.model)}</p><p><b>Difficulty:</b> <span class="${C.diff==='Normal'?'wrn':'neg'}">${esc(C.diff)}</span> (industry: ${esc(B.diff)})</p><p><b>Simulation duration:</b> 10 years</p><p><b>Currency:</b> Eastern Caribbean Dollars (XCD)</p><p><b>Starting position:</b> Pre-launch. No assets, employees, customers or debt.</p>
+ <p><b>Industry:</b> ${esc(B.industry)}</p><p><b>Location:</b> ${esc(B.place)}, ${esc(B.region||'Eastern Caribbean')}</p><p><b>Business model:</b> ${esc(B.model)}</p><p><b>Difficulty:</b> <span class="${C.diff==='Normal'?'wrn':'neg'}">${esc(C.diff)}</span> (industry: ${esc(B.diff)})</p><p><b>Simulation duration:</b> 10 years</p><p><b>Currency:</b> ${esc(cap1(CUR().name))} (${CUR().k})${CUR().k!=='USD'?` · ${curStr(CUR(),CUR().usd.toLocaleString('en-US'))} = US$1 (fixed for the game)`:''}</p><p><b>Starting position:</b> Pre-launch. No assets, employees, customers or debt.</p>
  <h4 style="margin-top:16px">Your potential challenges</h4><ul>${B.chal.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>
  <h4>How the simulation works</h4><ul><li>10 years of operations with full annual financial statements.</li><li>13 strategic decisions each year, each with execution parameters. Poor parameters mean poor execution and real losses.</li><li>A PR score that drives demand, goodwill and social following.</li><li>Unannounced emergencies and economic shocks.</li><li>External investments outside the company.</li><li>Insolvency is possible. Bad decisions will not be quietly corrected for you.</li></ul>
  ${coachIntroHTML()}
@@ -3363,7 +3377,7 @@ function planBar(){
  const bwP=Math.round(bw.L*100);
  const open=el.dataset.open==='1';
  el.innerHTML=`<div class="in"><div><div class="small">Committed outflows<span class="pl-long"> before any revenue</span></div><b>${xcd(pl.tot)}</b> <span class="small">vs ${xcd(F.cash)}<span class="pl-long"> cash</span>${pl.inT?' + '+xcd(pl.inT)+' financing':''}</span></div><div><div class="small">Founder bandwidth</div><b class="${bwP>100?'neg':bwP>85?'wrn':'pos'}">${bwP}%</b><div class="meter"><i style="width:${Math.min(100,bwP)}%;background:var(--${bwP>100?'r':bwP>85?'a':'g'})"></i></div></div><button class="hb" id="pltog" type="button" aria-expanded="${open}">${open?'Hide':'Show'}<span class="pl-long"> breakdown</span></button></div>
- ${open?`<div class="det"><div class="grid2"><div>${tbl(pl.out.map(([a,b])=>[a,Math.round(b)]).concat([['Total committed',Math.round(pl.tot),1],['Cash left before revenue',Math.round(after),1]]),['Committed this year','XCD'])}</div><div>${tbl(bw.it.map(([a,b])=>[a,Math.round(b*100)+'%']).concat([['Total',bwP+'%',1]]),['Your time','Load'])}<p class="small">Above 100% your execution, quality and health suffer.</p></div></div></div>`:''}`;
+ ${open?`<div class="det"><div class="grid2"><div>${tbl(pl.out.map(([a,b])=>[a,Math.round(b)]).concat([['Total committed',Math.round(pl.tot),1],['Cash left before revenue',Math.round(after),1]]),['Committed this year',CUR().k])}</div><div>${tbl(bw.it.map(([a,b])=>[a,Math.round(b*100)+'%']).concat([['Total',bwP+'%',1]]),['Your time','Load'])}<p class="small">Above 100% your execution, quality and health suffer.</p></div></div></div>`:''}`;
 }
 
 /* ---- report ---- */
@@ -3373,17 +3387,17 @@ function reportHTML(R){
  let h=`<div class="banner res m-${resultMood(R)}"><div class="ba">${scene(B.id,N,resultMood(R),growthLvl(G.hist.find(x=>x.y===R.year)))}</div><div class="bo"><span class="kick">Year ${R.year} results · ${esc(R.period)}</span><h2>${R.net>=0?'Profit':'Loss'} <span class="${R.net>=0?'pg':'ng'}">${sgn(R.net)}</span></h2><p>on ${xcd(R.rev)} of revenue</p></div></div><div class="tags">${R.tags.map(t=>tag(t[0],t[1])).join('')}</div>${badgeStrip(R.badges)}${R.mcash?paperHTML(R):''}${coachesHTML(R)}${R.intro.map(p=>`<p>${esc(p)}</p>`).join('')}`;
  h+=`<h3>1. Strategic execution</h3><div class="card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(R.stLabel)}</b><span class="eyebrow" style="color:var(--${R.as[0][2]==='good'?'g':R.as[0][2]==='info'?'b':R.as[0][2]==='warn'?'a':'r'})">${esc(R.as[0][1])}</span></div><ul>${R.launched.length?`<li>Launched: ${esc(R.launched.join(', '))}.</li>`:''}<li>Team: ${esc(R.staffLine)}</li>${R.roles.length?`<li>Contracted skills you lack: ${esc(R.roles.map(r=>r[0]+' ('+xcd(r[1])+')').join(', '))}.</li>`:''}${R.finNote?`<li>${esc(R.finNote)}</li>`:''}<li>Economy: ${esc(ECON[R.econ][0])} (forecast was ${esc(ECON[R.fc][0].toLowerCase())}).</li><li>Founder workload: ${Math.round(R.bw*100)}% of capacity.</li></ul></div>`;
  if(R.startup){h+=`<div class="card"><b>Startup execution</b><div class="big pos">${xcd(G.cfg.capital)}</div>${tbl([...R.startup.mand.filter(x=>x[1]).map(x=>[x[0],x[1]]),[B.asset.charAt(0).toUpperCase()+B.asset.slice(1),R.startup.equip],['Uncommitted capital (working capital)',Math.max(0,G.cfg.capital-R.startup.total-Math.max(0,R.startup.mand.reduce((a,x)=>a+x[1],0)-R.startup.total))],['Total',G.cfg.capital,1]])}<p class="small">Licensing, branding and legal costs are expensed as pre-opening costs; deposits are held as assets.</p></div>`}
- h+=`<h3>2. Operating performance</h3><div class="card"><b>Monthly revenue</b><div class="small">${esc(N)} Year ${R.year}, XCD.${R.lost>1000?' Hatched: orders turned away for lack of capacity.':''}</div><svg class="chart" data-chart="m" data-v="${R.monthly.map(Math.round).join(',')}" aria-label="Monthly revenue chart"></svg></div>
+ h+=`<h3>2. Operating performance</h3><div class="card"><b>Monthly revenue</b><div class="small">${esc(N)} Year ${R.year}, ${CUR().k}.${R.lost>1000?' Hatched: orders turned away for lack of capacity.':''}</div><svg class="chart" data-chart="m" data-v="${R.monthly.map(Math.round).join(',')}" aria-label="Monthly revenue chart"></svg></div>
  <div class="scroll"><table class="stack"><thead><tr><th>Revenue channel</th><th class="n">Revenue</th></tr></thead><tbody>${R.byCh.map(([l,v])=>`<tr><td>${esc(l)}</td><td class="n">${acc(v)}</td></tr>`).join('')}<tr class="tot"><td>Total</td><td class="n">${acc(R.rev)}</td></tr></tbody></table></div>${R.lost>1000?`<p class="wrn">You turned away ≈ ${xcd(R.lost)} of demand (${pc(R.lostR,0)}) because capacity ran out.</p>`:''}`;
- h+=`<h3>3. Profit and loss statement</h3><div class="card"><div class="big ${R.net<0?'neg':'pos'}">${sgn(R.net)}</div><b>Year ${R.year} net ${R.net<0?'loss':'profit'}</b><div class="small">${R.net<0?(R.net>-R.rev*.03?'A near break-even result, but not yet sustainable.':'The business is losing money.'):'The business is covering its costs.'}</div>${tbl(R.pl.map(r=>[r[0],r[1],r[2]]),['Income statement','XCD'])}<div class="grid2" style="margin-top:12px"><div><div class="small">Gross margin</div><b>${pc(R.rev?R.gp/R.rev:0)}</b></div><div><div class="small">Net margin</div><b class="${R.net<0?'neg':'pos'}">${pc(R.rev?R.net/R.rev:0,2)}</b></div></div></div>`;
+ h+=`<h3>3. Profit and loss statement</h3><div class="card"><div class="big ${R.net<0?'neg':'pos'}">${sgn(R.net)}</div><b>Year ${R.year} net ${R.net<0?'loss':'profit'}</b><div class="small">${R.net<0?(R.net>-R.rev*.03?'A near break-even result, but not yet sustainable.':'The business is losing money.'):'The business is covering its costs.'}</div>${tbl(R.pl.map(r=>[r[0],r[1],r[2]]),['Income statement',CUR().k])}<div class="grid2" style="margin-top:12px"><div><div class="small">Gross margin</div><b>${pc(R.rev?R.gp/R.rev:0)}</b></div><div><div class="small">Net margin</div><b class="${R.net<0?'neg':'pos'}">${pc(R.rev?R.net/R.rev:0,2)}</b></div></div></div>`;
  h+=`<h3>4. Unexpected events</h3>${R.ev.length?R.ev.map(e=>`<div class="ev">${icon(e.ic,e.k)}<div>${e.city?`<div class="evcat city">Local news · ${esc(biz().place.split(',')[0])}</div>`:e.cat?`<div class="evcat">${esc(e.cat)}</div>`:''}<b>${esc(e.n)}</b><div class="c ${e.k==='good'?'pos':e.k==='warn'?'wrn':'neg'}">${esc(e.c)}</div><div>${esc(e.d)}</div>${e.les?`<div class="les"><i>Lesson: ${esc(e.les)}</i></div>`:''}</div></div>`).join(''):'<p>A quiet year — nothing went seriously wrong. Do not count on that again.</p>'}`;
  h+=`<h3>5. Public relations and market position</h3><div class="card"><div style="display:flex;justify-content:space-between"><b>PR score</b><span class="eyebrow" style="color:var(--${prD>=0?'g':'r'})">${prD>=0?'Improved':'Declined'}</span></div><div class="big ${prD>=0?'pos':'neg'}">${Math.round(R.pr.to)}/100 <span style="font-size:18px">${prD>=0?'+':'−'}${Math.abs(prD).toFixed(1)} points</span></div><div class="meter"><i style="width:${R.pr.to}%;background:var(--${R.pr.to>=60?'g':R.pr.to>=40?'a':'r'})"></i></div>
  ${tbl(R.pr.ind,['Indicator','Closing position'])}<p class="small" style="margin-top:12px">What moved your PR score</p>${tbl(R.pr.parts.filter(x=>Math.abs(x[1])>=.05).map(([l,v])=>[l,(v>=0?'+':'−')+Math.abs(v).toFixed(1)]),['Driver','Points'])}</div>
  ${R.spR.length?`<b>Sponsorship proposals</b>${tbl(R.spR.map(([n,k,t])=>[n,t]),['Proposal','Outcome'])}`:''}`;
  h+=`<h3>6. Cash flow and closing balance sheet</h3><div class="card"><div class="small">CLOSING CASH BALANCE</div><div class="big ${G.fin&&R.cf[R.cf.length-1][1]<R.buffer?'neg':'pos'}">${xcd(R.cf[R.cf.length-1][1])}</div>${tbl(R.cf.map((r,i)=>[r[0],r[1],i===R.cf.length-1]),['Cash-flow indicator','XCD'])}</div>
  ${R.emergency?`<p class="neg"><b>Warning:</b> cash ran out during the year; ${xcd(R.emergency)} of emergency overdraft at 22% was drawn.</p>`:''}${R.creditUsed?`<p class="wrn">You drew ${xcd(R.creditUsed)} on your credit facility.</p>`:''}${R.liq?`<p class="wrn">External investments were sold in a hurry to raise ${xcd(R.liq)}.</p>`:''}
- <div class="scroll"><table><thead><tr><th>Assets</th><th class="n">XCD</th></tr></thead><tbody>${R.bs.a.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${acc(r[1])}</td></tr>`).join('')}<tr class="tot"><td>Total assets</td><td class="n">${acc(R.bs.ta)}</td></tr></tbody></table></div>
- <div class="scroll" style="margin-top:14px"><table><thead><tr><th>Liabilities and equity</th><th class="n">XCD</th></tr></thead><tbody>${R.bs.l.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${acc(r[1])}</td></tr>`).join('')}${R.bs.e.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${acc(r[1])}</td></tr>`).join('')}<tr class="tot"><td>Total equity</td><td class="n">${acc(R.bs.te)}</td></tr><tr class="tot"><td>Total liabilities and equity</td><td class="n">${acc(R.bs.tl+R.bs.te)}</td></tr></tbody></table></div>`;
+ <div class="scroll"><table><thead><tr><th>Assets</th><th class="n">${CUR().k}</th></tr></thead><tbody>${R.bs.a.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${acc(r[1])}</td></tr>`).join('')}<tr class="tot"><td>Total assets</td><td class="n">${acc(R.bs.ta)}</td></tr></tbody></table></div>
+ <div class="scroll" style="margin-top:14px"><table><thead><tr><th>Liabilities and equity</th><th class="n">${CUR().k}</th></tr></thead><tbody>${R.bs.l.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${acc(r[1])}</td></tr>`).join('')}${R.bs.e.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${acc(r[1])}</td></tr>`).join('')}<tr class="tot"><td>Total equity</td><td class="n">${acc(R.bs.te)}</td></tr><tr class="tot"><td>Total liabilities and equity</td><td class="n">${acc(R.bs.tl+R.bs.te)}</td></tr></tbody></table></div>`;
  if(R.invRows.length)h+=`<h3>7. External investments</h3>${`<div class="scroll"><table class="stack"><thead><tr><th>Holding</th><th class="n">Start value</th><th class="n">Return</th><th class="n">Gain/(loss)</th></tr></thead><tbody>${R.invRows.map(([n,v,r,g])=>`<tr><td>${esc(n)}</td><td class="n">${acc(v)}</td><td class="n ${r<0?'neg':'pos'}">${pc(r)}</td><td class="n">${acc(g)}</td></tr>`).join('')}</tbody></table></div>`}`;
  h+=`<h3>${R.invRows.length?8:7}. Year ${R.year} management assessment</h3><div class="scroll"><table class="stack"><thead><tr><th>Decision</th><th>Assessment</th><th>Why</th></tr></thead><tbody>${R.as.map(a=>`<tr><td>${esc(a[0])}</td><td><span class="tag ${a[2]}">${esc(a[1])}</span></td><td class="small">${esc(a[3])}</td></tr>`).join('')}</tbody></table></div>`;
  if(R.newIssues.length||R.resolved.length)h+=`<h3>Problems carried forward</h3>${R.newIssues.map(i=>`<div class="issue"><b>New: ${esc(ISSUES[i][0])}</b>${esc(ISSUES[i][1])}</div>`).join('')}${R.resolved.map(i=>`<p class="pos">Resolved: ${esc(ISSUES[i][0])}.</p>`).join('')}`;
@@ -3418,7 +3432,7 @@ function drawChart(svg){
  let s='';
  v.forEach((x,i)=>{const X=pad+i*bw+bw*.18,w=bw*.64;s+=`<rect x="${X}" y="${y(x)}" width="${w}" height="${Math.max(0,y(0)-y(x))}" rx="3" fill="var(--b)" opacity=".85"><title>${lab[i]}: ${xcd(x)}</title></rect><text x="${X+w/2}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--mut)">${lab[i]}</text>`});
  if(n){const pts=n.map((x,i)=>`${pad+i*bw+bw/2},${y(x)}`).join(' ');s+=`<polyline points="${pts}" fill="none" stroke="var(--g)" stroke-width="2.5"/>`+n.map((x,i)=>`<circle cx="${pad+i*bw+bw/2}" cy="${y(x)}" r="3.5" fill="${x<0?'var(--r)':'var(--g)'}"><title>Net: ${xcd(x)}</title></circle>`).join('')}
- s+=`<line x1="${pad}" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)"/><text x="0" y="${y(max)+4}" font-size="11" fill="var(--mut)">${max>=1e6?(max/1e6).toFixed(1)+'m':Math.round(max/1000)+'k'}</text>`;
+ s+=`<line x1="${pad}" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)"/><text x="0" y="${y(max)+4}" font-size="11" fill="var(--mut)">${moneyK(max)}</text>`;
  if(n)s+=`<text x="${W}" y="12" text-anchor="end" font-size="11" fill="var(--mut)">bars: revenue · line: net profit</text>`;
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
 }
@@ -3444,7 +3458,7 @@ function submitYear(){
  save();
 }
 function startGame(){
- const cap=Math.max(1000,Math.round(+$('#cap').value||30000));
+ const cap=Math.max(1000,Math.round((+$('#cap').value||11000)*2.7));
  setup.capital=cap;setup.other=$('#other').value.trim();setup.name=$('#cname').value.trim();
  const skills={...setup.skills};
  KEYW.forEach(([re,k])=>{if(re.test(setup.other)&&!skills[k])skills[k]=/master|msc|mba|phd|expert|\d{2}\+? ?years/i.test(setup.other)?3:2});
@@ -3469,7 +3483,7 @@ document.addEventListener('click',e=>{
  if(t.id==='savef'){exportSave();return}
  if(t.id==='loadf'){$('#loadin').click();return}
  if(t.id==='cont'){G=loadSave();renderAll();const s=$('#sheet');if(s)s.scrollIntoView();return}
- if(t.dataset.cap){$('#cap').value=t.dataset.cap;$('#capr').value=capToR(+t.dataset.cap);$('#capnote').textContent=capNote(+t.dataset.cap);return}
+ if(t.dataset.cap){$('#cap').value=Math.round(t.dataset.cap/2.7);$('#capr').value=capToR(+t.dataset.cap);$('#capnote').textContent=capNote(+t.dataset.cap);return}
  if(t.dataset.skill){const k=t.dataset.skill;setup.skills[k]=((setup.skills[k]||0)+1)%4;t.outerHTML=skillBtn(k,SKN[k]);return}
  if(t.dataset.biz){setup.biz=t.dataset.biz;document.querySelectorAll('[data-biz]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.biz===setup.biz));mixerShow();if(setup.biz==='mix')$('#mixer').scrollIntoView({block:'nearest',behavior:'smooth'});return}
  if(t.dataset.mq){const m=setup.mix,v=t.dataset.mq;if(v==='any')m.q='any';else if(v==='none')m.q=[];else{let q=Array.isArray(m.q)?[...m.q]:[];q=q.includes(v)?q.filter(x=>x!==v):[...q,v].slice(-2);m.q=q}mixerShow();return}
@@ -3497,7 +3511,7 @@ function start(data){
 }
 window.claude?.hot?.snapshot?.(()=>G);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='capr'){const v=rToCap(+t.value);$('#cap').value=v;$('#capnote').textContent=capNote(v)}if(t.id==='cap'){const v=+t.value||0;$('#capr').value=capToR(v);$('#capnote').textContent=capNote(v)}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='capr'){const v=rToCap(+t.value);$('#cap').value=Math.round(v/2.7/500)*500;$('#capnote').textContent=capNote(v)}if(t.id==='cap'){const v=(+t.value||0)*2.7;$('#capr').value=capToR(v);$('#capnote').textContent=capNote(v)}});
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='loadin'&&e.target.files[0])importSave(e.target.files[0]);const id=e.target&&e.target.id;if(id==='mx-b'||id==='mx-l'||id==='mx-m'){setup.mix[id.slice(3)]=e.target.value;mixerShow();const f=$('#'+id);if(f)f.focus()}});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window.self){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 window.__scene=scene;window.__cv={get G(){return G},set G(v){G=v},newGame,decisions,simulate,submitYear,renderAll,allDone,valuation,BIZ,INV,bandwidth,plan,bizLoc,EVENTS,playYear,mixAdd,mxResolve,mxWhy,mxCount,LOCS,MODELS,QUIRKS,HB};

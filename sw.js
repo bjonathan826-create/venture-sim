@@ -1,6 +1,6 @@
 // Offline support. The page is fetched fresh whenever you are online, so edits show up straight away;
 // the cached copy is only used when there is no connection.
-const CACHE = 'gauntlet-v8';
+const CACHE = 'gauntlet-v9';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
