@@ -11,3 +11,7 @@ Open the GitHub Pages link for this repository. On a phone, use "Add to Home Scr
 
 ## Rename the app
 Change `APP_NAME` in `index.html`, the `<title>` tag, and `name`/`short_name` in `manifest.webmanifest`.
+
+## 3D preview (prototype)
+
+`3d.html` is a standalone real-time 3D version of the beach guesthouse, with five lighting moods, an animated year playback and a redesigned report card. Its source is in `proto3d/`: run `npm install` then `node build.js` there to rebuild `3d.html`.
