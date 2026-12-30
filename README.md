@@ -1,4 +1,4 @@
-# Caribbean Venture (working title)
+# Founder’s Gauntlet
 
 A ten-year small-business simulation game. Pick a business in the Eastern Caribbean or one of 14 international and online businesses, make 12+ decisions a year, and survive 100+ random situations.
 

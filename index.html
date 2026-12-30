@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Caribbean Venture</title>
-<meta name="claude:search" content="A ten-year Caribbean small-business simulation game played in Eastern Caribbean dollars. You set your starting capital and qualifications, receive a business, then make twelve-plus clickable management decisions with execution parameters each year and read a full annual report with profit and loss, balance sheet, emergencies, PR score and management assessment. Similar to a business tycoon or management sim, styled like a clean chat transcript.">
+<title>Founder’s Gauntlet</title>
+<meta name="claude:search" content="Founder’s Gauntlet: a ten-year small-business simulation game set in the Caribbean and around the world, played in Eastern Caribbean dollars. You set your starting capital and qualifications, receive a business, then make twelve-plus clickable management decisions with execution parameters each year and read a full annual report with profit and loss, balance sheet, emergencies, PR score and management assessment. Similar to a business tycoon or management sim, styled like a clean chat transcript.">
 <meta name="theme-color" content="#0f2f4d">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Founder’s Gauntlet">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1851,7 +1852,7 @@ function valuation(){
 }
 
 /* ================= state ================= */
-const APP_NAME='Caribbean Venture';
+const APP_NAME='Founder\u2019s Gauntlet';
 const SAVE='cv-save-v1';
 async function exportSave(){if(!G)return;const json=JSON.stringify({app:'cv',v:1,saved:new Date().toISOString(),game:G}),fn=(G.cfg.name||'game').replace(/[^a-z0-9]+/gi,'-')+'-year-'+Math.min(G.year,10)+'.json';
  if(window.top!==window.self&&window.claude&&window.claude.use){try{const dl=await window.claude.use('downloads');if(dl){await dl.save({filename:fn,data:json});return}}catch(e){if(e&&e.code==='declined')return;if(e&&e.code==='host_unavailable'){alert('This app cannot save files here. Open the game in a browser or on a computer to save it.');return}}}
