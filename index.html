@@ -444,6 +444,7 @@ body.broke .hs.cashp{border-color:var(--r)}
 .mx-q{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.mx-q .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.mx-q .chip:disabled{opacity:.35}
 .mx-act{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 @media(max-width:700px){.mixer{grid-template-columns:1fr}}
+.evcat.city{color:#2f80c4}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -2242,6 +2243,157 @@ function mixerHTML(){const m=setup.mix,rc=mxResolve(m),B=mixAdd(rc),H=[...HB()].
 function mixerShow(){const el=$('#mixer');if(!el)return;if(setup.biz!=='mix'){el.hidden=true;el.innerHTML='';return}el.hidden=false;el.innerHTML=mixerHTML()}
 
 function mxNew(){return{b:'any',l:'any',m:'any',q:'any',s:1+Math.floor(Math.random()*1e9)}}
+/* ===== city events: each fires only for a business based in that city ===== */
+const CEV=[
+ // Eastern Caribbean
+ ['grd',.18,[3,4,5],{n:'Sargassum blankets Grand Anse',ic:'down',dem:.93,demN:3,c:'Fewer beach visitors for three months',d:'Mats of rotting seaweed piled up on the beaches and the smell kept visitors away.'}],
+ ['grd',.15,[7],{n:'Spicemas brings the diaspora home',ic:'up',k:'good',dem:1.1,demN:2,c:'Demand up for two months',d:'Thousands of Grenadians flew home for carnival and spent freely.'}],
+ ['lca',.15,[4],{n:'Jazz weekend packs the island',ic:'up',k:'good',dem:1.1,demN:2,c:'Demand up · +1 PR',pr:1,d:'Festival visitors filled every hotel room from Rodney Bay to Soufrière.'}],
+ ['lca',.14,[8,9],{n:'Landslide closes the west-coast road',ic:'storm',cap:.88,capN:2,c:'Deliveries and staff delayed',off:1,d:'Heavy rain brought down a hillside and the detour added two hours to every trip.'}],
+ ['svg',.16,[2,3],{n:'La Soufrière rumbles',ic:'alert',dem:.9,demN:2,c:'Visitors cancel',d:'Seismic activity at the volcano made headlines abroad and bookings dropped.'}],
+ ['svg',.15,[5,6],{n:'Vincy Mas season',ic:'up',k:'good',dem:1.08,demN:2,c:'Demand up for two months',d:'Carnival brought crowds and late-night spending to Kingstown.'}],
+ ['dma',.16,[4,5],{n:'New eco-lodges bring visitors',ic:'up',k:'good',dem:1.08,demN:4,c:'Steady rise in visitors',d:'Two new eco-resorts opened and nature tourists started arriving year-round.'}],
+ ['dma',.15,[8,9],{n:'River floods cut a village road',ic:'storm',loss:[800,2500],cap:.9,off:1,d:'Flash floods washed out a bridge and you paid to reroute deliveries.'}],
+ ['atg',.16,[3],{n:'Sailing Week fills English Harbour',ic:'up',k:'good',dem:1.1,demN:2,c:'Demand up for two months',d:'Hundreds of yachts and their crews arrived for the regatta.'}],
+ ['atg',.15,[6,7],{n:'Desalination plant breaks down',ic:'alert',loss:[600,2000],cap:.92,off:1,d:'Water was trucked in at a premium while the plant was repaired.'}],
+ ['kna',.16,[5],{n:'Music festival sells out',ic:'up',k:'good',dem:1.1,demN:2,c:'Demand up · +1 PR',pr:1,d:'Three nights of concerts filled Basseterre with visitors.'}],
+ ['kna',.14,[2,9],{n:'Citizenship-scheme slowdown',ic:'down',dem:.93,demN:4,c:'Local spending eases',d:'Applications under the passport programme fell and construction slowed across the island.'}],
+ ['aia',.15,[0,1],{n:'Celebrity wedding puts Anguilla in the news',ic:'star',k:'good',dem:1.12,demN:3,pr:2,c:'Bookings rise · +2 PR',d:'Photos from a famous couple’s beach wedding went around the world.'}],
+ ['aia',.15,[4,8],{n:'Ferry from St Martin cut back',ic:'ship',dem:.92,demN:3,c:'Fewer day visitors',d:'The ferry operator dropped half its sailings for the low season.'}],
+ ['msr',.15,[3,9],{n:'Volcano observatory raises the alert level',ic:'alert',dem:.9,demN:2,c:'Visitors stay away',d:'Ash venting at the Soufrière Hills prompted travel advisories.'}],
+ ['msr',.15,[2],{n:'St Patrick’s week draws a crowd',ic:'up',k:'good',dem:1.1,demN:1,c:'A busy week',d:'Montserrat’s Irish heritage festival brought visitors from across the region.'}],
+ ['bvi',.16,[0,2],{n:'Charter fleet season is a record',ic:'up',k:'good',dem:1.1,demN:3,c:'Demand up for three months',d:'Yacht charter companies reported their best bookings in years.'}],
+ ['bvi',.14,[5,10],{n:'Inter-island ferry strike',ic:'people',cap:.9,capN:1,off:1,c:'Staff and supplies stuck',d:'Ferry crews walked out over pay and nothing moved between the islands for a week.'}],
+ ['brb',.16,[7],{n:'Crop Over takes over the island',ic:'up',k:'good',dem:1.1,demN:1,c:'A huge month',d:'Kadooment Day crowds and returning Bajans spent heavily for weeks.'}],
+ ['brb',.14,[3,9],{n:'Supermarket price war',ic:'down',shock:.04,shockN:3,c:'Margins squeezed',d:'Big importers cut prices and customers expected the same from you.'}],
+ ['tto',.17,[1],{n:'Carnival season in Port of Spain',ic:'up',k:'good',dem:1.12,demN:2,c:'Demand up for two months',d:'Fetes, band launches and the road march brought the country out to spend.'}],
+ ['tto',.15,[4,9],{n:'Foreign-exchange shortage',ic:'money',shock:.07,shockN:4,c:'Imports cost more',d:'Banks rationed US dollars and you paid a premium to import supplies.'}],
+ // North America
+ ['nyc',.16,[0,1],{n:'Subway disruption for months',ic:'down',dem:.93,demN:3,off:1,c:'Fewer customers can reach you',d:'Track repairs closed your nearest station on weekends.'}],
+ ['nyc',.15,[9],{n:'Marathon route passes your door',ic:'up',k:'good',dem:1.08,demN:1,c:'A busy month',d:'Thousands of runners and spectators lined the street outside.'}],
+ ['mia',.16,[11],{n:'Art Basel week',ic:'star',k:'good',dem:1.12,demN:1,pr:1,c:'Demand up · +1 PR',d:'Collectors and celebrities filled the city for the art fair.'}],
+ ['mia',.15,[5,6],{n:'King tides flood the street',ic:'storm',loss:[1500,4500],claim:'prop',off:1,d:'Seawater bubbled up through the drains on sunny days and soaked your stock.'}],
+ ['atl',.16,[2,8],{n:'A blockbuster films on your block',ic:'star',k:'good',dem:1.08,demN:2,pr:2,c:'Crowds come to watch · +2 PR',d:'A film crew shut the street for a week and the location became a tourist spot.'}],
+ ['atl',.14,[6,7],{n:'Heat advisory for weeks',ic:'down',dem:.93,demN:2,off:1,c:'Fewer people out and about',d:'Temperatures topped 38°C and customers stayed indoors.'}],
+ ['aus',.16,[2],{n:'The big tech and music festival arrives',ic:'up',k:'good',dem:1.12,demN:1,c:'A huge month',d:'Hundreds of thousands of visitors came for a week of talks and gigs.'}],
+ ['aus',.15,[1],{n:'Winter storm freezes the power grid',ic:'power',loss:[1500,4500],cap:.85,capN:1,d:'An ice storm knocked out power for four days and burst your pipes.'}],
+ ['den',.16,[0,1],{n:'Ski traffic jams the mountain roads',ic:'down',dem:.95,demN:2,c:'Weekend trade slows',d:'Locals left for the mountains every weekend and the city emptied out.'}],
+ ['den',.15,[3,4],{n:'Spring blizzard closes the city',ic:'storm',cap:.85,capN:1,loss:[800,2500],d:'Sixty centimetres of snow fell in a day and you lost two days of trade.'}],
+ ['hnl',.16,[6,7],{n:'Summer visitor numbers hit a record',ic:'up',k:'good',dem:1.1,demN:2,c:'Demand up for two months',d:'Flights from the mainland and Asia were full all summer.'}],
+ ['hnl',.15,[0,10],{n:'Shipping costs to Hawaii jump',ic:'ship',shock:.07,shockN:4,c:'+7% costs',d:'Freight rates from the mainland rose, and nearly everything comes by ship.'}],
+ ['tor',.16,[7],{n:'Caribbean carnival weekend',ic:'up',k:'good',dem:1.08,demN:1,c:'A busy month',d:'More than a million people came downtown for the parade.'}],
+ ['tor',.15,[0,1],{n:'Deep freeze keeps customers home',ic:'storm',dem:.92,demN:2,off:1,c:'Fewer customers',d:'Weeks of −20°C weather kept people indoors.'}],
+ ['van',.16,[6,7],{n:'Wildfire smoke hangs over the city',ic:'fire',dem:.92,demN:2,off:1,c:'Fewer people out',d:'Smoke from interior fires made the air unhealthy for weeks.'}],
+ ['van',.15,[4,5],{n:'Cruise season starts strongly',ic:'ship',k:'good',dem:1.08,demN:3,c:'More visitors',d:'Alaska-bound cruise ships brought thousands of passengers a week.'}],
+ // Latin America
+ ['cun',.16,[3,4,5],{n:'Sargassum hits the Riviera Maya',ic:'down',dem:.92,demN:3,c:'Beach visitors fall',d:'Record seaweed piled up on the beaches and tour operators cancelled trips.'}],
+ ['cun',.15,[1,2],{n:'Spring break crowds arrive',ic:'up',k:'good',dem:1.1,demN:2,c:'Demand up for two months',d:'Students from the US filled the Hotel Zone.'}],
+ ['mex',.16,[8],{n:'Earthquake drill turns real',ic:'alert',loss:[1000,3500],claim:'prop',cap:.9,capN:1,d:'A strong quake cracked walls across the city and your premises needed repairs.'}],
+ ['mex',.15,[10],{n:'Day of the Dead brings visitors',ic:'up',k:'good',dem:1.1,demN:1,c:'A busy month',d:'Parades and altars drew tourists from around the world.'}],
+ ['mty',.16,[3,9],{n:'Nearshoring factory boom',ic:'up',k:'good',dem:1.08,demN:4,c:'Steady demand growth',d:'New factories opened near the US border and brought thousands of jobs.'}],
+ ['mty',.15,[2,3],{n:'Water rationing',ic:'alert',cap:.9,capN:2,off:1,c:'Supply cut for hours a day',d:'The dams ran low and the city cut water supply every afternoon.'}],
+ ['med',.16,[7],{n:'Flower festival fills the city',ic:'up',k:'good',dem:1.1,demN:1,c:'A busy month',d:'Parades of flower-growers brought visitors from across Colombia.'}],
+ ['med',.15,[3,9],{n:'Digital nomads push up rents',ic:'down',shock:.05,shockN:6,c:'Running costs up',d:'Short-term lets pushed commercial rents in El Poblado higher.'}],
+ ['lim',.16,[5,6],{n:'Winter fog cuts footfall',ic:'down',dem:.95,demN:2,off:1,c:'Quieter months',d:'Weeks of grey garúa mist kept people indoors.'}],
+ ['lim',.15,[8],{n:'Food festival puts Lima on the map',ic:'star',k:'good',dem:1.1,demN:1,pr:1,c:'Demand up · +1 PR',d:'A huge gastronomy fair drew food lovers from across the continent.'}],
+ ['rio',.17,[1],{n:'Carnival in Rio',ic:'up',k:'good',dem:1.12,demN:1,c:'A record month',d:'Samba parades and street parties brought millions of revellers.'}],
+ ['rio',.15,[4,9],{n:'Shoot-out closes the neighbourhood',ic:'alert',cap:.85,capN:1,off:1,c:'Closed for days',d:'Police operations nearby shut shops and schools for three days.'}],
+ ['sao',.16,[0,1],{n:'Summer floods swamp the streets',ic:'storm',loss:[1000,3500],claim:'prop',off:1,d:'A tropical downpour flooded your street and your premises.'}],
+ ['sao',.15,[5],{n:'Pride parade crowds',ic:'up',k:'good',dem:1.08,demN:1,c:'A busy month',d:'Millions joined one of the world’s biggest Pride parades.'}],
+ ['bue',.17,[2,8],{n:'Inflation jumps again',ic:'money',shock:.09,shockN:4,c:'+9% costs for four months',d:'Prices rose every week and suppliers changed their lists daily.'}],
+ ['bue',.15,[0,1],{n:'Tourists flock to a cheap Buenos Aires',ic:'up',k:'good',dem:1.1,demN:3,c:'Foreign spending up',d:'A weak peso made the city a bargain for visitors.'}],
+ ['scl',.16,[6,7],{n:'Smog alert',ic:'down',dem:.95,demN:1,off:1,c:'Restrictions on cars',d:'Winter pollution triggered driving bans and people stayed home.'}],
+ ['scl',.15,[2,9],{n:'Earthquake shakes the shelves',ic:'alert',loss:[800,2500],claim:'prop',d:'A magnitude 6.5 tremor broke stock and equipment.'}],
+ // Europe
+ ['lon',.16,[2,8],{n:'Tube strike',ic:'people',dem:.93,demN:1,cap:.92,capN:1,off:1,c:'Staff late, customers stay home',d:'Underground workers walked out and the city ground to a halt.'}],
+ ['lon',.15,[7],{n:'Notting Hill Carnival weekend',ic:'up',k:'good',dem:1.08,demN:1,c:'A busy month',d:'Two million people came to west London for the carnival.'}],
+ ['dub',.16,[2],{n:'St Patrick’s week',ic:'up',k:'good',dem:1.1,demN:1,c:'A busy month',d:'Visitors packed the city for the parade.'}],
+ ['dub',.15,[0,9],{n:'Housing crisis drives staff away',ic:'people',cap:.9,capN:3,c:'Hard to keep staff',d:'Two of your team moved abroad because they could not afford rent.'}],
+ ['par',.16,[2,11],{n:'Nationwide strike',ic:'people',dem:.92,demN:1,cap:.92,capN:1,off:1,c:'Transport stopped',d:'Unions shut down trains and metros over pension reforms.'}],
+ ['par',.15,[5,8],{n:'Fashion week',ic:'star',k:'good',dem:1.08,demN:1,pr:1,c:'Demand up · +1 PR',d:'Buyers, models and journalists filled the city.'}],
+ ['lyo',.16,[11],{n:'Festival of Lights',ic:'up',k:'good',dem:1.12,demN:1,c:'A record month',d:'Two million visitors came to see the city lit up.'}],
+ ['lyo',.15,[6,7],{n:'August shutdown',ic:'down',dem:.88,demN:1,c:'The city empties',d:'Everyone went on holiday and the city emptied out.'}],
+ ['ber',.16,[1,8],{n:'Rent cap ruling raises your lease',ic:'money',loss:[1000,3000],d:'A court ruling let your landlord raise the rent and charge back-rent.'}],
+ ['ber',.15,[4],{n:'Carnival of Cultures in Kreuzberg',ic:'up',k:'good',dem:1.08,demN:1,c:'A busy month',d:'A million people joined the street parade.'}],
+ ['ams',.16,[3],{n:'King’s Day turns the city orange',ic:'up',k:'good',dem:1.1,demN:1,c:'A huge day',d:'The whole city became a street market and party.'}],
+ ['ams',.15,[2,9],{n:'City limits tourist rentals',ic:'scale',dem:.95,demN:4,c:'Fewer visitors',d:'New rules capped holiday lets and cut visitor numbers.'}],
+ ['lis',.16,[5],{n:'Santo António fills the streets',ic:'up',k:'good',dem:1.1,demN:1,c:'A busy month',d:'Grilled sardines and street parties filled every alley in Alfama.'}],
+ ['lis',.15,[3,9],{n:'Golden visa rush pushes up rents',ic:'down',shock:.05,shockN:6,c:'Running costs up',d:'Foreign buyers drove commercial rents higher.'}],
+ ['bcn',.16,[6,7],{n:'Anti-tourism protests',ic:'people',dem:.93,demN:2,pr:-1,c:'Visitors wary · −1 PR',d:'Residents sprayed tourists with water pistols and the story went viral.'}],
+ ['bcn',.15,[1],{n:'Mobile tech congress',ic:'up',k:'good',dem:1.1,demN:1,c:'A busy month',d:'A hundred thousand delegates filled the hotels.'}],
+ ['rom',.16,[0,3],{n:'Jubilee year pilgrims',ic:'up',k:'good',dem:1.1,demN:3,c:'Demand up for three months',d:'Millions of pilgrims arrived for a Holy Year.'}],
+ ['rom',.15,[6,7],{n:'Taxi and transport strike',ic:'people',dem:.94,demN:1,off:1,c:'Visitors struggle to get around',d:'Buses and taxis stopped for a day of protests.'}],
+ ['pra',.16,[11],{n:'Christmas markets',ic:'up',k:'good',dem:1.1,demN:1,c:'A busy month',d:'Old Town Square filled with stalls and tourists.'}],
+ ['pra',.15,[1,10],{n:'Stag parties banned from the centre',ic:'scale',dem:.95,demN:3,c:'Fewer party tourists',d:'The city cracked down on pub crawls and late-night tours.'}],
+ ['bud',.16,[7],{n:'The big island festival',ic:'up',k:'good',dem:1.1,demN:1,c:'A busy month',d:'Four hundred thousand fans came for a week of music on the Danube.'}],
+ ['bud',.15,[2,9],{n:'Forint slides',ic:'money',shock:.06,shockN:4,c:'Imports cost more',d:'The currency fell and imported supplies became more expensive.'}],
+ ['sto',.16,[11,0],{n:'Dark winter slows trade',ic:'down',dem:.95,demN:2,off:1,c:'Quieter months',d:'Six hours of daylight kept people at home.'}],
+ ['sto',.15,[5],{n:'Midsummer exodus',ic:'down',dem:.92,demN:1,c:'The city empties',d:'Everyone left for their summer cottages.'}],
+ ['hel',.16,[0,1],{n:'Frozen harbour delays freight',ic:'ship',shock:.05,shockN:2,c:'Supplies cost more',d:'Icebreakers struggled and freight from Germany ran late.'}],
+ ['hel',.15,[4],{n:'Startup conference brings investors',ic:'up',k:'good',dem:1.08,demN:1,c:'A busy month',d:'Thousands of founders and investors filled the city.'}],
+ ['rey',.16,[1,10],{n:'Volcanic eruption on the peninsula',ic:'fire',dem:.92,demN:2,c:'Some visitors cancel',d:'Lava flowed near the airport road and some flights were cancelled.'}],
+ ['rey',.15,[8,9],{n:'Northern lights season starts early',ic:'up',k:'good',dem:1.08,demN:2,c:'More visitors',d:'Strong solar activity made the aurora a global news story.'}],
+ ['ist',.17,[2,8],{n:'Lira falls sharply',ic:'money',shock:.09,shockN:4,c:'+9% costs for four months',d:'The currency lost a fifth of its value and suppliers raised prices.'}],
+ ['ist',.15,[5,6],{n:'Tourists return in record numbers',ic:'up',k:'good',dem:1.1,demN:2,c:'Demand up for two months',d:'A cheap lira made Istanbul a bargain for visitors.'}],
+ // Africa and Middle East
+ ['los',.17,[5,6,7],{n:'Flooding on the island',ic:'storm',loss:[600,2000],cap:.88,capN:2,off:1,d:'Rainy-season floods cut off roads around your premises.'}],
+ ['los',.15,[2,9],{n:'Naira devalued',ic:'money',shock:.1,shockN:4,c:'+10% costs',d:'The currency lost value overnight and imported supplies cost much more.'}],
+ ['acc',.16,[11],{n:'December homecoming',ic:'up',k:'good',dem:1.12,demN:1,c:'A record month',d:'The diaspora flew home for festivals and weddings.'}],
+ ['acc',.15,[2,9],{n:'Rolling blackouts return',ic:'power',cap:.88,capN:2,loss:[400,1500],d:'Power was off for 12 hours a day and diesel for the generator was expensive.'}],
+ ['nbo',.16,[5,6],{n:'Fuel price protests',ic:'people',dem:.92,demN:1,off:1,c:'Streets closed',d:'Protests over fuel prices shut the city centre.'}],
+ ['nbo',.15,[0,6],{n:'Safari season brings visitors',ic:'up',k:'good',dem:1.08,demN:2,c:'More visitors',d:'The great migration drew tourists through the city.'}],
+ ['nai',.16,[3,4],{n:'Lake level rises',ic:'storm',loss:[800,2500],cap:.9,capN:2,d:'Lake Naivasha rose and flooded the lakeside road and some land.'}],
+ ['nai',.15,[1],{n:'Valentine’s demand surges',ic:'up',k:'good',dem:1.1,demN:1,c:'A busy month',d:'European buyers ordered more than ever.'}],
+ ['znz',.16,[3,4],{n:'Long rains wash out the season',ic:'storm',dem:.9,demN:2,c:'Visitors stay away',d:'Heavy rains closed beach hotels until June.'}],
+ ['znz',.15,[6,7],{n:'European holiday season',ic:'up',k:'good',dem:1.1,demN:2,c:'Demand up for two months',d:'Charter flights from Europe were full.'}],
+ ['cpt',.17,[0,10],{n:'Load-shedding returns',ic:'power',cap:.9,capN:2,loss:[500,1500],d:'Scheduled power cuts ran for hours every day.'}],
+ ['cpt',.15,[11,0],{n:'Summer season is a record',ic:'up',k:'good',dem:1.1,demN:2,c:'Demand up for two months',d:'European visitors filled the city.'}],
+ ['jnb',.16,[3,8],{n:'Water outage for a week',ic:'alert',cap:.88,capN:1,off:1,c:'Closed for days',d:'A pump station failed and taps ran dry across the suburbs.'}],
+ ['jnb',.15,[9],{n:'Arts festival in Maboneng',ic:'up',k:'good',dem:1.08,demN:1,c:'A busy month',d:'Galleries and street parties drew crowds to the neighbourhood.'}],
+ ['cai',.16,[2,8],{n:'Pound devaluation',ic:'money',shock:.09,shockN:4,c:'+9% costs',d:'The currency was devalued and import prices jumped.'}],
+ ['cai',.15,[10,11],{n:'New museum draws tourists',ic:'up',k:'good',dem:1.1,demN:3,c:'More visitors',d:'A huge new museum near the pyramids brought a wave of visitors.'}],
+ ['rak',.16,[2,3],{n:'Ramadan changes the rhythm',ic:'down',dem:.93,demN:1,c:'Quiet days, busy nights',d:'Daytime trade fell and everything moved to the evening.'}],
+ ['rak',.15,[8,9],{n:'Earthquake damage in the old city',ic:'alert',loss:[600,2000],claim:'prop',d:'Tremors cracked walls in the Medina and some visitors cancelled.'}],
+ ['dxb',.16,[3],{n:'Record rainstorm floods the city',ic:'storm',loss:[1500,5000],claim:'prop',cap:.85,capN:1,d:'A year’s rain fell in a day and flooded roads and buildings.'}],
+ ['dxb',.15,[11,0],{n:'Winter tourist season',ic:'up',k:'good',dem:1.1,demN:2,c:'Demand up for two months',d:'Europeans escaping the cold filled the hotels.'}],
+ // Asia and Pacific
+ ['bom',.17,[6,7],{n:'Monsoon floods the city',ic:'storm',loss:[500,1500],cap:.88,capN:1,off:1,d:'Trains stopped and your street was under water for two days.'}],
+ ['bom',.15,[8],{n:'Ganesh festival crowds',ic:'up',k:'good',dem:1.1,demN:1,c:'A busy month',d:'Ten days of processions filled the streets.'}],
+ ['blr',.16,[1,9],{n:'Tech hiring freeze',ic:'down',dem:.93,demN:4,c:'Local spending eases',d:'Big tech firms froze hiring and young professionals cut back.'}],
+ ['blr',.15,[2,3],{n:'Water crisis',ic:'alert',cap:.9,capN:2,shock:.03,c:'Water tankers cost more',d:'Borewells dried up and you paid for water tankers.'}],
+ ['bkk',.16,[3],{n:'Songkran water festival',ic:'up',k:'good',dem:1.1,demN:1,c:'A busy month',d:'The whole city joined a three-day water fight.'}],
+ ['bkk',.15,[1,2],{n:'Toxic haze',ic:'down',dem:.93,demN:2,off:1,c:'Fewer people out',d:'Smog from crop burning made the air unhealthy.'}],
+ ['hkt',.16,[4,5],{n:'Monsoon swells close the beaches',ic:'storm',dem:.9,demN:2,c:'Visitors stay away',d:'Red flags flew for weeks as big waves hit the west coast.'}],
+ ['hkt',.15,[11,0],{n:'Peak season arrives',ic:'up',k:'good',dem:1.1,demN:2,c:'Demand up for two months',d:'Europeans and Russians filled the island.'}],
+ ['sgn',.16,[0,1],{n:'Tết holiday shuts the city',ic:'down',dem:.88,demN:1,c:'Quiet for weeks',d:'Workers went home to their villages for the lunar new year.'}],
+ ['sgn',.15,[8,9],{n:'Factory boom brings new customers',ic:'up',k:'good',dem:1.08,demN:4,c:'Steady growth',d:'New factories brought jobs and spending power.'}],
+ ['mnl',.16,[6,7],{n:'Floods close the roads',ic:'storm',cap:.88,capN:1,off:1,c:'Staff cannot reach you',d:'Monsoon floods left your district under water.'}],
+ ['mnl',.15,[11],{n:'The long Christmas season',ic:'up',k:'good',dem:1.1,demN:1,c:'A busy month',d:'Spending peaked as overseas workers sent money home.'}],
+ ['dps',.16,[1,9],{n:'Bali introduces a tourist tax',ic:'scale',dem:.95,demN:3,c:'Fewer budget visitors',d:'A new fee on arrivals put off some backpackers.'}],
+ ['dps',.15,[2],{n:'Day of Silence',ic:'down',cap:.85,capN:1,c:'Island closed for a day',d:'Nyepi shut the whole island: no lights, no travel, no trade.'}],
+ ['kul',.16,[8,9],{n:'Haze from forest fires',ic:'fire',dem:.93,demN:2,off:1,c:'Fewer people out',d:'Smoke from fires in Sumatra choked the city.'}],
+ ['kul',.15,[2,3],{n:'Hari Raya season',ic:'up',k:'good',dem:1.08,demN:1,c:'A busy month',d:'Shoppers spent heavily before the holiday.'}],
+ ['sin',.16,[8],{n:'Grand Prix weekend',ic:'up',k:'good',dem:1.1,demN:1,c:'A busy month',d:'Racing fans and corporate guests filled the city.'}],
+ ['sin',.15,[0,6],{n:'Rents jump at renewal',ic:'money',loss:[1500,4000],d:'Your landlord raised rent sharply when your lease came up.'}],
+ ['hkg',.16,[1,9],{n:'Shoppers head across the border',ic:'down',dem:.92,demN:4,c:'Local spending falls',d:'Residents started shopping in Shenzhen where everything is cheaper.'}],
+ ['hkg',.15,[3],{n:'Art fair week',ic:'star',k:'good',dem:1.08,demN:1,c:'A busy month',d:'Collectors from across Asia came for the big art fair.'}],
+ ['tpe',.16,[3,9],{n:'Earthquake rattles the city',ic:'alert',loss:[800,2500],claim:'prop',d:'A strong quake shook the island and damaged equipment.'}],
+ ['tpe',.15,[0,1],{n:'Lunar new year rush',ic:'up',k:'good',dem:1.1,demN:1,c:'A busy month',d:'Everyone shopped before the long holiday.'}],
+ ['sel',.16,[6,7],{n:'Monsoon rains flood the basements',ic:'storm',loss:[1000,3000],claim:'prop',off:1,d:'Record rainfall flooded semi-basement shops across the city.'}],
+ ['sel',.15,[3,9],{n:'K-pop fans flood into the city',ic:'star',k:'good',dem:1.1,demN:2,pr:1,c:'Demand up · +1 PR',d:'A world tour finale brought fans from across Asia.'}],
+ ['tyo',.16,[3],{n:'Cherry-blossom season',ic:'up',k:'good',dem:1.1,demN:1,c:'A record month',d:'Tourists and locals packed the parks and streets.'}],
+ ['tyo',.15,[1,9],{n:'Yen slides',ic:'money',shock:.07,shockN:4,c:'+7% import costs',d:'A weak yen raised the cost of imported supplies.'}],
+ ['syd',.16,[11],{n:'New Year’s Eve fireworks',ic:'up',k:'good',dem:1.1,demN:1,c:'A record month',d:'A million people came to watch the harbour fireworks.'}],
+ ['syd',.15,[0,1],{n:'Bushfire smoke over the city',ic:'fire',dem:.92,demN:2,off:1,c:'Fewer people out',d:'Smoke from fires outside the city made the air hazardous.'}],
+ ['mel',.16,[10],{n:'Spring racing carnival',ic:'up',k:'good',dem:1.1,demN:1,c:'A busy month',d:'The big horse race filled the city with visitors.'}],
+ ['mel',.15,[5,6],{n:'Rate rises squeeze households',ic:'down',dem:.93,demN:4,c:'Customers cut back',d:'Mortgage repayments rose and households cut spending.'}],
+ ['akl',.16,[0,1],{n:'Cyclone floods the city',ic:'storm',loss:[1500,4500],claim:'prop',cap:.88,capN:1,d:'A summer cyclone flooded streets and homes across the city.'}],
+ ['akl',.15,[2,3],{n:'Big rugby series in town',ic:'up',k:'good',dem:1.08,demN:1,c:'A busy month',d:'Visiting fans filled the bars and hotels.'}]
+];
+const LOCOF=new Map();
+function bizLoc(B){if(!B)return '';if(B.rc)return B.rc.l;if(LOCOF.has(B.id))return LOCOF.get(B.id);const p=String(B.place||'').split(',')[0].trim(),L=LOCS.find(l=>l.place.split(',')[0].trim()===p);LOCOF.set(B.id,L?L.id:'');return L?L.id:''}
+CEV.forEach(([l,p,m,o],i)=>{const L=LOCS.find(x=>x.id===l);if(!L)return;const run=o.loss?lossE(o.loss[0],o.loss[1],o):capE(o);
+ EVENTS['city_'+l+'_'+i]={loc:l,off:o.off,p:()=>p*2,m,run(c,mm){const B=biz();if(o.off&&B.online)return null;const r=run(c,mm);if(r)r.city=l;return r}}});
 Object.assign(EVENTS,{
  results:evB('tutoring',c=>c.q>=68||c.q<55?1.3:0,[7],(c,m)=>{if(c.q>=68){c.dem(m,1.18,5);c.pr+=4;return{ic:'star',k:'good',n:'Strong exam results',c:'Enrolment up · +4 PR',d:'Your students beat the national average in the exams. Parents are recommending you.'}}c.dem(m,.82,5);c.pr-=5;return{ic:'down',k:'bad',n:'Disappointing exam results',c:'Enrolment down · −5 PR',d:'Several students you prepared failed their exams. Parents are talking.'}}),
  tutorquit:evB('tutoring',c=>c.heads>0?.18*(c.pay===2?.5:1):0,[5,8],(c,m)=>EVENTS.quit.run(c,m)),
@@ -2670,7 +2822,7 @@ function simulate(){
   windfall:(m,v)=>{C.wf[m]=(C.wf[m]||0)+v},wf:{},
   issue:newIssue};
  // pick events
- const pool=Object.entries(EVENTS).filter(([id,e])=>!e.b||e.b===B.id||e.b===B.base);
+ const pool=Object.entries(EVENTS).filter(([id,e])=>(!e.b||e.b===B.id||e.b===B.base)&&(!e.loc||e.loc===bizLoc(B)));
  const evs=[];
  shuffle(pool).forEach(([id,e])=>{const p=clamp(e.p(C)*diffM*.75,0,.9);if(evs.length<({Normal:2,Hard:3,Brutal:4}[G.cfg.diff]||3)&&chance(p))evs.push({id,e,m:pick(e.m)})});
  pickSituations(C,G.cfg.diff).forEach(({s,m})=>evs.push({id:s.id,m,e:{run:(c,mm)=>{const r=s.run(c,mm);if(!r)return null;if(r.pr)c.pr+=r.pr;return{ic:r.ic,k:r.k,n:s.n,c:r.c,d:r.d||s.d,les:s.les,cat:SITCAT[s.cat]}}}}));
@@ -3171,7 +3323,7 @@ function reportHTML(R){
  h+=`<h3>2. Operating performance</h3><div class="card"><b>Monthly revenue</b><div class="small">${esc(N)} Year ${R.year}, XCD.${R.lost>1000?' Hatched: orders turned away for lack of capacity.':''}</div><svg class="chart" data-chart="m" data-v="${R.monthly.map(Math.round).join(',')}" aria-label="Monthly revenue chart"></svg></div>
  <div class="scroll"><table class="stack"><thead><tr><th>Revenue channel</th><th class="n">Revenue</th></tr></thead><tbody>${R.byCh.map(([l,v])=>`<tr><td>${esc(l)}</td><td class="n">${acc(v)}</td></tr>`).join('')}<tr class="tot"><td>Total</td><td class="n">${acc(R.rev)}</td></tr></tbody></table></div>${R.lost>1000?`<p class="wrn">You turned away ≈ ${xcd(R.lost)} of demand (${pc(R.lostR,0)}) because capacity ran out.</p>`:''}`;
  h+=`<h3>3. Profit and loss statement</h3><div class="card"><div class="big ${R.net<0?'neg':'pos'}">${sgn(R.net)}</div><b>Year ${R.year} net ${R.net<0?'loss':'profit'}</b><div class="small">${R.net<0?(R.net>-R.rev*.03?'A near break-even result, but not yet sustainable.':'The business is losing money.'):'The business is covering its costs.'}</div>${tbl(R.pl.map(r=>[r[0],r[1],r[2]]),['Income statement','XCD'])}<div class="grid2" style="margin-top:12px"><div><div class="small">Gross margin</div><b>${pc(R.rev?R.gp/R.rev:0)}</b></div><div><div class="small">Net margin</div><b class="${R.net<0?'neg':'pos'}">${pc(R.rev?R.net/R.rev:0,2)}</b></div></div></div>`;
- h+=`<h3>4. Unexpected events</h3>${R.ev.length?R.ev.map(e=>`<div class="ev">${icon(e.ic,e.k)}<div>${e.cat?`<div class="evcat">${esc(e.cat)}</div>`:''}<b>${esc(e.n)}</b><div class="c ${e.k==='good'?'pos':e.k==='warn'?'wrn':'neg'}">${esc(e.c)}</div><div>${esc(e.d)}</div>${e.les?`<div class="les"><i>Lesson: ${esc(e.les)}</i></div>`:''}</div></div>`).join(''):'<p>A quiet year — nothing went seriously wrong. Do not count on that again.</p>'}`;
+ h+=`<h3>4. Unexpected events</h3>${R.ev.length?R.ev.map(e=>`<div class="ev">${icon(e.ic,e.k)}<div>${e.city?`<div class="evcat city">Local news · ${esc(biz().place.split(',')[0])}</div>`:e.cat?`<div class="evcat">${esc(e.cat)}</div>`:''}<b>${esc(e.n)}</b><div class="c ${e.k==='good'?'pos':e.k==='warn'?'wrn':'neg'}">${esc(e.c)}</div><div>${esc(e.d)}</div>${e.les?`<div class="les"><i>Lesson: ${esc(e.les)}</i></div>`:''}</div></div>`).join(''):'<p>A quiet year — nothing went seriously wrong. Do not count on that again.</p>'}`;
  h+=`<h3>5. Public relations and market position</h3><div class="card"><div style="display:flex;justify-content:space-between"><b>PR score</b><span class="eyebrow" style="color:var(--${prD>=0?'g':'r'})">${prD>=0?'Improved':'Declined'}</span></div><div class="big ${prD>=0?'pos':'neg'}">${Math.round(R.pr.to)}/100 <span style="font-size:18px">${prD>=0?'+':'−'}${Math.abs(prD).toFixed(1)} points</span></div><div class="meter"><i style="width:${R.pr.to}%;background:var(--${R.pr.to>=60?'g':R.pr.to>=40?'a':'r'})"></i></div>
  ${tbl(R.pr.ind,['Indicator','Closing position'])}<p class="small" style="margin-top:12px">What moved your PR score</p>${tbl(R.pr.parts.filter(x=>Math.abs(x[1])>=.05).map(([l,v])=>[l,(v>=0?'+':'−')+Math.abs(v).toFixed(1)]),['Driver','Points'])}</div>
  ${R.spR.length?`<b>Sponsorship proposals</b>${tbl(R.spR.map(([n,k,t])=>[n,t]),['Proposal','Outcome'])}`:''}`;
@@ -3295,7 +3447,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='capr'){const v=rToCap(+t.value);$('#cap').value=v;$('#capnote').textContent=capNote(v)}if(t.id==='cap'){const v=+t.value||0;$('#capr').value=capToR(v);$('#capnote').textContent=capNote(v)}});
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='loadin'&&e.target.files[0])importSave(e.target.files[0]);const id=e.target&&e.target.id;if(id==='mx-b'||id==='mx-l'||id==='mx-m'){setup.mix[id.slice(3)]=e.target.value;mixerShow();const f=$('#'+id);if(f)f.focus()}});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window.self){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-window.__cv={get G(){return G},set G(v){G=v},newGame,decisions,simulate,submitYear,renderAll,allDone,valuation,BIZ,INV,bandwidth,plan,mixAdd,mxResolve,mxWhy,mxCount,LOCS,MODELS,QUIRKS,HB};
+window.__cv={get G(){return G},set G(v){G=v},newGame,decisions,simulate,submitYear,renderAll,allDone,valuation,BIZ,INV,bandwidth,plan,bizLoc,EVENTS,mixAdd,mxResolve,mxWhy,mxCount,LOCS,MODELS,QUIRKS,HB};
 }
 </script>
 </body>
