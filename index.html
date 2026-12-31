@@ -35,6 +35,9 @@ h1,h2,h3,h4{line-height:1.2;margin:0}
 .hs{font-size:13px;color:var(--mut);display:flex;flex-direction:column;line-height:1.25}
 .hs b{color:var(--ink);font-size:15px}
 .hb{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 12px;cursor:pointer;font-size:13px;min-height:36px}
+.cursel{display:inline-flex;align-items:center;position:relative;font-weight:600;white-space:nowrap}.cur-v{display:inline-flex;align-items:center;gap:6px;pointer-events:none}.cursel select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}.cursel:has(select:focus-visible){outline:2px solid currentColor;outline-offset:2px}
+@media (max-width:480px){.lg{display:none}.cursel{padding-left:9px;padding-right:9px}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 main{max-width:860px;margin:auto;padding:0 16px}
 .msg{margin:28px 0}
 .who{font-size:13px;color:var(--mut);margin-bottom:6px}
@@ -414,7 +417,7 @@ body.broke .hs.cashp{border-color:var(--r)}
 .rp-st div{background:#0a2233;padding:10px 12px}.rp-st span{display:block;font-size:12px;color:#cfe3ec}.rp-st b{font-family:var(--disp);font-size:16px}.rp-st .neg{color:#ffb0a8}.rp-st .pos{color:#7dffb3}
 .rp-bar{display:flex;gap:12px;align-items:center;padding:12px 16px 6px}.rp-bar input{flex:1;margin:0;max-width:none}.rp-bar span{font-size:13px;color:#cfe3ec;white-space:nowrap}.rp-bar .btn{min-height:44px;padding:10px 20px}
 .rp-ticks{display:flex;gap:4px;padding:0 16px 14px}.rp-ticks i{flex:1;height:5px;border-radius:5px}.rp-ticks i.p{background:#5fe0a0}.rp-ticks i.n{background:#ff7a70}
-@media(max-width:600px){.rp-st{grid-template-columns:repeat(2,1fr)}#hudin .hn{grid-column:span 4!important}#hudin .hb.snd{grid-column:span 2!important;width:auto}}
+@media(max-width:600px){.rp-st{grid-template-columns:repeat(2,1fr)}#hudin .hn{grid-column:span 4!important}#hudin .hb.snd{grid-column:span 2!important;width:auto}#hudin .hb:not(.snd){grid-column:span 2!important;padding:8px 2px}}
 @media (prefers-reduced-motion:reduce){.paper{transform:none}}
 @media(max-width:600px){.rp-ov{position:static;background:#0a2233;padding:12px 16px 4px}.th-top{position:static;padding:10px 14px;background:#0a2233}.th-mo,.th-cash{background:transparent;padding:0}.th-ev{min-height:150px}}
 .coaches{margin:18px 0}.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}
@@ -467,7 +470,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const nice0=x=>{x=Math.max(0,x);if(x<1000)return Math.round(x/50)*50;if(x<10000)return Math.round(x/250)*250;if(x<100000)return Math.round(x/1000)*1000;if(x<1e6)return Math.round(x/5000)*5000;const st=5*Math.pow(10,Math.floor(Math.log10(x))-2);return Math.round(x/st)*st};
 /* round to a tidy figure in the local currency */
-const nice=x=>{const f=G&&G.cfg?CUR().f:1;if(f===1)return Math.max(0,x)<1e6?nice0(x):Math.round(Math.max(0,x)/5000)*5000;return nice0(x*f)/f};
+const nice=x=>{const f=G&&G.cfg?CURLOC().f:1;if(f===1)return Math.max(0,x)<1e6?nice0(x):Math.round(Math.max(0,x)/5000)*5000;return nice0(x*f)/f};
 const n0=x=>Math.abs(Math.round(x)).toLocaleString('en-US');
 /* ===== local currencies: the engine runs in XCD; money is shown in the currency of the business's country.
    Rates are fixed for the game, per US dollar (approximate). ===== */
@@ -475,7 +478,14 @@ const CURS={XCD:['EC$',2.7,'Eastern Caribbean dollars'],USD:['US$',1,'US dollars
 const CURBY={'United States':'USD','Canada':'CAD','Mexico':'MXN','Colombia':'COP','Peru':'PEN','Brazil':'BRL','Argentina':'ARS','Chile':'CLP','United Kingdom':'GBP','Ireland':'EUR','France':'EUR','Germany':'EUR','Netherlands':'EUR','Portugal':'EUR','Spain':'EUR','Italy':'EUR','Finland':'EUR','Czechia':'CZK','Hungary':'HUF','Sweden':'SEK','Iceland':'ISK','Türkiye':'TRY','Nigeria':'NGN','Ghana':'GHS','Kenya':'KES','Tanzania':'TZS','South Africa':'ZAR','Egypt':'EGP','Morocco':'MAD','United Arab Emirates':'AED','India':'INR','Thailand':'THB','Vietnam':'VND','Philippines':'PHP','Indonesia':'IDR','Malaysia':'MYR','Singapore':'SGD','China':'HKD','Taiwan':'TWD','South Korea':'KRW','Japan':'JPY','Australia':'AUD','New Zealand':'NZD','British Virgin Islands':'USD','Barbados':'BBD','Trinidad and Tobago':'TTD'};
 const curOf=B=>B&&(CURBY[B.region]||CURBY[B.place])||'XCD';
 let CURK,CURC;
-function CUR(){const id=G&&G.cfg?G.cfg.biz:'@usd';if(id!==CURK||!CURC){CURK=id;const k=id==='@usd'?'USD':id?curOf(biz()):'XCD',c=CURS[k];CURC={k,sym:c[0],f:c[1]/2.7,usd:c[1],name:c[2],post:!!c[3]}}return CURC}
+const curInfo=k=>{const c=CURS[k];return {k,sym:c[0],f:c[1]/2.7,usd:c[1],name:c[2],post:!!c[3]}};
+/* local currency of the business (used for rounding prices) */
+let CURLK,CURLC;
+function CURLOC(){const id=G&&G.cfg?G.cfg.biz:'@usd';if(id!==CURLK||!CURLC){CURLK=id;CURLC=curInfo(id==='@usd'?'USD':id?curOf(biz()):'XCD')}return CURLC}
+/* display currency: the local one, unless the player picked another in the header */
+function CUR(){const ov=G&&G.cfg&&CURS[G.cfg.cur]?G.cfg.cur:'',id=(G&&G.cfg?G.cfg.biz:'@usd')+'|'+ov;if(id!==CURK||!CURC){CURK=id;CURC=ov?curInfo(ov):CURLOC()}return CURC}
+function curSel(){const L=CURLOC().k,cur=G.cfg.cur&&CURS[G.cfg.cur]?G.cfg.cur:'';const ks=Object.keys(CURS).filter(k=>k!==L).sort((a,b)=>a==='USD'?-1:b==='USD'?1:a==='XCD'?-1:b==='XCD'?1:CURS[a][2].localeCompare(CURS[b][2]));
+ const C=CUR();return `<label class="hb cursel" title="Show money in another currency"><span class="cur-v" aria-hidden="true"><span class="lg">${esc(C.sym.trim())} </span>${C.k}<svg viewBox="0 0 10 6" width="9" height="6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><select id="cursel" aria-label="Currency shown"><option value=""${cur?'':' selected'}>${L} · local</option>${ks.map(k=>`<option value="${k}"${k===cur?' selected':''}>${k} · ${esc(cap1(CURS[k][2]))}</option>`).join('')}</select></label>`}
 const curStr=(C,a)=>C.post?a+' '+C.sym:C.sym+a;
 const money=(x,full)=>{const C=CUR(),v=x*C.f,a=Math.abs(v),neg=Math.round(v)<0;const t=!full&&a>=1e9?(a/1e9).toFixed(2)+' bn':!full&&a>=1e7?(a/1e6).toFixed(1)+' M':Math.round(a).toLocaleString('en-US');return (neg?'−':'')+curStr(C,t)};
 const moneyK=x=>{const C=CUR(),a=Math.abs(x*C.f);return curStr(C,a>=1e9?(a/1e9).toFixed(1)+'bn':a>=1e6?(a/1e6).toFixed(1)+'M':a>=1e3?Math.round(a/1e3)+'k':Math.round(a))};
@@ -3248,7 +3258,7 @@ function hud(){
  if(!G||G.phase==='title'){$('#hud').hidden=true;return}
  const F=G.fin,M=G.mk;$('#hud').hidden=false;
  $('#hudin').innerHTML=`<span class="hn"><span class="logo" aria-hidden="true"></span>${esc(G.cfg.name)}</span>
- <span class="hs"><i>Year</i><b>${Math.min(G.year,10)}<small>/10</small></b></span><span class="hs ${F.cash<0?'bad':''}"><i>Cash</i><b class="${F.cash<0?'neg':''}">${xcd(F.cash)}</b></span><span class="hs"><i>Debt</i><b>${xcd(debt())}</b></span><span class="hs"><i>PR</i><b class="${M.pr>=60?'pos':M.pr<40?'neg':''}">${Math.round(M.pr)}</b><span class="prm8"><s style="width:${Math.round(M.pr)}%"></s></span></span>${sndBtn()}<button class="hb" id="savef" type="button" title="Download your game to a file">Save file</button><button class="hb" id="restart" type="button">New game</button>`;
+ <span class="hs"><i>Year</i><b>${Math.min(G.year,10)}<small>/10</small></b></span><span class="hs ${F.cash<0?'bad':''}"><i>Cash</i><b class="${F.cash<0?'neg':''}">${xcd(F.cash)}</b></span><span class="hs"><i>Debt</i><b>${xcd(debt())}</b></span><span class="hs"><i>PR</i><b class="${M.pr>=60?'pos':M.pr<40?'neg':''}">${Math.round(M.pr)}</b><span class="prm8"><s style="width:${Math.round(M.pr)}%"></s></span></span>${sndBtn()}${curSel()}<button class="hb" id="savef" type="button" title="Download your game to a file" aria-label="Save file">Save<span class="lg"> file</span></button><button class="hb" id="restart" type="button" aria-label="New game">New<span class="lg"> game</span></button>`;
 }
 
 function setHudH(){const h=$('#hud');if(h&&!h.hidden)document.documentElement.style.setProperty('--hudh',h.offsetHeight+'px')}
@@ -3512,7 +3522,7 @@ function start(data){
 window.claude?.hot?.snapshot?.(()=>G);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='capr'){const v=rToCap(+t.value);$('#cap').value=Math.round(v/2.7/500)*500;$('#capnote').textContent=capNote(v)}if(t.id==='cap'){const v=(+t.value||0)*2.7;$('#capr').value=capToR(v);$('#capnote').textContent=capNote(v)}});
-document.addEventListener('change',e=>{if(e.target&&e.target.id==='loadin'&&e.target.files[0])importSave(e.target.files[0]);const id=e.target&&e.target.id;if(id==='mx-b'||id==='mx-l'||id==='mx-m'){setup.mix[id.slice(3)]=e.target.value;mixerShow();const f=$('#'+id);if(f)f.focus()}});
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='cursel'&&G){const v=e.target.value;if(v)G.cfg.cur=v;else delete G.cfg.cur;CURC=null;save();const y=scrollY;renderAll();requestAnimationFrame(()=>{scrollTo(0,y);const f=document.getElementById('cursel');if(f)f.focus()});return}if(e.target&&e.target.id==='loadin'&&e.target.files[0])importSave(e.target.files[0]);const id=e.target&&e.target.id;if(id==='mx-b'||id==='mx-l'||id==='mx-m'){setup.mix[id.slice(3)]=e.target.value;mixerShow();const f=$('#'+id);if(f)f.focus()}});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window.self){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 window.__scene=scene;window.__cv={get G(){return G},set G(v){G=v},newGame,decisions,simulate,submitYear,renderAll,allDone,valuation,BIZ,INV,bandwidth,plan,bizLoc,EVENTS,playYear,mixAdd,mxResolve,mxWhy,mxCount,LOCS,MODELS,QUIRKS,HB};
 }
