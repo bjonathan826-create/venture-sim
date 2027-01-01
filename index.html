@@ -2004,6 +2004,9 @@ function pickScen(ys){const B=biz(),M=G.mk,F=G.fin,y=G.year,ref=refRev(),h=lastH
 }
 
 /* ===== capacity: what the business can serve in a year, in sales value ===== */
+/* technology and facility investment build lasting levels (0–1) that wear out over time */
+const lvlOf=(stock,ref)=>1-Math.exp(-(stock||0)/Math.max(1,ref*.06));
+const TFX={t:l=>`staff output +${Math.round(15*l)}%, waste −${Math.round(35*l)}%, quality +${(3*l).toFixed(1)}, marketing results +${Math.round(8*l)}%`,f:l=>`customers accept ${Math.round(8*l)}% higher prices, quality +${(5*l).toFixed(1)}, walk-in customers won ${Math.round(10*l)}% faster, PR +${(2*l).toFixed(1)}/yr`};
 function capNow(){const B=biz(),M=G.mk,ci=M.capI||{},k=1.5*B.turn*(has('equipment')?.85:1)*1.1;
  const perOps=ci.perOps||B.fte*1.1,own=ci.own??(B.fte*.35*1.1);
  const eq=1.5*(B.baseCap*(M.isl?1.6:1)+M.cu*B.turn*(has('equipment')?.85:1))*1.1;
@@ -2021,7 +2024,7 @@ function decisions(){
  // 2 capital
  const pcts=[.1,.25,.4,.55,.75],nm=y===1?['ultra-lean launch','conservative launch','balanced launch','aggressive launch','all-in launch']:['preserve cash','modest improvements','targeted expansion','aggressive investment','major expansion'];
  const st=B.start,mand=st.licence+st.brand+(sk('law')?0:st.legal)+st.dep;
- D.push({id:'capital',t:y===1?'Initial capital allocation':'Capital allocation',ctx:y===1?`How much of your ${xcd(cash)} should be committed to setup? Mandatory start-up items (licences, branding, legal, deposits) cost ≈ ${xcd(mand)} and come out first; the rest buys ${B.asset}. Unspent capital stays as working capital.`:`Investment in ${B.asset} this year. Opening cash: ${xcd(cash)}. Each unit of currency spent on equipment supports roughly ${B.turn} in annual sales.`,
+ D.push({id:'capital',t:y===1?'Initial capital allocation':'Capital allocation',ctx:y===1?`How much of your ${xcd(cash)} should be committed to setup? Mandatory start-up items (licences, branding, legal, deposits) cost ≈ ${xcd(mand)} and come out first; the rest buys ${B.asset}. Unspent capital stays as working capital.`:`Investment in ${B.asset} this year. Opening cash: ${xcd(cash)}. Each unit of currency spent on equipment supports roughly ${B.turn} in annual sales. Technology level ${Math.round(lvlOf(M.tech,ref)*100)}%, facilities level ${Math.round(lvlOf(M.fac,ref)*100)}%: both build up from past spending and wear out slowly.`,
   opts:(()=>{const CN=capNow(),o=pcts.map((p,i)=>{const a=nice(cash*p),eqA=y===1?Math.max(0,a-mand):a;return{l:xcd(a)+' — '+nm[i],sub:eqA>0?'≈ +'+xcd(eqA*CN.k)+' a year of equipment capacity':'',d:{amt:a}}});
    if(y>1&&CN.dem>0){const target=CN.dem*1.05,gap=target-CN.eq;
     if(gap>CN.dem*.03){const cost=nice(gap/CN.k),labGap=target-CN.lab,warn=labGap>CN.dem*.03?' Staff would still limit you to ≈ '+xcd(CN.lab)+' unless you also hire.':'';
@@ -2030,7 +2033,7 @@ function decisions(){
       o.push({l:xcd(cost)+' — fit capacity to demand, with an equipment loan',sub:'You pay '+xcd(dep)+' now; the bank lends '+xcd(ln)+' at 9% over 5 years (≈ '+xcd(pay)+'/yr). Serves ≈ '+xcd(target)+' a year.'+warn,d:{amt:cost,eqLoan:ln,fit:1}})}}}
    return o})(),
   prm:[{id:'src',l:'Equipment sourcing',ch:[['New, with warranty','Reliable; least capacity per dollar (the figures above assume new)'],['Certified refurbished','≈30% more capacity per dollar; some breakdown risk'],['Cheapest used equipment','≈60% more capacity per dollar; frequent breakdowns']]},
-   {id:'foc',l:'Spending focus',ch:[['Production capacity','Full capacity per dollar (the capacity figures above assume this)'],['Technology and systems','Half the capacity; waste −20%, quality +2, marketing results +5% this year'],['Facility and customer experience','55% of the capacity; quality +3, walk-in customers +5% this year'],['Balanced mix','75% of the capacity; half of each bonus, and the full waste cut']]},
+   {id:'foc',l:'Spending focus',ch:(()=>{const lt=lvlOf(M.tech,refRev()),lf=lvlOf(M.fac,refRev());return [['Production capacity','Full capacity per dollar (the capacity figures above assume this)'],['Technology and systems',`Half goes to capacity, half to lasting systems. Your level: ${Math.round(lt*100)}% (${TFX.t(lt)}). Wears ≈18% a year`],['Facility and customer experience',`55% goes to capacity, the rest to a lasting customer experience. Your level: ${Math.round(lf*100)}% (${TFX.f(lf)}). Wears ≈10% a year`],['Balanced mix','75% goes to capacity; the rest is split between systems and facilities']]})()},
    {id:'time',l:'Timing',ch:[['All upfront','Full capacity from day one'],['Staged: half now, half mid-year','Protects cash; less capacity early']]}]});
  // 3 staffing
  const s=B.sal,cur=M.staff;
@@ -2835,7 +2838,8 @@ function simulate(){
  capAdd(staged?equip/2:equip);
  const stagedRest=staged?equip/2:0;
  if(src===2&&equip>2000&&chance(.6))newIssue('equipment');
- const techB=foc===1?1:foc===3?.5:0,facB=foc===2?1:foc===3?.5:0;
+ M.tech=(M.tech||0)+equip*[0,.5,0,.125][foc];M.fac=(M.fac||0)+equip*[0,0,.45,.125][foc];
+ const techB=lvlOf(M.tech,ref),facB=lvlOf(M.fac,ref);R.tf=[techB,facB];prAdj+=2*facB;
  // ---------- staffing ----------
  const so=O('staffing'),pay=P('staffing','pay'),hire=P('staffing','hire'),train=P('staffing','train');
  const old=M.staff,oldN=old.ops+old.sales+(old.mgr?1:0),newN=so.ops+so.sales+(so.mgr?1:0);
@@ -2849,7 +2853,7 @@ function simulate(){
  const heads=newN;
  M.mor=clamp(M.mor+[-10,2,8][pay]+[0,2,5][train]-(has('turnover')?5:0),10,100);
  const trainF=[.92,.9+.12*diy(B.core),1.03][train],hireF=[.9,1,1.03][hire],payF=[.9,1,1.06][pay];
- const prod=trainF*hireF*payF*(.85+.3*M.mor/100)*(has('turnover')?.85:1)*(so.out?.92:1)*(so.cut?.94:so.ot?1.1:1);
+ const prod=trainF*hireF*payF*(.85+.3*M.mor/100)*(has('turnover')?.85:1)*(so.out?.92:1)*(so.cut?.94:so.ot?1.1:1)*(1+.15*techB);
  // ---------- owner ----------
  const oc=O('owner').amt,how=P('owner','how');if(O('owner').inject){const v=O('owner').inject;F.cash+=v;F.paid+=v;cf.eq+=v}
  if(oc<18000)M.lowPay=(M.lowPay||0)+1;else M.lowPay=0;
@@ -2875,7 +2879,7 @@ function simulate(){
  const prodQ=[diy(ms.sk),.8,.92][mprod];
  const tgtF=tgt===0?.8:.85+.15*Math.max(prepQ,diy(['stats','marketing']));
  const measF=[.85,.95,best(['stats','it'])>=2?1.08:1.05][meas];
- const mExec=clamp(suit*(.5+.5*prodQ)*tgtF*measF*ovF*(1+.05*techB),0,1.2);
+ const mExec=clamp(suit*(.5+.5*prodQ)*tgtF*measF*ovF*(1+.08*techB),0,1.2);
  const totA=activeCh().reduce((s,k)=>s+chDef(k).a,0);
  const mref=.012*Math.max(totA,300000);
  const budEff=1-Math.exp(-mb/mref)*(1);
@@ -2923,7 +2927,7 @@ function simulate(){
  if(M.cert){if(cert===1)qc+=2000;else certNow=0}else if(cert===1){qc+=8000;certNow=1}
  out(qc+specCost,'qa');
  const coreSelf=best(B.core)>0;
- let Qt=40+[6,14,20,26,-6][qk]+[4,2,-2][freq]+(certNow?4:0)+[-3,2,5][qtr]+[-3,4*diy(B.core),5][train]+supQ+(coreSelf?6*diy(B.core):4)+3*facB+2*techB-(has('equipment')?5:0)-10*over+[-4,0,2][pay]-(so.out?3:0);
+ let Qt=40+[6,14,20,26,-6][qk]+[4,2,-2][freq]+(certNow?4:0)+[-3,2,5][qtr]+[-3,4*diy(B.core),5][train]+supQ+(coreSelf?6*diy(B.core):4)+5*facB+3*techB-(has('equipment')?5:0)-10*over+[-4,0,2][pay]-(so.out?3:0);
  if(O('quality').x==='rescue')Qt+=10;
  Qt=clamp(Qt,5,98);
  const q0=M.q;M.q=y===1?Qt:clamp(.45*q0+.55*Qt,5,98);
@@ -2960,7 +2964,7 @@ function simulate(){
  const condF=has('equipment')?.85:1;
  const assetCapBase=()=>1.5*(B.baseCap*(M.isl?1.6:1)+M.cu*B.turn*condF);
  const prM=.6+.8/(1+Math.exp(-(M.pr-50)/12));
- const qPrem=1+(M.q-55)/200;
+ const qPrem=(1+(M.q-55)/200)*(1+.08*facB);
  const salesBoost=1-Math.exp(-.6*so.sales);
  const founderSell=.08*diy(['sales','marketing'])*ovF;
  const compF=has('competitor')?(pz.x==='match'?.95:(M.pr>=65||M.q>=75?.92:.75)):1;
@@ -2968,7 +2972,7 @@ function simulate(){
  const chP={};
  activeCh().forEach(k=>{const c=chDef(k);const fit=c.b2b?ms.b2b:ms.b2c;
   const Mc=.1+budEff*fit*mExec*1.2+(c.b2b?.25*salesBoost*prod+founderSell:.06*salesBoost)+(k==='side'?0:0);
-  let kk=(.35+1.5*Mc)*prM*Math.pow(pIdx/qPrem,-c.el*1.5)*compF*(c.b2b?termAttr*(disc===1?1.06:1):(disc===2?1.08:1))*(1+.05*facB*(c.b2b?0:1));
+  let kk=(.35+1.5*Mc)*prM*Math.pow(pIdx/qPrem,-c.el*1.5)*compF*(c.b2b?termAttr*(disc===1?1.06:1):(disc===2?1.08:1))*(1+.1*facB*(c.b2b?0:1));
   if(c.q)kk*=clamp((M.q-(c.q-25))/25,.15,1);
   if(pz.x==='brand')kk*=M.pr>=65?1.12:.95;
   if(c.cert&&!certified)kk*=.05;
@@ -3043,7 +3047,7 @@ function simulate(){
  const monthly=[],byCh={};let lost=0,demTot=0,rev=0,cogs=0,wasteT=0,varT=0,b2bR=0;
  const fixedM=fixedTotal()/12;
  const salM=salaries/12,roleM=roleC/12,ownerM=(how===0?oc*1.05:how===2?oc:0)/12;
- const spoil=B.waste*Math.pow((100-M.q)/100,1.2)*(Leff>=2?.8:1.1)*(techB?.8:1)*(L>=4?.7:1);
+ const spoil=B.waste*Math.pow((100-M.q)/100,1.2)*(Leff>=2?.8:1.1)*(1-.35*techB)*(L>=4?.7:1);
  const loanPay=()=>{let i=0;F.loans.forEach(l=>{if(l.bal<=0)return;const int=l.bal*l.rate/12;let pr=Math.min(l.bal,Math.max(0,l.pay-int));if(l.shark)pr=Math.min(l.bal,l.pay-int);i+=int;l.bal-=pr;F.cash-=int+pr;cf.repay+=pr});i+=F.credit.bal*F.credit.rate/12+F.od*.22/12;F.cash-=F.credit.bal*F.credit.rate/12+F.od*.22/12;add('interest',i)};
  let insolvent=-1,emergencyUsed=0,creditUsed=0,liquidated=0;
  R.mcash=[];R.mcash0=open.cash;
@@ -3092,7 +3096,7 @@ function simulate(){
  const bdR=([.002,.006,.012,.028][terms])*(Leff>=3?.6:Leff>=2?.8:1.2)*(has('badDebt')?1.5:1);
  let bd=b2bR*bdR+C.arLoss;bd=Math.min(bd,F.ar);F.ar-=bd;add('shrink',bd);
  if(has('badDebt')&&terms<=2&&Leff>=2){}
- const depA=Math.max(0,F.fixed)*.16;F.fixed-=depA;cf.dep=depA;add('dep',depA);M.cu*=.86;
+ const depA=Math.max(0,F.fixed)*.16;F.fixed-=depA;cf.dep=depA;add('dep',depA);M.cu*=.86;M.tech=(M.tech||0)*.82;M.fac=(M.fac||0)*.9;
  // franchise royalties
  if(M.fr){franchiseInc=rev*rnd(.02,.05);F.cash+=franchiseInc;add('other',-franchiseInc)}
  // investments returns
