@@ -235,7 +235,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid color
 .fc .fi{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--b) 14%,transparent)}
 .fc.good .fi{background:color-mix(in srgb,var(--sun) 30%,transparent)}.fc.bad .fi{background:color-mix(in srgb,var(--r) 16%,transparent)}
 .fc svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.fc b{display:block}.fc span{font-size:14px;color:var(--mut)}
+.fc b{display:block}
+.capg>div{flex:1;min-width:0}.capg b.il{display:inline;color:var(--ink)}.cgr{display:grid;grid-template-columns:150px 1fr auto;gap:10px;align-items:center;margin:6px 0;font-size:13px}.cgr i{font-style:normal;color:var(--mut)}.cgr em{height:10px;border-radius:6px;background:color-mix(in srgb,var(--line) 70%,transparent);overflow:hidden}.cgr u{display:block;height:100%;border-radius:6px;background:var(--b)}.cgr u.d{background:#8a94a6}.cgr u.lim{background:#e0803a}.cgr u.ok{background:#3aa17e}.cgr s{text-decoration:none;font-variant-numeric:tabular-nums;font-weight:600}.capg .cgn{display:block;margin-top:6px;font-size:12.5px}@media(max-width:480px){.cgr{grid-template-columns:96px 1fr auto;gap:6px;font-size:12px}}.fc span{font-size:14px;color:var(--mut)}
 h3.sec{display:flex;align-items:center;gap:8px;margin-top:20px}
 .cnum{font-size:13px;background:var(--r);color:#fff;border-radius:999px;padding:1px 9px}
 .issues{display:grid;gap:10px}
@@ -496,7 +497,7 @@ const sgn=x=>{const C=CUR(),r=Math.round(x*C.f);return (r<0?'−':r>0?'+':'')+cu
 const xcd=x=>money(x);
 const pc=(x,d=1)=>(x*100).toFixed(d)+'%';
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const L6='ABCDEF';
+const L6='ABCDEFGHIJKL';
 let G=null;
 /* ===== coaches ===== */
 const COACHES=[
@@ -1960,9 +1961,9 @@ function pickScen(ys){const B=biz(),M=G.mk,F=G.fin,y=G.year,ref=refRev(),h=lastH
   {l:'Push back hard',sub:'They may compromise, or slow deliveries',fx:{gamble:{p:.5,good:{cost:A(.006),k:'good',txt:'They backed down to a 4% rise.'},bad:{cost:A(.018),issue:'supplierDispute',txt:'They held firm, and deliveries slowed while you argued.'}}}},
   {l:'Switch to a new supplier',sub:'≈ '+TK(A(.005))+' to switch · quality wobbles at first',fx:{cost:A(.005),q:-3,fix:'supplierDispute',txt:'The new supplier took a few months to get right.'}}]})},
  {id:'landlord',w:!B.online&&y>=3?1.6:0,b:()=>{const rent=Math.round(Math.max(600,fixedTotal()*.2/12)),price=nice(Math.max(80000,rent*12*14));return {t:'Your landlord offers to sell you the building',ctx:'Your landlord is retiring and offers you the building at '+TK(price)+'. The bank would lend 80% as a mortgage.',opts:[
-  {l:'Buy it with a mortgage',sub:'20% deposit ('+TK(price*.2)+') · saves ≈ '+TK(rent*12)+'/yr rent; the mortgage costs a bit more, but you own an asset',fx:{loanBuy:price,rentCut:rent,k:'good',txt:'You own the building now: no more rent, a mortgage instead.'}},
+  {l:'Buy it with a mortgage',sub:'20% deposit ('+TK(price*.2)+') · saves ≈ '+TK(rent*12)+'/yr rent; the mortgage costs a bit more, but you own an asset',fx:{loanBuy:price,rentCut:.2,k:'good',txt:'You own the building now: no more rent, a mortgage instead.'}},
   {l:'Sign a five-year lease at today’s rent',sub:'≈ '+TK(A(.004))+' legal fee · protects you from rent rises',fx:{cost:A(.004),txt:'You locked in today’s rent for five years.'}},
-  {l:'Say no thanks',sub:'Free · a new owner might raise the rent',fx:{gamble:{p:.6,good:{txt:'The building stayed unsold and nothing changed.'},bad:{rent:Math.round(rent*.35),txt:'A new owner bought the building and raised your rent.'}}}}]}}},
+  {l:'Say no thanks',sub:'Free · a new owner might raise the rent',fx:{gamble:{p:.6,good:{txt:'The building stayed unsold and nothing changed.'},bad:{rent:.07,txt:'A new owner bought the building and raised your rent.'}}}}]}}},
  {id:'platform',w:y>=4?1.6:0,b:()=>({t:'A big '+(B.online?'online marketplace':'booking and delivery app')+' wants you on board',ctx:'The platform has thousands of users in '+place+' and wants you listed, for a 15% commission.',opts:[
   {l:'Join the platform',sub:'More customers · ≈ '+TK(A(.045))+' in commission',fx:{dem:[1.12,11],cost:A(.045),k:'good',txt:'The platform brought new customers, and took its cut.'}},
   {l:'Build your own ordering system instead',sub:'≈ '+TK(A(.022))+' · pays off over the next two years',fx:{cost:A(.022),flag:{boost:{until:y+2,mult:1.04}},txt:'Your own system costs more now, but you keep every customer and margin.'}},
@@ -2001,6 +2002,13 @@ function pickScen(ys){const B=biz(),M=G.mk,F=G.fin,y=G.year,ref=refRev(),h=lastH
  M.scenLast=[ch.id,...recent].slice(0,3);
  return {id:ch.id,...ch.b()};
 }
+
+/* ===== capacity: what the business can serve in a year, in sales value ===== */
+function capNow(){const B=biz(),M=G.mk,ci=M.capI||{},k=1.5*B.turn*(has('equipment')?.85:1)*1.1;
+ const perOps=ci.perOps||B.fte*1.1,own=ci.own??(B.fte*.35*1.1);
+ const eq=1.5*(B.baseCap*(M.isl?1.6:1)+M.cu*B.turn*(has('equipment')?.85:1))*1.1;
+ const st=M.staff,lab=(st.ops*perOps+own)*(st.mgr?1.05:1);
+ return {k,perOps,own,eq,lab,dem:ci.dem||0,served:ci.served||0,lost:ci.lost||0,eqWas:ci.eq||0}}
 function decisions(){
  const B=biz(),F=G.fin,M=G.mk,y=G.year,ref=refRev(),cash=F.cash,D=[];
  const rfee=nice(Math.max(2500,ref*.015));
@@ -2014,9 +2022,15 @@ function decisions(){
  const pcts=[.1,.25,.4,.55,.75],nm=y===1?['ultra-lean launch','conservative launch','balanced launch','aggressive launch','all-in launch']:['preserve cash','modest improvements','targeted expansion','aggressive investment','major expansion'];
  const st=B.start,mand=st.licence+st.brand+(sk('law')?0:st.legal)+st.dep;
  D.push({id:'capital',t:y===1?'Initial capital allocation':'Capital allocation',ctx:y===1?`How much of your ${xcd(cash)} should be committed to setup? Mandatory start-up items (licences, branding, legal, deposits) cost ≈ ${xcd(mand)} and come out first; the rest buys ${B.asset}. Unspent capital stays as working capital.`:`Investment in ${B.asset} this year. Opening cash: ${xcd(cash)}. Each unit of currency spent on equipment supports roughly ${B.turn} in annual sales.`,
-  opts:pcts.map((p,i)=>{const a=nice(cash*p);return{l:xcd(a)+' — '+nm[i],sub:'',d:{amt:a}}}),
-  prm:[{id:'src',l:'Equipment sourcing',ch:[['New, with warranty','Reliable; least capacity per dollar'],['Certified refurbished','≈30% more capacity per dollar; some breakdown risk'],['Cheapest used equipment','≈60% more capacity per dollar; frequent breakdowns']]},
-   {id:'foc',l:'Spending focus',ch:[['Production capacity','Maximises how much you can sell'],['Technology and systems','Less capacity; better control, less waste'],['Facility and customer experience','Less capacity; better quality perception'],['Balanced mix','Some of each']]},
+  opts:(()=>{const CN=capNow(),o=pcts.map((p,i)=>{const a=nice(cash*p),eqA=y===1?Math.max(0,a-mand):a;return{l:xcd(a)+' — '+nm[i],sub:eqA>0?'≈ +'+xcd(eqA*CN.k)+' a year of equipment capacity':'',d:{amt:a}}});
+   if(y>1&&CN.dem>0){const target=CN.dem*1.05,gap=target-CN.eq;
+    if(gap>CN.dem*.03){const cost=nice(gap/CN.k),labGap=target-CN.lab,warn=labGap>CN.dem*.03?' Staff would still limit you to ≈ '+xcd(CN.lab)+' unless you also hire.':'';
+     if(cost<=cash*.6)o.push({l:xcd(cost)+' — fit capacity to demand',sub:'Enough equipment to serve ≈ '+xcd(target)+' a year (last year’s demand + 5%).'+warn,d:{amt:cost,fit:1}});
+     else{const dep=nice(cost*.2),ln=cost-dep,pay=ln*(.09/12)/(1-Math.pow(1+.09/12,-60))*12;
+      o.push({l:xcd(cost)+' — fit capacity to demand, with an equipment loan',sub:'You pay '+xcd(dep)+' now; the bank lends '+xcd(ln)+' at 9% over 5 years (≈ '+xcd(pay)+'/yr). Serves ≈ '+xcd(target)+' a year.'+warn,d:{amt:cost,eqLoan:ln,fit:1}})}}}
+   return o})(),
+  prm:[{id:'src',l:'Equipment sourcing',ch:[['New, with warranty','Reliable; least capacity per dollar (the figures above assume new)'],['Certified refurbished','≈30% more capacity per dollar; some breakdown risk'],['Cheapest used equipment','≈60% more capacity per dollar; frequent breakdowns']]},
+   {id:'foc',l:'Spending focus',ch:[['Production capacity','Full capacity per dollar (the capacity figures above assume this)'],['Technology and systems','Half the capacity; waste −20%, quality +2, marketing results +5% this year'],['Facility and customer experience','55% of the capacity; quality +3, walk-in customers +5% this year'],['Balanced mix','75% of the capacity; half of each bonus, and the full waste cut']]},
    {id:'time',l:'Timing',ch:[['All upfront','Full capacity from day one'],['Staged: half now, half mid-year','Protects cash; less capacity early']]}]});
  // 3 staffing
  const s=B.sal,cur=M.staff;
@@ -2025,8 +2039,9 @@ function decisions(){
  else{const c={...cur};so=[{...c,l:'Retain the current team'},{...c,ops:c.ops+1,l:'Hire one more operations employee'},{...c,ops:c.ops+1,sales:c.sales+1,l:'Hire one operations and one sales employee'},c.mgr?{...c,ops:c.ops+3,l:'Hire three more operations staff'}:{...c,ops:c.ops+2,mgr:1,l:'Hire two operations staff and a supervisor'}];
   if(c.ops>0)so.push({...c,ops:c.ops-1,l:'Cut one operations position'});else so.push({...c,sales:0,l:'Replace sales staff with commission-only agents'});
   so.push({...c,out:c.out?0:1,l:c.out?'Bring outsourced operations in-house':'Switch operations to outsourced contractors'})}
- D.push({id:'staffing',t:'Staffing structure',ctx:`Current team: ${cur.ops} operations, ${cur.sales} sales${cur.mgr?', 1 supervisor':''}${cur.out?' (contractors)':''}. An operations hire costs ≈ ${xcd(s[0]*wage())}/yr + 5% NIS and handles ≈ ${xcd(B.fte)} of annual sales.`,
-  opts:so.map(o=>({l:o.l,sub:`${o.ops} ops · ${o.sales} sales${o.mgr?' · 1 supervisor':''} · ≈ ${xcd(staffCost(o,1))}/yr`,d:o})),
+ D.push({id:'staffing',t:'Staffing structure',ctx:`Current team: ${cur.ops} operations, ${cur.sales} sales${cur.mgr?', 1 supervisor':''}${cur.out?' (contractors)':''}. An operations hire costs ≈ ${xcd(s[0]*wage())}/yr + 5% NIS and lets you serve ≈ ${xcd(capNow().perOps)} more sales a year.`,
+  opts:so.map(o=>{const CN=capNow(),lab=(o.ops*CN.perOps*(o.out?.92:1)+CN.own)*(o.mgr?1.05:1),dl=lab-CN.lab;
+   return {l:o.l,sub:`${o.ops} ops · ${o.sales} sales${o.mgr?' · 1 supervisor':''} · ≈ ${xcd(staffCost(o,1))}/yr · staff capacity ≈ ${xcd(lab)}${y>1&&Math.abs(dl)>CN.perOps*.2?' ('+(dl>0?'+':'−')+xcd(Math.abs(dl))+')':''}`,d:o}}),
   prm:[{id:'pay',l:'Pay level',ch:[['Below market (−15%)','Cheaper; higher turnover and lower effort'],['Market rate','Standard'],['Above market (+15%)','Attracts and keeps better people']]},
    {id:'hire',l:'Hiring method',ch:[['Friends and family','No fees; hard to manage or dismiss'],['Open recruitment','≈ '+xcd(600)+' per hire'],['Recruitment agency','15% of first-year salary per hire']]},
    {id:'train',l:'Training',ch:[['None','Learn on the job'],['On-the-job, by you','Uses your time; only as good as your own skills'],['Structured programme','≈ '+xcd(1200)+' per person']]}]});
@@ -2097,8 +2112,8 @@ function decisions(){
   else if(stg==='mature')c2.t='Capital: replace and upgrade ageing equipment';
   if((M.util||0)>1.02)c2.ctx='Last year you turned customers away for lack of capacity. '+c2.ctx;
   const s3=dd('staffing'),c=M.staff,hd=c.ops+c.sales+(c.mgr?1:0);
-  if(stg==='crisis'&&hd>0)s3.opts.push({l:'Keep everyone but cut pay 10% for the year',sub:'Saves ≈ '+xcd(staffCost(c,1)*.1)+' · morale and effort drop',d:{...c,cut:1}});
-  if((stg==='growth'||(M.util||0)>1.02)&&hd>0)s3.opts.push({l:'Keep the team and run paid overtime',sub:'≈ 10% more output for ≈ 15% more pay · tiring',d:{...c,ot:1}});
+  if(stg==='crisis'&&hd>0)s3.opts.push({l:'Keep everyone but cut pay 10% for the year',sub:'Saves ≈ '+xcd(staffCost(c,1)*.1)+' · morale and effort drop · staff capacity ≈ '+xcd(capNow().lab*.94)+' (−'+xcd(capNow().lab*.06)+')',d:{...c,cut:1}});
+  if((stg==='growth'||(M.util||0)>1.02)&&hd>0)s3.opts.push({l:'Keep the team and run paid overtime',sub:'≈ 15% more pay · tiring · staff capacity ≈ '+xcd(capNow().lab*1.1)+' (+'+xcd(capNow().lab*.1)+')',d:{...c,ot:1}});
   const s4=dd('owner');if(stg==='crisis'){const inj=nice(clamp(ref*.06,5000,60000));s4.opts.push({l:'Draw nothing and put in '+xcd(inj)+' of personal savings',sub:'Shows the bank you are committed; your savings are at risk',d:{amt:0,inject:inj}})}
   const s5=dd('pricing');
   if(has('competitor'))s5.opts.push({l:'Match the new rival’s prices',sub:'Price index 94 · keeps regulars from drifting to the rival',d:{p:.94,k:0,x:'match'}});
@@ -2145,7 +2160,7 @@ function plan(d,D){
  const sg=g('strategy');if(sg){const t=sg.d.t;if(t==='island')out.push(['Expansion setup',B.isl*infl()]);if(t==='acquire')out.push(['Acquisition price',sg.d.price]);if(t==='franchise')out.push(['Franchise legal costs',15000]);if(t==='diversify')out.push(['Side-venture setup',B.side[1]]);if(p('strategy','prep')===2)out.push(['Market study',nice(Math.max(2500,ref*.015))])}
  const s=g('staffing');if(s)out.push(['Staff salaries & NIS',staffCost(s.d,p('staffing','pay'))]);
  const ro=rolesCost(ref);if(ro.length)out.push(['Contracted skills you lack',ro.reduce((a,x)=>a+x[1],0)]);
- const o=g('owner');if(o&&o.d.amt&&p('owner','how')!==1)out.push(['Owner compensation',o.d.amt]);if(o&&o.d.inject)inn.push(['Personal savings put in',o.d.inject]);if(c&&c.d.sell)inn.push(['Equipment sale',c.d.sell*.6]);
+ const o=g('owner');if(o&&o.d.amt&&p('owner','how')!==1)out.push(['Owner compensation',o.d.amt]);if(o&&o.d.inject)inn.push(['Personal savings put in',o.d.inject]);if(c&&c.d.eqLoan)inn.push(['Equipment loan',c.d.eqLoan]);if(c&&c.d.sell)inn.push(['Equipment sale',c.d.sell*.6]);
  const sc=g('scen');if(sc){const fx=G.ys.scen.opts[sc.d.i].fx,v=(fx.cost||0)+(fx.capex||0)+(fx.loanBuy?fx.loanBuy*.2:0);if(v)out.push(['Situation: '+G.ys.scen.t,v]);if(fx.equity)inn.push(['Investment from the situation',fx.equity])}
  const mb=g('mbudget');if(mb){let m=mb.d.amt;const pr=p('mstrat','prod');if(pr===1)m+=Math.max(600,mb.d.amt*.15);if(pr===2)m+=Math.max(6000,mb.d.amt*.3);out.push(['Marketing'+(pr>0?' incl. production':''),m])}
  const mg=g('mgmt');if(mg){let m=MGMT[mg.d.L][1];if(mg.d.L>Math.max(G.mk.L,G.mk.Lmax||0))m+=MGMT[mg.d.L][2]+[0,1500,4000][p('mgmt','impl')??0];const bk=p('mgmt','books');if(bk===1)m+=3600*(1+ref/5e5);if(bk===2)m+=6000*(1+ref/5e5);out.push(['Management system & books',m])}
@@ -2813,6 +2828,7 @@ function simulate(){
  const cap=O('capital'),src=P('capital','src'),foc=P('capital','foc'),staged=P('capital','time')===1;
  if(cap.sell){const v=Math.min(cap.sell,F.fixed);F.fixed-=v;M.cu*=Math.max(0,1-v/Math.max(1,F.fixed+v));F.cash+=v*.6;cf.sell+=v*.6;writeD+=v*.4;add('emerg',v*.4);R.ev.push({ic:'down',k:'info',m:0,n:'Equipment sold',c:'+'+xcd(v*.6),d:'You sold about a quarter of your equipment to raise cash. You now have less capacity.'})}
  let equip=cap.amt;
+ if(cap.eqLoan){const ln=cap.eqLoan,r=.09;F.cash+=ln;cf.borrow+=ln;F.loans.push({n:'Equipment loan',bal:ln,rate:r,pay:ln*(r/12)/(1-Math.pow(1+r/12,-60))})}
  if(y===1){const s=B.start;const mand=[['Registration, licensing and compliance',s.licence],['Branding and launch preparation',s.brand],['Legal setup',sk('law')?0:s.legal],['Rental and facility deposits',s.dep]];R.startup={mand,total:cap.amt};mand.forEach(([n,v],i)=>{if(i<3)out(v,'oneoff');else{F.cash-=v;F.dep+=v;cf.depo+=v}});equip=Math.max(0,cap.amt-mand.reduce((a,x)=>a+x[1],0));R.startup.equip=equip}
  const srcM=[1,1.3,1.6][src],focM=[1,.5,.55,.75][foc];
  const capAdd=(v)=>{F.cash-=v;F.fixed+=v;cf.capex+=v;M.cu+=v*srcM*focM};
@@ -2996,7 +3012,7 @@ function simulate(){
  if(econ==='recession')R.ev.push(B.abroad?{ic:'down',k:'bad',n:'Recession',c:'Demand down',d:'Rising interest rates and layoffs made customers cut back.'}:{ic:'down',k:'bad',n:'Regional recession',c:'Demand down',d:'Tourism fell sharply and local businesses cut spending.'});
  // ---------- this year's situation (decision 14) and multi-year effects ----------
  if(M.boost&&M.boost.until>=y)for(let i=0;i<12;i++)ctxRevMult[i]*=M.boost.mult;
- if(M.rentCut)C.rentUp(0,-M.rentCut);
+ if(M.rentCut){delete M.rentCut;M.rentM=(M.rentM||1)*.8}
  let scRes=null;
  const runFx=(fx,c,m)=>{let f=fx,bad=false;if(fx.gamble){const g=fx.gamble;if(chance(g.p))f={...fx,...g.good};else{f={...fx,...g.bad};bad=true}}
   const parts=[];
@@ -3006,8 +3022,8 @@ function simulate(){
   if(f.equity){F.cash+=f.equity;F.paid+=f.equity;cf.eq+=f.equity;parts.push('+'+xcd(f.equity)+' invested')}
   if(f.stake){F.partner=1-(1-F.partner)*(1-f.stake);parts.push(pc(f.stake,0)+' stake')}
   if(f.loanBuy){const pr=f.loanBuy,bal=pr*.8,r=.075;F.cash-=pr*.2;F.fixed+=pr;cf.capex+=pr;cf.borrow+=bal;F.loans.push({n:'Property mortgage',bal,rate:r,pay:bal*(r/12)/(1-Math.pow(1+r/12,-180))});parts.push(xcd(pr)+' building')}
-  if(f.rentCut){c.rentUp(m,-f.rentCut);M.rentCut=(M.rentCut||0)+f.rentCut}
-  if(f.rent)c.rentUp(m,f.rent);
+  if(f.rentCut){M.rentM=(M.rentM||1)*(1-f.rentCut);c.rentUp(m,-f.rentCut)}
+  if(f.rent){M.rentM=(M.rentM||1)*(1+f.rent);c.rentUp(m,f.rent)}
   if(f.ar&&F.ar>0){const v=F.ar*f.ar;F.ar-=v;F.cash+=v;parts.push('+'+xcd(v)+' collected')}
   if(f.rate)F.credit.rate+=f.rate;
   if(f.pr){c.pr+=f.pr;parts.push((f.pr>0?'+':'−')+Math.abs(f.pr)+' PR')}
@@ -3071,7 +3087,7 @@ function simulate(){
  cf.borrow+=creditUsed;
  add('cogs',cogs);add('var',varT);
  // year-end
- const util=demTot>0?(demTot)/(Math.max(1,(Math.min(assetCapBase(),laborCap))*1.1)):0;G.mk.utilLast=util;M.util=util;
+ const util=demTot>0?(demTot)/(Math.max(1,(Math.min(assetCapBase(),laborCap))*1.1)):0;G.mk.utilLast=util;M.util=util;M.capI={dem:demTot,served:demTot-lost,lost,eq:assetCapBase()*1.1,lab:laborCap*1.1,perOps:B.fte*prod*1.1,own:(ownerOps+coreHired)*1.1};
  const lostR=demTot>0?lost/demTot:0;
  const bdR=([.002,.006,.012,.028][terms])*(Leff>=3?.6:Leff>=2?.8:1.2)*(has('badDebt')?1.5:1);
  let bd=b2bR*bdR+C.arLoss;bd=Math.min(bd,F.ar);F.ar-=bd;add('shrink',bd);
@@ -3521,6 +3537,12 @@ function yearOpener(y,h,econ){
  <div class="kpi"><span class="l">Owed to you</span><span class="v">${xcd(F.ar)}</span></div>
  <div class="kpi"><span class="l">Debt</span><span class="v ${debt()>0?'wrn':''}">${xcd(debt())}</span></div></div>`}
  else o+=`<p class="intro">You control 13 decisions that decide how ${esc(G.cfg.name)} enters the market. Each has execution parameters, and the consequences show up in the Year 1 results.</p>`;
+ if(G.year>1&&G.mk.capI){const CN=capNow(),mx=Math.max(CN.dem,CN.eq,CN.lab,1),lim=Math.min(CN.eq,CN.lab),lostP=CN.dem?CN.lost/CN.dem:0,
+  by=CN.eq<CN.lab?'equipment':'staff',bar=(l,v,c)=>`<div class="cgr"><i>${l}</i><em><u class="${c}" style="width:${Math.max(2,v/mx*100).toFixed(1)}%"></u></em><s>${xcd(v)}</s></div>`,
+  k=lostP>.1?'warn':lostP>.03?'info':'good',wear=CN.eqWas>CN.eq?` Equipment wears out: it now covers ${xcd(CN.eq)}, down from ${xcd(CN.eqWas)} last year.`:'';
+  o+=`<div class="fc capg ${k}"><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/><circle cx="12" cy="18" r="1.3"/></svg></span><div><b>Capacity check</b><span>${lostP>.03?`Last year customers wanted ≈ ${xcd(CN.dem)} and you turned away ≈ ${xcd(CN.lost)} (${Math.round(lostP*100)}%).`:`Last year you served almost everyone who came (≈ ${xcd(CN.dem)}).`} With today’s team and equipment you can serve ≈ ${xcd(lim)}; ${lim<CN.dem*1.03?`<b class="il">${by}</b> is the limit.`:'you have room to grow.'}${wear}</span>
+  ${bar('Customer demand',CN.dem,'d')}${bar('Staff can serve',CN.lab,CN.lab<=CN.eq?'lim':'ok')}${bar('Equipment can serve',CN.eq,CN.eq<CN.lab?'lim':'ok')}
+  <span class="cgn">Each operations hire adds ≈ ${xcd(CN.perOps)}; every 1 spent on new equipment adds ≈ ${(CN.k).toFixed(1)} of yearly sales capacity. You can only serve the lower of the two.</span></div></div>`}
  if(G.year>1){const SG=STAGE[G.ys.stage||calcStage()]||STAGE.steady;o+=`<div class="fc ${SG.k==='good'?'good':SG.k==='warn'?'warn':'info'}"><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24">${ECI[SG.ic]}</svg></span><div><b>Where you stand: ${esc(SG.n)}</b><span>${esc(SG.line)}${G.ys.scen?' This year also brings a situation to handle (decision 14).':''}</span></div></div>`}
  o+=`<div class="fc ${econ[2]}"><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24">${ECI[ek]}</svg></span><div><b>Economic outlook: ${esc(econ[0])}</b><span>${esc(econ[1])} Forecasts are not always right.</span></div></div>`;
  return o;
